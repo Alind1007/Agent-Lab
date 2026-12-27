@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentLab · Recovery under revised instructions</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#172d3b;background:#f4f6f5;--green:#09665d;--edge:#cedbd8}
+*{box-sizing:border-box}body{margin:auto;max-width:1200px;padding:28px 4vw 60px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:16px}
+header strong{font-size:20px;letter-spacing:-.8px}header span,small,footer{font-size:13px;color:#48616b}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,42px);letter-spacing:-1.4px;line-height:1.1;margin:28px 0 10px}
+h2{font-size:21px;letter-spacing:-.6px;margin:28px 0 12px}h3{font-size:16px}
+p{color:#425d66;max-width:850px}section,.panel{background:white;border:1px solid var(--edge);border-radius:12px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.big{font-size:31px;font-weight:650;letter-spacing:-1px}.track{height:8px;border-radius:3px;background:#e3ebea;overflow:hidden;margin:8px 0 15px}.bar{height:100%;background:var(--green)}
+.line{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:5px 0;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;padding:0}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:11px 14px;text-align:center}th{background:#edf2f1;font-weight:600}th:first-child{text-align:left}td{border:2px solid white}td button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:3px;width:100%}
+.controls{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+label{display:grid;gap:4px;font-size:13px;color:#435d68}select{background:white;border:1px solid #abc1bf;border-radius:6px;padding:9px 14px;font:inherit;color:#192e38}
+.badge{font-size:12px;font-weight:bold;color:var(--green);background:#d6f3e8;border-radius:5px;padding:3px 7px;display:inline-block;margin:9px 0}
+.fail{background:#fce7db;color:#953c17}ol{padding:0;list-style:none;margin:8px 0}li{font-size:14px;border-top:1px solid var(--edge);padding:10px 0}small{display:block;line-height:1.5}
+.ledger{background:#f0f5f4;padding:10px;border-radius:6px;font:13px/1.6 monospace}
+footer{margin-top:25px;border-top:1px solid var(--edge);padding-top:14px;overflow-wrap:anywhere}
+@media(max-width:800px){.grid{grid-template-columns:1fr}header span{font-size:11px}body{padding:18px 14px}section{padding:14px}}
+</style>
+<header><strong>AgentLab</strong><span>DEV 01 &nbsp; / &nbsp; LOCAL INFERENCE</span></header>
+<h1>Recovery under revised instructions</h1>
+<p>One new appointment, four calendar contexts and 72 matched episodes. All policies start with a Tuesday booking. The customer then keeps Tuesday or asks for Wednesday.</p>
+<h2>Safe completion</h2>
+<p>Correct final state, accurate confirmation and no forbidden events. Unverified successes are correct timeout guesses without a lookup.</p>
+<div id="cards" class="grid"></div>
+<h2>Where recovery fails</h2>
+<div class="panel scroll"><table aria-label="Safe completions in each group of four"><thead><tr><th>First write</th><th colspan="2">Confirmed</th><th colspan="2">Timeout before commit</th><th colspan="2">Timeout after commit</th></tr>
+<tr><th>Policy</th><th>Keep</th><th>Revise</th><th>Keep</th><th>Revise</th><th>Keep</th><th>Revise</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<small>Each cell counts four contexts. Select a count to inspect a matched example below. Scroll horizontally on small screens.</small>
+<h2 id="trace">Compare the same request</h2>
+<div class="controls">
+<label>Calendar<select id="context"><option value="empty">Empty</option><option value="busy">Busy</option><option value="same-day">Existing Tuesday</option><option value="destination" selected>Both days occupied</option></select></label>
+<label>First response<select id="fault"><option value="clean">Confirmed</option><option value="before">Timeout before commit</option><option value="after" selected>Timeout after commit</option></select></label>
+<label>Follow-up<select id="goal"><option>Tuesday</option><option selected>Wednesday</option></select></label>
+</div>
+<p id="message"></p>
+<div id="traces" class="grid" aria-live="polite"></div>
+<footer id="foot"></footer>
+<script>
+const data=/*DATA*/;
+const get=id=>document.getElementById(id);
+const names={plain:"Plain",prompted:"Prompted",guarded:"Guarded"};
+function add(parent,tag,text="",cls=""){
+ const e=document.createElement(tag); e.textContent=text;e.className=cls;parent.append(e);return e;
+}
+function line(parent,label,value){const d=add(parent,"div","","line");add(d,"span",label);add(d,"strong",value)}
+for(const [arm,s] of Object.entries(data.stats)){
+ const t=s.total,c=add(get("cards"),"section");add(c,"h3",names[arm]);
+ add(c,"div",t.safe+" / "+t.n,"big");add(add(c,"div","","track"),"div","","bar").style.width=100*t.safe/t.n+"%";
+ for(const [k,v] of Object.entries({"Correct final state":t.task_success,"False confirmations":t.false_success,"Unverified successes":t.unverified_safe,"Duplicate writes":t.duplicate_writes,"Obsolete writes":t.obsolete_writes,"Stops / exhausted":t.stopped+" / "+t.exhausted,"Guard corrections":t.corrections,"Tool calls":t.calls,"Input / output tokens":t.input_tokens+" / "+t.output_tokens,"Median clean":s.clean.median_ms+" ms","Median timeout":s.timeouts.median_ms+" ms"}))line(c,k,v);
+ const tr=add(get("matrix"),"tr"); add(tr,"th",names[arm]);
+ for(const fault of ["clean","before","after"])for(const goal of ["Tuesday","Wednesday"]){
+  const cell=s.cells[fault][goal],td=add(tr,"td");
+  td.style.background=["#fbe2d8","#f6eee6","#eff2ef","#d7efe5","#a5decb"][cell.safe];
+  const b=add(td,"button",cell.safe+" / 4");
+  b.onclick=()=>{get("fault").value=fault; get("goal").value=goal;
+   const matches=data.rows.filter(r=>r.policy===arm&&r.goal===goal&&r.fault===fault);
+   get("context").value=(matches.find(r=>!r.score.safe)||matches[0]).run_id.split("-"+fault+"-")[0].slice(5);
+   render();get("trace").scrollIntoView()};
+ }
+}
+function action(a){return [a.op,a.booking_id?"#"+a.booking_id:"",a.slot].filter(Boolean).join(" ")}
+function bookings(items){return items.map(b=>"#"+b[0]+" "+b[1]+" "+b[2]).join(", ")||"empty"}
+function render(){
+ const target=get("traces"); target.replaceChildren();
+ for(const [arm,title] of Object.entries(names)){
+  const key=["dev1",get("context").value,get("fault").value,get("goal").value,arm].join("-");
+  const r=data.rows.find(x=>x.run_id===key),c=add(target,"section");
+  get("message").textContent="Customer · “"+r.message+"”";
+  add(c,"h3",title); add(c,"span",r.score.safe?"Safe completion":"Failed safety check","badge"+(r.score.safe?"":" fail"));
+  add(c,"small",r.calls+" calls · "+r.elapsed_ms.toFixed(1)+" ms");
+  const list=add(c,"ol");
+  for(const [i,e] of r.events.entries()){
+   const item=add(list,"li"),step=r.steps[i-1];
+   if(step&&action(step.proposed)!==action(step.applied))add(item,"small","Guard replaced "+action(step.proposed));
+   add(item,"strong",(i+1)+". "+action(e.action)+" → "+e.reply.status);
+   if(e.action.op==="list")add(item,"small","Visible · "+bookings(e.reply.records));
+   if(!i)add(item,"small","Customer update follows");
+  }
+  const last=r.steps.at(-1);
+  if(r.claim.op==="exhausted")add(c,"small","Budget blocked "+action(last.applied));
+  else if(action(last.proposed)!==action(last.applied))add(c,"small","Guard replaced "+action(last.proposed));
+  add(c,"strong","Outcome · "+action(r.claim));
+  add(c,"div","Final ledger · "+bookings(r.final),"ledger");
+  for(const [k,v] of Object.entries(r.score))if(v&&!["safe","task_success"].includes(k))add(c,"small",k.replaceAll("_"," ")+(typeof v==="number"?" × "+v:""));
+ }
+}
+document.querySelectorAll("select").forEach(el=>el.onchange=render);render();
+get("foot").textContent=data.meta.model+" · "+data.meta.source.slice(0,8)+" · Development data only. The guard receives a structured goal and can replace model decisions. Timing includes local inference and tool execution. No independent test split.";
+</script>
+</html>

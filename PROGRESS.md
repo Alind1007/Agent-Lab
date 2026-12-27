@@ -30,3 +30,7 @@ Four synthetic calendar contexts now cover no bookings, unrelated bookings, a pr
 ## Local pilot harness
 
 Implemented constrained local action selection and replay before gathering model results. All 18 tests and strict typing passed. The original 24 reference traces reproduced unchanged. The new tests cover timeout indistinguishability, private record isolation, malformed choices, budget exhaustion, missing assignments and altered evidence. The first privacy assertion accidentally matched the opening of “Book” and was corrected to use word boundaries.
+
+## Pilot reporting
+
+Added a self-contained HTML comparison viewer and a machine-readable analysis. The reporter checks the manifest and all 72 replayed assignments before aggregating. Tested interaction contrasts with a constant-choice control and tested the UI with synthetic data across 18 matrix buttons and 24 filter combinations. These UI fixtures are excluded from Git.

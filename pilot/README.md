@@ -28,3 +28,11 @@ python -m agentlab_recovery.pilot runs/pilot-1
 ~~~
 
 The server uses loopback port 18763 and two CPU threads. No API key or external inference service is used. A run writes a runtime manifest and one JSON line per assignment. The second command reconstructs prompts, guard actions, effects and grades from recorded choices without invoking inference. It cannot independently verify elapsed time, reported token counts or the origin of a model decision.
+
+## Rebuild the interactive report
+
+~~~sh
+python -m agentlab_recovery.report runs/pilot-1 runs/report
+~~~
+
+Open `runs/report/index.html` in a browser. This self-contained viewer embeds the fictional episode data. Use the condition table to compare matching trajectories. The companion `summary.json` includes per-cell results and interaction contrasts in percentage points. Only signed-off synthetic examples should be shared externally.
