@@ -44,3 +44,14 @@ python -m agentlab_recovery.compare runs/pilot-1 runs/pilot-2 --threshold 1.5
 ~~~
 
 This diagnostic lists individual gains, safety regressions and changed decision paths. It compares median paired time ratios only where the prompts, choices, token counts and executed histories match. A ratio at or above the chosen multiplier raises a slowdown flag. An empty comparison is marked null. This threshold is an engineering heuristic. Investigate server load, scheduling, cache reuse and hardware before attributing a change to infrastructure. A new prompt or test manifest requires a new protocol version.
+
+## Post-hoc menu sensitivity check
+
+Early pilot traces contained repeated letters. To check sensitivity to the interface, isolate the first decision in the empty calendar. Keep or revise the goal after a receipt or an ambiguous timeout. For plain and prompted instructions, rotate all six semantic options through all six letters. This gives eight visible prompts × six layouts. Timeout twins have the same initial observation, and the guarded arm initially uses the same prompt as plain, so avoid duplicating those calls.
+
+~~~sh
+python -m agentlab_recovery.rotation runs/rotation.json --server /path/to/llama-server --weights /path/to/qwen2.5-0.5b-instruct-q4_k_m.gguf
+python -m agentlab_recovery.rotation runs/rotation.json
+~~~
+
+Record how many six-layout sets preserve the same action and how many preserve the same letter. A position-sensitive result limits interpretation of the main pilot. This cannot distinguish letter preference from row preference or establish whether a selected action would ultimately succeed. The 48 probes never enter the episode denominator.
