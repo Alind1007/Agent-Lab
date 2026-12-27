@@ -26,3 +26,7 @@ This target is adequate for the proposed simulator. Avoid downloading model weig
 ## Development split and guard
 
 Four synthetic calendar contexts now cover no bookings, unrelated bookings, a pre-existing Tuesday and both target days already occupied. The 72 unique assignments are development data. The guard identifies new records by excluding existing IDs and has access to the structured latest goal. A forced premature confirmation probe recovered safely on all 24 guarded assignments. This is a unit test of middleware, with no model involved. All ten tests, strict typing and the original 24 scripted replays passed.
+
+## Local pilot harness
+
+Implemented constrained local action selection and replay before gathering model results. All 18 tests and strict typing passed. The original 24 reference traces reproduced unchanged. The new tests cover timeout indistinguishability, private record isolation, malformed choices, budget exhaustion, missing assignments and altered evidence. The first privacy assertion accidentally matched the opening of “Book” and was corrected to use word boundaries.
