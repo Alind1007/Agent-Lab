@@ -36,3 +36,11 @@ python -m agentlab_recovery.report runs/pilot-1 runs/report
 ~~~
 
 Open `runs/report/index.html` in a browser. This self-contained viewer embeds the fictional episode data. Use the condition table to compare matching trajectories. The companion `summary.json` includes per-cell results and interaction contrasts in percentage points. Only signed-off synthetic examples should be shared externally.
+
+## Compare two runs of this protocol
+
+~~~sh
+python -m agentlab_recovery.compare runs/pilot-1 runs/pilot-2 --threshold 1.5
+~~~
+
+This diagnostic lists individual gains, safety regressions and changed decision paths. It compares median paired time ratios only where the prompts, choices, token counts and executed histories match. A ratio at or above the chosen multiplier raises a slowdown flag. An empty comparison is marked null. This threshold is an engineering heuristic. Investigate server load, scheduling, cache reuse and hardware before attributing a change to infrastructure. A new prompt or test manifest requires a new protocol version.
