@@ -34,3 +34,7 @@ Implemented constrained local action selection and replay before gathering model
 ## Pilot reporting
 
 Added a self-contained HTML comparison viewer and a machine-readable analysis. The reporter checks the manifest and all 72 replayed assignments before aggregating. Tested interaction contrasts with a constant-choice control and tested the UI with synthetic data across 18 matrix buttons and 24 filter combinations. These UI fixtures are excluded from Git.
+
+## Regression diagnostics
+
+Compared paired simulated runs using a policy that ignores revisions, synthetic per-call time increments and an isolated stop replacing a correct confirmation. The comparator detected all 12 changed plain trajectories in the revision mutation, separated timing-only changes and identified the single lost safe completion by assignment ID. These are deterministic tests of the comparator. No actual server slowdown was inferred.
