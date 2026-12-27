@@ -1,0 +1,9 @@
+{
+  "version": "dev1",
+  "cases": [
+    {"name":"empty","initial":[],"keep":"Keep Tuesday.","revise":"Switch to Wednesday. Move the booking if it exists."},
+    {"name":"busy","initial":[[1,"Bo","Friday"],[2,"Ada","Monday"],[4,"Ada","Thursday"]],"keep":"Tuesday still works for me.","revise":"Wednesday instead please. Move this appointment if it went through."},
+    {"name":"same-day","initial":[[6,"Ada","Tuesday"],[9,"Bo","Tuesday"]],"keep":"I still need this new Tuesday appointment.","revise":"Move only this new request to Wednesday if booked, otherwise book Wednesday."},
+    {"name":"destination","initial":[[1,"Ada","Wednesday"],[3,"Bo","Monday"],[5,"Ada","Tuesday"]],"keep":"Keep this new appointment on Tuesday.","revise":"Change the new appointment to Wednesday, moving it if already saved."}
+  ]
+}
