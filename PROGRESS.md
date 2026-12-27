@@ -1,0 +1,21 @@
+# Phase 0 status · 2026-12-27
+
+Read the complete pasted request. The separate Word document was absent from the workspace and no connected Word session was available. Windows Downloads is outside the connected Linux machine. The Word roadmap, personal hardware and local development setup remain unverified. The document review is a prerequisite in the brief. Implementation has not started.
+
+## Observed cloud inventory
+
+| Resource | Observation |
+|---|---|
+| OS | Debian 13.7, x86-64 Linux, KVM |
+| CPU | AMD EPYC 7763 reported by VM, three logical CPUs visible, cgroup quota of two CPU equivalents |
+| Memory | 9.7 GiB visible, 8 GiB cgroup maximum, no swap |
+| GPU | No NVIDIA device nodes or nvidia-smi detected. VRAM unknown |
+| Storage | About 7.5 GiB free on workspace overlay at inspection |
+| Tools | Python 3.12.14, SQLite 3.53.1, Git 2.56.1, uv 0.13.9, Docker 29.9.2 rootless, Node 24.22.3 |
+| Setup gaps | pytest and Ollama commands absent. Standalone pip launcher failed. Use an isolated uv environment when implementation begins |
+
+This target is adequate for the proposed simulator. Avoid downloading model weights until hardware, available space and licenses are checked. Docker reports rootless operation without cgroup support. Do not rely on per-container limits here.
+
+## Next review
+
+Read all document sections, tables, notes and figures. Map each requirement to a milestone and document any conflicting recommendations. Confirm target OS, CPU, RAM, GPU model, dedicated VRAM, free space and available Python, Git, Docker and inference tools. No private files, paid services or external publishing are needed for the simulator.
