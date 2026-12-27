@@ -31,3 +31,7 @@ Checked on 2026-12-27 using the workspace clock. Reviewed the three closest PDFs
 - Anthropic’s [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) distinguishes transcript and outcome, including a reservation example. Test grading with misleading success reports and manually inspect disagreements.
 - AWS’s [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) discusses late requests and reuse of a request ID with different intent. Use a new logical operation for a revised slot. A key cannot decide what the user currently wants.
 - Full Stack Deep Learning’s [Augmented Language Models](https://www.youtube.com/watch?v=YdeuQhlHmCA) and [LLMOps](https://www.youtube.com/watch?v=Fquj2u7ay40) provide background on tool use and monitoring. Reviewed the linked [course materials](https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/llmops/) and lecture embeds, without viewing the videos. Use these as teaching resources, not novelty evidence.
+
+## Word roadmap follow-up
+
+The supplied plan also links [Effective AI Agent Evals](https://www.youtube.com/watch?v=gNsgMVIcwpw). This remains a viewing recommendation. The implemented scoring rules derive from the written requirements and hand-checked examples. The six-case design is a proposed extension of prior work.

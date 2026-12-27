@@ -1,0 +1,23 @@
+name: Offline benchmark
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_CI == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.13.9
+      - run: uv run --locked python -m pytest -q
+      - run: uv run --locked mypy agentlab_recovery tests
+      - run: python -m agentlab_recovery replay evidence
+      - run: python -m agentlab_recovery run
+      - run: diff -r evidence runs

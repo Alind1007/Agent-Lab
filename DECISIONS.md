@@ -1,4 +1,4 @@
-# Proposed decisions
+# Engineering decisions
 
 | Choice | Why | Revisit when |
 |---|---|---|
@@ -10,3 +10,7 @@
 | Local CPU first | The reference suite requires no GPU or external inference | Choose quantization and context after target inventory and memory measurements |
 | Delay dashboard and Docker | The trace schema and reference outcomes should stabilize first | Package after clean command-line reproduction |
 | No release yet | License, third-party data rights, privacy checks and publication approval remain open | Resolve before public distribution |
+
+## Source reconciliation
+
+Use the Word plan’s six primary cells and atomic move. Cancel-and-rebook introduces an avoidable intermediate state. Keep all four scripted diagnostics from the brief and separate them from the three later model conditions. The v1 ledger uses ordered full snapshots for auditability on a tiny fixture. Move to a durable event journal when crash recovery becomes an experimental variable.

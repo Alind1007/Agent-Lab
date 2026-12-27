@@ -1,6 +1,6 @@
 # Phase 0 status · 2026-12-27
 
-Read the complete pasted request. The separate Word document was absent from the workspace and no connected Word session was available. Windows Downloads is outside the connected Linux machine. The Word roadmap, personal hardware and local development setup remain unverified. The document review is a prerequisite in the brief. Implementation has not started.
+Reviewed the full uploaded Word roadmap, including its tables and header/footer, after drafting the initial proposal. The Windows hardware remains unverified. The cloud inventory below is the tested target for the portable offline milestone. No local model was selected.
 
 ## Observed cloud inventory
 
@@ -16,6 +16,9 @@ Read the complete pasted request. The separate Word document was absent from the
 
 This target is adequate for the proposed simulator. Avoid downloading model weights until hardware, available space and licenses are checked. Docker reports rootless operation without cgroup support. Do not rely on per-container limits here.
 
-## Next review
+## Offline milestone
 
-Read all document sections, tables, notes and figures. Map each requirement to a milestone and document any conflicting recommendations. Confirm target OS, CPU, RAM, GPU model, dedicated VRAM, free space and available Python, Git, Docker and inference tools. No private files, paid services or external publishing are needed for the simulator.
+- 0a90fc7 introduced the SQLite service. All four service checks passed before policy integration.
+- a984329 added the manifest, scripted controls, independent scoring, CLI and sanitized evidence. Eight pytest tests passed, including the 24-assignment matrix. Strict mypy passed. All 24 saved traces replayed successfully.
+- The original Word file remains outside Git. The six core conditions replace the preliminary nine-condition proposal. Cancellation is tested separately. No model runs, latency study, Windows validation or public release have occurred.
+- Next, verify Windows hardware, review the linked lecture, validate the local inference budget and add schema validation before the 72-episode development pilot. The cited lecture was not watched here.

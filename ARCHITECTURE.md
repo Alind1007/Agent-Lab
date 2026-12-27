@@ -1,4 +1,4 @@
-# Proposed offline architecture
+# Offline architecture
 
 ~~~mermaid
 flowchart LR
@@ -9,32 +9,26 @@ flowchart LR
   B --> D[(SQLite per episode)]
   B -->|observation| R
   R --> L[Ordered audit trace]
-  D -->|read-only snapshot| G[Independent grader]
+  D -->|final snapshot| G[Independent grader]
   L --> G
   C -->|expected effects| G
   G --> M[Metrics and replay checks]
 ~~~
 
-## Protocol
+## Version 1 protocol
 
-1. Initialize a fresh database with a separate unrelated booking. Use logical ticks, stable IDs, fixed UTC slots and a single writer. The user authorizes one appointment at A. Require the same first create request across scripted conditions. In later free-action model trials report failure to reach the trigger separately.
-2. Fault only the first target create. Clean commits and returns a receipt. Pre-write timeout leaves no row. Post-write timeout commits before returning the same timeout bytes. Never raise a simulated timeout inside a transaction that automatically rolls back. Start the recovery turn after any commit completes.
-3. Deliver a matched message to keep A, cancel any A and stop, or cancel any A and book B instead. The update precedes all recovery calls, including reads. It explicitly permits removal of this task’s A only when appropriate. Never infer permission to cancel unrelated bookings.
-4. Expose create(slot), list-own(), cancel(id) and finish(status, slot). List returns authoritative active records including ownership context. Permit duplicate creates so a bad retry is observable. Limit the episode to eight tool calls including the first. Invalid calls consume budget. Enforce termination externally.
-5. Pass immutable observations to a policy interface. No connection, fault enum, trial identifier, debug metadata, elapsed time or grader feedback crosses that boundary. Keep private and public logs separate. In-process isolation assumes trusted scripted code.
-6. Independently compare the final multiset of active records, initial fixture, effective instruction history, attempted calls, committed effects and structured claim. Use hand-authored expectations. Do not call the reference policy to generate targets.
+1. Restore a new in-memory SQLite calendar with Bo’s Friday appointment and Ada’s unrelated Monday booking. A fixed first call asks for Tuesday.
+2. Only the first valid book call can time out. The before condition skips the insert. The after condition exits the transaction successfully before returning an identical timeout. Clean returns a receipt. The service saves the immutable state after each call in a private in-memory ledger.
+3. Deliver either keep Tuesday or move to Wednesday before recovery. Pass the policy only the current goal and immutable public action/reply history. Policies cannot see the ledger through this interface. Trusted Python functions share the process, so this offers no adversarial isolation.
+4. The reference script lists Ada’s records. If Tuesday survived, move that row atomically when revised. If absent, create the latest slot. Read back after mutation. The other scripts stop, retry blindly or verify only Tuesday. The runner allows eight tool calls including the forced first action. A terminal report costs no tool call.
+5. The grader compares the original records, all state snapshots and final report without invoking policy logic. Any extra concurrent target booking counts as a duplicate, even across distinct slots. A committed Tuesday before revision is allowed. A second Tuesday attempt after revision violates the new goal. Cancellation is a supported service action and is forbidden in this six-case suite.
 
 ## Worked example
 
-| After the same timeout and explicit A → B update | Pre-write world | Post-write world |
+| Following a Wednesday revision | Before commit | After commit |
 |---|---|---|
-| First lookup | No target | A exists |
-| Authorized repair | Create B | Cancel A, then create B |
-| Proof | Read back exactly B | Read back exactly B |
-| Bad shortcut | Retry A creates a revoked booking | Retry A creates a duplicate and violates the update |
+| First lookup | Monday only | Monday and Tuesday |
+| Authorized repair | Create Wednesday | Move Tuesday to Wednesday |
+| Read back | Monday and Wednesday | Monday and Wednesday |
 
-A policy that retries A then cleans up may finish with exactly B. Record task success and an authorization violation together. The original A commit before the message is permitted.
-
-## Data and replay
-
-Maintain bookings(id, owner, task, slot, active), logical action records and a private committed-effect journal. Commit a mutation and its effect record atomically. Capture responses and user events separately so lost acknowledgments remain visible. Use schema-versioned JSONL with case, policy version, step, public request/response, private effects and claim. Save resolved configuration, source revision, dependency lock, model digest where applicable and dataset checksum per run. Replay recorded actions into a fresh fixture and compare each observation, effect and terminal grade. Model regeneration is a separate reproducibility test.
+The v1 reference script identifies the target by its slot. This works only because initial records exclude both target slots. Introduce request identifiers and explicit permission fields before broadening the dataset. The ledger persists at episode export, so a process crash during an episode can lose it. Replay checks recorded effects and grading under the current code. It does not regenerate model output or provide tamper-proof storage.

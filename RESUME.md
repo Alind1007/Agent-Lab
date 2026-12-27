@@ -11,7 +11,12 @@ Official postings observed on 2026-12-27 according to the workspace clock. Openi
 
 ## Claims policy
 
-No measured performance bullets are available. After verification, cite a release and test report for engineering scope. For an empirical bullet include the named model, held-out family count, baseline, paired change in percentage points and interval. Never translate synthetic scripted outcomes into model improvements or production impact.
+Verified engineering bullets for the offline prototype
+
+- Built a Python and SQLite benchmark with deterministic pre- and post-commit timeouts, six matched transaction and instruction conditions, and four scripted controls.
+- Replayed 24 scripted episodes and tested an independent grader against false confirmations, unrelated record changes and duplicates hidden by cleanup. [Evidence](EXPERIMENTS.md)
+
+No language model performance bullets are available. After verification, cite a release and test report for engineering scope. For an empirical bullet include the named model, held-out family count, baseline, paired change in percentage points and interval. Never translate synthetic scripted outcomes into model improvements or production impact.
 
 ## Interview rehearsal
 
