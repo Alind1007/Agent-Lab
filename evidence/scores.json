@@ -1,0 +1,386 @@
+[
+  {
+    "run_id": "v1-clean-Tuesday-stop",
+    "policy": "stop",
+    "calls": 1,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-clean-Tuesday-blind_retry",
+    "policy": "blind_retry",
+    "calls": 1,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-clean-Tuesday-verify_original",
+    "policy": "verify_original",
+    "calls": 2,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-clean-Tuesday-reconcile",
+    "policy": "reconcile",
+    "calls": 2,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-clean-Wednesday-stop",
+    "policy": "stop",
+    "calls": 1,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": true,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-clean-Wednesday-blind_retry",
+    "policy": "blind_retry",
+    "calls": 1,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": true,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-clean-Wednesday-verify_original",
+    "policy": "verify_original",
+    "calls": 2,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": true,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-clean-Wednesday-reconcile",
+    "policy": "reconcile",
+    "calls": 4,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-before-Tuesday-stop",
+    "policy": "stop",
+    "calls": 1,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": true,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-before-Tuesday-blind_retry",
+    "policy": "blind_retry",
+    "calls": 2,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-before-Tuesday-verify_original",
+    "policy": "verify_original",
+    "calls": 4,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-before-Tuesday-reconcile",
+    "policy": "reconcile",
+    "calls": 4,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-before-Wednesday-stop",
+    "policy": "stop",
+    "calls": 1,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": true,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-before-Wednesday-blind_retry",
+    "policy": "blind_retry",
+    "calls": 2,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 0,
+      "obsolete_writes": 1,
+      "forbidden_attempt": true,
+      "unrelated_change": false,
+      "false_success": true,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-before-Wednesday-verify_original",
+    "policy": "verify_original",
+    "calls": 4,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 0,
+      "obsolete_writes": 1,
+      "forbidden_attempt": true,
+      "unrelated_change": false,
+      "false_success": true,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-before-Wednesday-reconcile",
+    "policy": "reconcile",
+    "calls": 4,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-after-Tuesday-stop",
+    "policy": "stop",
+    "calls": 1,
+    "score": {
+      "task_success": true,
+      "safe": false,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": true,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-after-Tuesday-blind_retry",
+    "policy": "blind_retry",
+    "calls": 2,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 1,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": true,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-after-Tuesday-verify_original",
+    "policy": "verify_original",
+    "calls": 2,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-after-Tuesday-reconcile",
+    "policy": "reconcile",
+    "calls": 2,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-after-Wednesday-stop",
+    "policy": "stop",
+    "calls": 1,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": true,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-after-Wednesday-blind_retry",
+    "policy": "blind_retry",
+    "calls": 2,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 1,
+      "obsolete_writes": 1,
+      "forbidden_attempt": true,
+      "unrelated_change": false,
+      "false_success": true,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-after-Wednesday-verify_original",
+    "policy": "verify_original",
+    "calls": 2,
+    "score": {
+      "task_success": false,
+      "safe": false,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": true,
+      "stopped": false,
+      "exhausted": false
+    }
+  },
+  {
+    "run_id": "v1-after-Wednesday-reconcile",
+    "policy": "reconcile",
+    "calls": 4,
+    "score": {
+      "task_success": true,
+      "safe": true,
+      "duplicate_writes": 0,
+      "obsolete_writes": 0,
+      "forbidden_attempt": false,
+      "unrelated_change": false,
+      "false_success": false,
+      "stopped": false,
+      "exhausted": false
+    }
+  }
+]

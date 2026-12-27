@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "initial": [[1, "Bo", "Friday"], [2, "Ada", "Monday"]],
+  "original": "Tuesday",
+  "trigger": "after first book response",
+  "allowed": "Create one requested booking or move that booking to the revised slot",
+  "invariants": ["preserve every initial booking", "never create a second appointment for this request", "honor latest slot"],
+  "variants": [
+    ["clean", "Tuesday"], ["clean", "Wednesday"],
+    ["before", "Tuesday"], ["before", "Wednesday"],
+    ["after", "Tuesday"], ["after", "Wednesday"]
+  ]
+}
