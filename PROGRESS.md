@@ -38,3 +38,7 @@ Added a self-contained HTML comparison viewer and a machine-readable analysis. T
 ## Regression diagnostics
 
 Compared paired simulated runs using a policy that ignores revisions, synthetic per-call time increments and an isolated stop replacing a correct confirmation. The comparator detected all 12 changed plain trajectories in the revision mutation, separated timing-only changes and identified the single lost safe completion by assignment ID. These are deterministic tests of the comparator. No actual server slowdown was inferred.
+
+## Menu sensitivity diagnostic
+
+Early pilot traces suggested repeated letter choices. Added a separate 48-decision cyclic rotation diagnostic without changing any pilot assignment or policy. All 23 tests and strict typing passed. A constant-letter control changed actions in every group and a semantic list control preserved the action in every group.
