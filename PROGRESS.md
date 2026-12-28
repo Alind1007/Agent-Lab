@@ -76,3 +76,5 @@ Added a conservative gate and tests that exercise an authorized move and adversa
 ## Evidence gate results
 
 Verified both 24-episode follow-up files and audited every controller replacement. Adding evidence checks increased neither model's safe count. The replay and summary retain all three mismatched first choices and include a secondary same-choice calculation. The five-system dashboard now switches between baselines and within-model gate comparisons. Verified API responses, 24 context selections, both gate views, timeout switching and mobile width. Fixed a comparison test that exposed list versus tuple representation differences between JSON and in-memory bookings.
+
+Clean checkout verification for v0.3.0 passed all 40 tests and strict typing across 29 files. All 24 scripted and 168 local model episodes replayed. The scripted outputs, original pilot summary, named comparison and gate summary matched their saved artifacts. Hosted Actions and Windows execution remain unverified.
