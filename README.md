@@ -4,6 +4,19 @@ A Tuesday booking times out. Before the agent can check whether it exists, the c
 
 This offline Python and SQLite benchmark records committed effects separately from tool responses. It checks whether a policy honors the latest request, preserves unrelated records and reports the outcome accurately.
 
+## Explore the local model pilot
+
+We ran 72 episodes with Qwen2.5-0.5B-Instruct on CPU. Both unguarded arms had zero safe completions. The guarded system completed 6/24 safely, with the controller supplying corrective actions. In a separate sensitivity check, changing menu layout altered the selected action in all eight prompt groups. These exploratory results highlight a measurement problem. See the [analysis](EXPERIMENTS.md) and [protocol](pilot/README.md).
+
+Regenerate the dashboard from recorded decisions using only Python 3.12. Run these commands from the repository root.
+
+~~~sh
+python -m agentlab_recovery.report pilot/results runs/dashboard
+python -m agentlab_recovery.rotation pilot/results/rotation.json
+~~~
+
+Open `runs/dashboard/index.html` locally. The viewer compares matched episodes side by side. Select a cell to inspect the model's proposed action, any controller intervention and the actual booking ledger. Replaying the saved evidence requires no model download.
+
 ## Reproduce the scripted benchmark
 
 From the repository root with Python 3.12 or newer, rebuild the chart from [saved scores](evidence/scores.json).

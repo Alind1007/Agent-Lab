@@ -1,6 +1,6 @@
 # Milestones and gates
 
-The Word roadmap places this offline milestone in weeks 1–2. The next pilot uses four development cases × six variants × three model conditions (plain, prompted and programmatically guarded), for 72 assignments. Weeks 4–6 freeze matched analysis. Weeks 7–8 separate policy regressions from service delays. Timing remains provisional.
+The team advances on validation, without calendar waits. The development pilot uses four development cases × six variants × three model conditions (plain, prompted and programmatically guarded), for 72 assignments. Freeze a held-out design only after studying pilot failure modes. Compare behavior and timing separately.
 
 | Stage | Deliverable | Evidence required to advance |
 |---|---|---|
@@ -23,3 +23,10 @@ The Word roadmap places this offline milestone in weeks 1–2. The next pilot us
 ## Demonstration plan · 100 seconds
 
 Start with two identical timeout transcripts (0–15 s). Reveal the two database states and the revised instruction (15–35 s). Replay blind retry and reconciliation side by side (35–65 s). Show a correct final state with an unsafe history (65–80 s). End with the reproducible command, sample size and limits (80–100 s). Label scripted demonstrations clearly.
+
+## Next validation gates
+
+- Counterbalance the letter-to-action mapping and change the decoder format independently. Keep the current development fixtures for debugging.
+- Add distinct task families and hold them apart before paraphrasing. Expand permission and visibility conditions only after writing new grading expectations.
+- Compare a second local model with the first using the same audited interface. Evaluate a controller that parses raw intent separately from the current structured-goal controller.
+- Freeze the held-out study only after defining the independent unit, power calculation and adjudication sample. Keep the current four correlated contexts out of confirmatory claims.

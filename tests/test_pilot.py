@@ -55,3 +55,17 @@ def test_full_replay_and_mutations(tmp_path: Path) -> None:
     write()
     with pytest.raises(ValueError):
         verify(tmp_path)
+
+
+def test_replay_rejects_nonfinite_timing_and_incomplete_choices(tmp_path: Path) -> None:
+    path = tmp_path / "episodes.jsonl"
+    row = trial(schedule()[0], lambda t, a: Choice("B", 16, 1))
+    for value in (float("nan"), float("inf"), -1, True):
+        row["elapsed_ms"] = value
+        path.write_text(json.dumps(row))
+        with pytest.raises(ValueError, match="timing"):
+            verify(tmp_path)
+    row.update(steps=[], elapsed_ms=1)
+    path.write_text(json.dumps(row))
+    with pytest.raises(ValueError, match="Missing recorded choice"):
+        verify(tmp_path)

@@ -21,3 +21,7 @@ jobs:
       - run: python -m agentlab_recovery replay evidence
       - run: python -m agentlab_recovery run
       - run: diff -r evidence runs
+      - run: python -m agentlab_recovery.pilot pilot/results
+      - run: python -m agentlab_recovery.report pilot/results runs/dashboard
+      - run: diff pilot/results/summary.json runs/dashboard/summary.json
+      - run: python -m agentlab_recovery.rotation pilot/results/rotation.json

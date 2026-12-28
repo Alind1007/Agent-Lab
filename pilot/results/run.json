@@ -1,0 +1,12 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "version: 1.2.0-dev (build 13735, commit fd36a77cf)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "manifest": "baa541a75186b44d5b2cfb27b0853299901c9c954e1e94ce2de925d960376dcc",
+  "source": "dd29bb38f7f1d31fb8956676101d37a5cea37b70",
+  "temperature": 0,
+  "seed": 42,
+  "threads": 2,
+  "context": 2048
+}

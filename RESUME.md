@@ -25,3 +25,10 @@ No language model performance bullets are available. After verification, cite a 
 - **Why grade history?** Cleanup can conceal an unauthorized write. Compare the effective goal at each action with the final database.
 - **Why pair tasks?** Matching controls task difficulty. Keep variants together during resampling so repeated wording does not inflate precision.
 - **What would invalidate the result?** Hidden labels in prompts, a shared bug in policy and oracle, unbalanced budgets, selective exclusions or splits containing near-duplicates.
+
+## Development pilot evidence
+
+- Implemented a CPU-only local model evaluation with 72 replayable booking episodes, matched policy comparisons and an interactive trace viewer.
+- Diagnosed action-menu sensitivity with 48 additional single-decision probes. All eight tested prompt groups changed their selected action under at least one rotation.
+
+The guarded system completed 6/24 tasks safely and both unguarded controls completed 0/24. The controller supplied corrective actions. These observations cannot support a claim that the model learned to recover.

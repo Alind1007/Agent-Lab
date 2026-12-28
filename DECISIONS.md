@@ -14,3 +14,9 @@
 ## Source reconciliation
 
 Use the Word plan’s six primary cells and atomic move. Cancel-and-rebook introduces an avoidable intermediate state. Keep all four scripted diagnostics from the brief and separate them from the three later model conditions. The v1 ledger uses ordered full snapshots for auditability on a tiny fixture. Move to a durable event journal when crash recovery becomes an experimental variable.
+
+## Local model pilot
+
+Use a small Apache-2.0 Qwen model in a CPU-only llama.cpp process. A single constrained letter keeps inference inexpensive and removes JSON syntax as a confound. It also introduces a possible menu-position effect. A separate cyclic rotation probe tests this risk. Before generalizing, compare with a counterbalanced menu and independently validated structured calls.
+
+Keep inference and visualization separate. A self-contained report works without an inference server, live database or credentials. Defer the FastAPI service until multi-run browsing or live experiment management needs it. Use the original fixed-case grader unchanged for comparability and expose unsupported successful guesses as a secondary statistic.

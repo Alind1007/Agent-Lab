@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import random
 import subprocess
 import time
@@ -24,7 +25,9 @@ def trial(case: Assignment, decide: Callable[[str, str], Choice]) -> dict[str, A
         menu = options(history)
         text = prompt(case.request, history, menu, case.arm == "prompted")
         choice = decide(text, "".join(menu))
-        if choice.letter not in menu or choice.input_tokens <= 0 or choice.output_tokens != 1:
+        if (not isinstance(choice.letter, str) or choice.letter not in menu
+                or type(choice.input_tokens) is not int or choice.input_tokens <= 0
+                or type(choice.output_tokens) is not int or choice.output_tokens != 1):
             raise ValueError("Invalid structured response")
         proposed = menu[choice.letter]
         actual = (guard(proposed, history, goal, case.request.existing)
@@ -47,13 +50,19 @@ def schedule() -> list[Assignment]:
 def verify(folder: Path) -> list[dict[str, Any]]:
     rows = [json.loads(line) for line in (folder / "episodes.jsonl").read_text().splitlines()]
     for case, row in zip(schedule(), rows, strict=True):
+        if row.get("run_id") != case.key:
+            raise ValueError(f"Assignment mismatch for {case.key}")
         saved = iter(row["steps"])
 
         def recorded(text: str, alphabet: str) -> Choice:
-            return Choice(**next(saved)["choice"])
+            entry = next(saved, None)
+            if entry is None:
+                raise ValueError(f"Missing recorded choice for {case.key}")
+            return Choice(**entry["choice"])
 
         expected = trial(case, recorded)
-        if not isinstance(row["elapsed_ms"], (int, float)) or row["elapsed_ms"] <= 0:
+        elapsed = row["elapsed_ms"]
+        if type(elapsed) not in (int, float) or not math.isfinite(elapsed) or elapsed <= 0:
             raise ValueError("Bad timing")
         expected["elapsed_ms"] = row["elapsed_ms"]
         if json.loads(json.dumps(expected)) != row:

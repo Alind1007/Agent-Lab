@@ -32,3 +32,23 @@ flowchart LR
 | Read back | Monday and Wednesday | Monday and Wednesday |
 
 The v1 reference script identifies the target by its slot. This works only because initial records exclude both target slots. Introduce request identifiers and explicit permission fields before broadening the dataset. The ledger persists at episode export, so a process crash during an episode can lose it. Replay checks recorded effects and grading under the current code. It does not regenerate model output or provide tamper-proof storage.
+
+## Local model pilot
+
+The pilot reuses the service, first-write runner and independent grader. A separate development manifest varies initial records, including existing appointments on the requested days. Only the customer's existing records appear in the public prompt. In the guarded arm, a deterministic controller uses those original IDs to distinguish new records from old ones. The model receives the natural-language update. The controller also receives its normalized target day.
+
+~~~mermaid
+flowchart LR
+  P[Public transcript] --> M[Constrained local decoder]
+  M --> A[Proposed action]
+  A -->|plain or prompted| R[Bounded runner]
+  A -->|guarded| G[Check goal and recent list]
+  G --> R
+  R --> B[SQLite calendar]
+  B -->|public reply| P
+  B -->|private snapshots| O[Outcome grader]
+  O --> V[Recorded choice replay]
+  V --> D[Summary and offline viewer]
+~~~
+
+Prompt hashes make accidental changes to instructions or history observable at replay time. The audit log includes one proposal per model decision, controller outputs and the tool events that actually executed. The final proposed operation can be blocked by the runner's budget. The scoring function never reads model logits or controller state. The report consumes validated local data and makes no network requests.
