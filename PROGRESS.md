@@ -60,3 +60,7 @@ At 675a9b0, the 24 unguarded named-command episodes and 16 first-decision revers
 ## Matched analysis
 
 Added assignment-key joins with tests for duplicate rows, different initial states and mismatched first prompts. Qwen passed neither member or just one member of each timeout pair, giving zero jointly safe pairs out of eight. All 32 tests and strict typing passed. The original 24 scripted and 72 letter-based assignments reproduced their saved scores.
+
+## Statistical checks for future held-out runs
+
+Added paired contrasts with deterministic family bootstrap resampling, frozen task coverage checks and development split rejection. Synthetic tests confirm equal family weighting under unequal task counts, repeatability and rejection of incomplete cells, missing tasks, split contamination and duplicate assignments. No held-out or population-level claims are made.

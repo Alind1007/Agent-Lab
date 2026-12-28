@@ -92,3 +92,9 @@ Across all 241 model choices only B (stop) and C (book Tuesday) appeared. In dev
 In a separate [48-decision probe](pilot/results/rotation.json), we rotated the six action descriptions through the six letters for eight fixed first-turn prompts. In all eight groups, the selected action changed at least once. None always selected the same letter. Plain selected stop 16/24 times and list once. Prompted selected stop 11/24 times and never listed. Rotating choices changed behavior without any change in transaction state. This diagnostic cannot separate row position from letter assignment.
 
 The next study should counterbalance menu layout across matched trials and compare against structured action names. Keep the same visible history and grade semantic actions. Do not use this pilot to rank models or estimate production safety.
+
+## Future held-out inference
+
+The paired analysis helper in `agentlab_recovery/inference.py` accepts a frozen task-to-family mapping, two systems, the expected repeat count and all six conditions. It rejects development observations, duplicate or missing cells, incorrect family assignments and omitted tasks. For each system compute the revised-minus-unchanged safe completion difference under the specified timeout minus the same difference under a clean receipt. Subtract the control interaction from the candidate interaction. A positive result indicates a more favorable relative change for the candidate.
+
+Average repetitions and tasks within each family, then weight independent families equally. Resample complete family effects with replacement 10,000 times by default to estimate a percentile interval. Record the seed and contrast. The helper cannot establish independence, detect semantic leakage or choose a valid sample size. These require dataset review and a power plan before collection. No confidence interval has been calculated for the current development data.

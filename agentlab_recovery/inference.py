@@ -1,0 +1,79 @@
+"""Design checks and paired family bootstrap for a future held-out study.
+
+Never pass development pilot rows into a confirmatory analysis.
+"""
+import random
+from collections import defaultdict
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from statistics import mean, quantiles
+from typing import Literal
+
+from .service import Fault
+
+
+@dataclass(frozen=True)
+class Observation:
+    family: str
+    task: str
+    repeat: int
+    system: str
+    fault: Fault
+    revised: bool
+    safe: bool
+    split: Literal["development", "held-out"]
+
+
+@dataclass(frozen=True)
+class Estimate:
+    families: int
+    effect_pp: float
+    lower_pp: float
+    upper_pp: float
+
+
+def paired_effect(rows: Iterable[Observation], control: str, candidate: str,
+                  fault: Fault, *, task_families: Mapping[str, str],
+                  repeats: int, seed: int, draws: int = 10_000) -> Estimate:
+    """Candidate minus control for the revision penalty under fault versus clean.
+
+    All task and family IDs and the repetition count must come from the frozen design.
+    The caller is responsible for independence and power planning.
+    """
+    planned_families = set(task_families.values())
+    if (control == candidate or fault not in (Fault.BEFORE, Fault.AFTER)
+            or repeats < 1 or draws < 1000 or len(planned_families) < 2):
+        raise ValueError("Invalid contrast design")
+    units: dict[tuple[str, str, int], dict[tuple[str, Fault, bool], bool]] = defaultdict(dict)
+    for row in rows:
+        if (row.split != "held-out" or task_families.get(row.task) != row.family
+                or not row.task or not row.family or type(row.repeat) is not int
+                or not 0 <= row.repeat < repeats or type(row.safe) is not bool
+                or type(row.revised) is not bool or row.system not in (control, candidate)
+                or not isinstance(row.fault, Fault)):
+            raise ValueError("Unexpected observation or split")
+        cells = units[(row.family, row.task, row.repeat)]
+        key = (row.system, row.fault, row.revised)
+        if key in cells:
+            raise ValueError("Duplicate assignment")
+        cells[key] = row.safe
+    if len(units) != repeats * len(task_families):
+        raise ValueError("Missing task, family or repetition")
+
+    effects: dict[str, list[int]] = defaultdict(list)
+    for (family, _, _), cells in sorted(units.items()):
+        if len(cells) != 12:
+            raise ValueError("Both systems need the full six-cell design")
+
+        def interaction(system: str) -> int:
+            return ((cells[system, fault, True] - cells[system, fault, False])
+                    - (cells[system, Fault.CLEAN, True] - cells[system, Fault.CLEAN, False]))
+
+        effects[family].append(interaction(candidate) - interaction(control))
+    # All tasks have the same repetition count, so each task has equal weight within family.
+    estimates = [100.0 * mean(effects[f]) for f in sorted(effects)]
+    rng = random.Random(seed)
+    n = len(estimates)
+    samples = [mean(rng.choices(estimates, k=n)) for _ in range(draws)]
+    cutoffs = quantiles(samples, n=40, method="inclusive")
+    return Estimate(n, mean(estimates), cutoffs[0], cutoffs[-1])
