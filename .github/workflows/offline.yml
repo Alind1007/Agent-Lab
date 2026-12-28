@@ -28,3 +28,5 @@ jobs:
       - run: python -m agentlab_recovery.matched named/results > runs/matched.json
       - run: diff named/results/summary.json runs/matched.json
       - run: python -m agentlab_recovery.explorer runs/matched.html
+      - run: python -m agentlab_recovery.intervention > runs/gate.json
+      - run: diff named/gate/summary.json runs/gate.json

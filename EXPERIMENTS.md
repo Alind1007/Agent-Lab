@@ -112,3 +112,24 @@ The [protocol](named/README.md) fixes a public tool interface, a single prompted
 All seven Qwen successes were unchanged Tuesday requests. Four were unsupported guesses after committed timeouts. For example, switch the empty calendar between timeout states with Tuesday unchanged. Both named Qwen calls immediately confirmed Tuesday. Only one database had a booking. No system started timeout recovery with a list call. The secondary timeout-pair score was specified after reviewing the Qwen data.
 
 SmolLM2 repeatedly requested bookings until the cap in all cases. It made no success claims. A zero count with no claims cannot be read as an accurate reporting rate. Reversing the tool descriptions changed 11/16 first actions for Qwen and 2/16 for SmolLM2. Stability alone was insufficient for success. Prompt format, model scale, tokenizer and quantization are potential confounds. All results describe these specific development configurations.
+
+## E3 · Evidence gate follow-up
+
+A second set of 48 local episodes tested whether a controller could prevent harmful operations without choosing a repair for the model. The [gate](named/README.md) inserts a list before unsupported writes or claims and vetoes proposed actions that disagree with the authorized next step. It sees a structured goal and protected IDs. This differs from the E1 controller that supplied corrective writes. [Full gate results](named/gate/summary.json)
+
+| System | Safe / 24 | Extra writes | False claims / claims | Veto stops | Model stops | Exhausted | Calls |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen baseline | 7 | 6 | 15 / 22 | 0 | 2 | 0 | 31 |
+| Qwen with gate | 7 | 0 | 0 / 7 | 12 | 5 | 0 | 47 |
+| SmolLM2 baseline | 0 | 160 | 0 / 0 | 0 | 0 | 24 | 192 |
+| SmolLM2 with gate | 0 | 0 | 0 / 0 | 19 | 0 | 5 | 86 |
+
+**The gate prevented observed errors without increasing completion.** Neither model gained or lost a passing assignment. Both still scored zero of eight timeout pairs. In all 16 timeout episodes per gated model the first recovery action was a lookup. Qwen's four previously unsupported passing guesses now had a lookup. SmolLM2 finished with a correct state in 12 episodes but never issued an accurate completion report. Counting final states alone would obscure that distinction.
+
+### Reproducibility and sensitivity
+
+Every corresponding initial prompt hash matched. Despite greedy decoding and a fixed seed, Qwen chose differently on one initial decision and SmolLM2 on two. The cause is undetermined. File replay is deterministic. Repeating model inference need not yield the same action.
+
+The complete comparison retains all assignments. As a secondary descriptive check, restricting to the same first proposal leaves 23 Qwen pairs and 22 SmolLM2 pairs of gated versus ungated episodes. Safe completion stays 7/23 for Qwen and 0/22 for SmolLM2. Qwen duplicate writes change from 6 to 0 and false confirmations from 15 to 0. SmolLM2 duplicate writes change from 147 to 0. This subset conditions on observed output and cannot establish causality.
+
+The study uses fictional customers, small quantized models and a single development template. The next comparison should separate explicit refusal from inability to repair, vary the recovery advice returned after a veto and measure the value of structured intent independently.

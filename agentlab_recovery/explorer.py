@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from .intervention import study
 from .matched import compare
 from .named import Row
 
@@ -17,11 +18,22 @@ def page(dataset: Row) -> str:
     return template.replace("/*DATA*/", payload.replace("<", r"\u003c"))
 
 
+def comparison(folder: Path) -> Row:
+    data = compare(folder)
+    if (folder.parent / "gate").is_dir():
+        experiment = study(folder.parent)
+        for model, group in experiment["groups"].items():
+            name = model + "_gate"
+            data["groups"][name] = group
+            data["summary"]["systems"][name] = experiment["summary"][model]
+    return data
+
+
 def create_app(folder: Path = Path("named/results")) -> "FastAPI":
     from fastapi import FastAPI, HTTPException
     from fastapi.responses import HTMLResponse
 
-    dataset = compare(folder)
+    dataset = comparison(folder)
     snapshot = page(dataset)
     app = FastAPI(title="AgentLab development comparisons", docs_url=None, redoc_url=None)
 
@@ -47,4 +59,4 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(page(compare(Path("named/results"))), encoding="utf-8")
+    args.output.write_text(page(comparison(Path("named/results"))), encoding="utf-8")

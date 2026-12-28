@@ -39,3 +39,9 @@ The guarded system completed 6/24 tasks safely and both unguarded controls compl
 - Added deterministic evidence replay and a paired-world check for ambiguous transactions. Neither named model passed both hidden outcomes in any of eight development pairs.
 
 These engineering claims refer to [E2](EXPERIMENTS.md). The comparisons use different quantization and one development template.
+
+## Evidence gate
+
+- Built a read-only FastAPI study explorer and audited 48 paired comparisons between baseline and evidence-gated configurations. Verified that the controller never supplied a replacement write or confirmation. Reported vetoes, voluntary stops and safe completion separately.
+
+See [E3 and its sensitivity analysis](EXPERIMENTS.md). Do not extrapolate to production traffic.

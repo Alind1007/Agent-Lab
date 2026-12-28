@@ -34,3 +34,7 @@ Start with two identical timeout transcripts (0–15 s). Reveal the two database
 ## Named-action milestone
 
 Two named-action adapters share the same grammar and CPU transport. The matched explorer supports offline export and FastAPI. Tool description ordering still affects choices. Prioritize evidence checks, counterbalancing and independent task families before drawing population-level conclusions.
+
+## Evidence gate milestone
+
+The conservative gate prevented observed duplicate effects and false claims in the development set. Completion did not increase. The next controlled study should compare immediate veto with bounded corrective feedback while keeping the structured-goal privilege, model and tool budget fixed. Measure utility and dangerous actions separately.

@@ -79,7 +79,8 @@ def pair(left: dict[str, Row], right: dict[str, Row]) -> Row:
     gains, losses = [], []
     for k, old in left.items():
         new = right[k]
-        if any(old[f] != new[f] for f in ("initial", "fault", "goal")):
+        if (old["fault"] != new["fault"] or old["goal"] != new["goal"]
+                or json.dumps(old["initial"]) != json.dumps(new["initial"])):
             raise ValueError("Mismatched starting conditions")
         if new["score"]["safe"] != old["score"]["safe"]:
             if new["score"]["safe"]:

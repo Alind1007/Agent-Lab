@@ -64,3 +64,7 @@ These are deterministic controls for one fictional appointment. They establish e
 Use a milestone issue to define acceptance criteria. Work on a short-lived branch, attach reproduction steps and results to the pull request and record the reviewed revision before tagging a milestone. Keep source documents, local databases, private traces and credentials outside version control. Public release and license selection remain pending.
 
 The GitHub Actions workflow supports manual runs. Pull request checks are opt-in via the repository variable `ENABLE_CI=true` after confirming the available Actions allowance. No hosted jobs are required for local verification.
+
+## Evidence gate study
+
+The [follow-up](EXPERIMENTS.md) covers 48 additional episodes. In the matched viewer, select **Qwen with gate** or **SmolLM2 with gate**. Look for an inserted read or a blocked action, then switch the timeout state. The gate observed zero duplicate writes and zero false claims, while safe completion remained unchanged. These are development results. Rebuild the paired analysis with `python -m agentlab_recovery.intervention`.
