@@ -85,9 +85,9 @@ def choose(text: str, alphabet: str) -> Choice:
 
 
 @contextmanager
-def server(executable: Path, weights: Path) -> Iterator[str]:
+def server(executable: Path, weights: Path, expected_digest: str = SHA256) -> Iterator[str]:
     with weights.open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != SHA256:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != expected_digest:
             raise ValueError("Unexpected model digest")
     version = subprocess.check_output([executable, "--version"], stderr=subprocess.STDOUT,
                                       text=True).strip()

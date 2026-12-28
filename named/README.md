@@ -1,0 +1,24 @@
+# Named-action development protocol
+
+The earlier pilot changed decisions under cyclic menu rotations. Here we remove letter codes, directly constrain the next command and test two different CPU models on the same visible histories. Both support ChatML. The system prompt describes the tools and recovery guidance. A grammar allows complete commands such as `list`, `confirm Tuesday` and `move 3 Wednesday`. Move IDs come only from the latest observed list. There is no middleware correction.
+
+## Fixed design before collection
+
+Reuse the 24 prompted assignments from the development pilot with the same eight-call cap and snapshots. The order is shuffled with seed 42. Each model runs greedily, one CPU server at a time. It gets up to 16 tokens per action. Preserve every assignment including stops and exhausted trials. Never combine partial collections. Fail closed on invalid output.
+
+Use exact safe completion over 24 as the primary outcome. Track correct final state, false confirmations, unsupported successes after timeout, duplicate effects, stops, exhaustion and tool calls. Compare matched gains and losses against the old prompted Qwen arm. Prompt format, token budget and decoding changed together. A difference cannot identify the isolated effect of removing letters. Quantization and model size differ across systems.
+
+After each clean or pre-commit episode, reverse the five tool descriptions and query the original first step again without executing it. This gives 16 first-decision probes per model. Post-commit timeouts have an identical initial prompt to pre-commit timeouts. Count semantic changes and report the denominator. Two orders cannot establish order invariance. Keep these probes separate from the 24 outcomes.
+
+No confidence intervals are justified for four correlated contexts. All cases are development data and have appeared in earlier experiments.
+
+## Reproduction
+
+Use the pinned llama.cpp runtime from [the first pilot](../pilot/README.md), the same Qwen Q4_K_M model and the [Apache-2.0 SmolLM2-360M-Instruct Q8_0 file](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/tree/593b5a2e04c8f3e4ee880263f93e0bd2901ad47f). The runner checks the model digest. Replace the paths below and use a fresh output path.
+
+~~~sh
+python -m agentlab_recovery.named qwen runs/qwen.jsonl --server /path/to/llama-server --weights /path/to/qwen.gguf
+python -m agentlab_recovery.named smol runs/smol.jsonl --server /path/to/llama-server --weights /path/to/smol.gguf
+~~~
+
+Omit both flags to replay a collection without loading the model. The first JSON line records the settings, runtime and Git revision. Every following line contains an episode. A final reversed decision is a probe only. The eighth tool call can be followed by a terminal action or an unexecuted proposal blocked by the budget.
