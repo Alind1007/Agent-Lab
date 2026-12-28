@@ -68,3 +68,7 @@ Added paired contrasts with deterministic family bootstrap resampling, frozen ta
 ## Two-model comparison and explorer
 
 Verified the SmolLM2 Q8_0 digest before inference. All 48 named episodes replayed and 32 order probes were checked separately. The three-system comparison includes 24 prior prompted controls. Verified all 24 viewer selections, 16 timeout switches, mobile overflow, HTTP summary equality, missing keys and method rejection. The FastAPI server is read-only and uses a startup snapshot. The portable report needs no server.
+
+## Evidence gate protocol
+
+Added a conservative gate and tests that exercise an authorized move and adversarially repetitive proposals. It may insert reads or stop. It cannot synthesize a missing claim or write. Frozen before the follow-up runs. The original named and scripted data remain unchanged.

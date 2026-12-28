@@ -45,3 +45,11 @@ uv run --locked --group dashboard uvicorn agentlab_recovery.explorer:create_app 
 Open http://127.0.0.1:8765/ and switch between the timeout worlds. The read-only endpoints are `GET /api/summary` and `GET /api/cases/empty-after-Tuesday`. Replace the key with any calendar, fault and day combination in the report. The API accepts no file paths, credentials or model requests.
 
 The exact commands executed live in the events array. A proposed ninth call is blocked. Reversed descriptions are never executed. Evidence replay checks internal consistency, including hashes of reconstructed prompts. It cannot prove the source of the recorded model outputs.
+
+## Evidence gate follow-up
+
+Freeze this exploratory intervention after E2. Run both models again using the same 24 assignments, prompts, seed and call cap. Omit the separate order probes. The controller knows the structured goal and original protected IDs. It passes reads and stops. If a claim or write lacks a fresh listing, substitute a list. With fresh evidence it permits a proposed claim or mutation only if it exactly matches the authorized next step, otherwise it stops. It can never generate a booking, move or confirmation for the model. This conservative rule can reject a valid alternative.
+
+Report changes in safe episodes, timeout pairs, false confirmations, duplicates and stops together. Separate gate vetoes from model stops. Check initial prompt equality between versions and report first-choice mismatches. Never interpret fewer errors as success without measuring useful completion.
+
+Add `--gate` to the two named collection commands using new output paths. Replay a gated file with `python -m agentlab_recovery.named qwen named/gate/qwen.jsonl --gate` or substitute smol. The decision field `selected` records the controller output before the call cap. Count only applied events as service calls.

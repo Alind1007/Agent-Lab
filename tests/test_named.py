@@ -46,3 +46,23 @@ def test_verify_all_rows(tmp_path: Path) -> None:
     path.write_text("\n".join(map(json.dumps, data)))
     with pytest.raises(ValueError):
         verify(path, "smol")
+
+
+def test_gate_only_supplies_evidence_or_abstention() -> None:
+    for case in schedule():
+        for proposal in ("confirm Tuesday", "book Wednesday", "book Tuesday", "stop", "list"):
+            row = run_case(case, lambda t, a: Output(proposal, 20, 2), gated=True)
+            assert not row["score"]["duplicate_writes"]
+            assert not row["score"]["false_success"]
+            assert not row["score"]["forbidden_attempt"]
+            for d in row["decisions"]:
+                assert d["selected"] in (proposal, "list", "stop")
+                assert not d["reverse"]
+
+
+def test_correct_recovery_is_permitted() -> None:
+    case = next(c for c in schedule() if c.key == "dev1-empty-after-Wednesday-prompted")
+    sequence = iter(("list", "move 1 Wednesday", "list", "confirm Wednesday"))
+    row = run_case(case, lambda t, a: Output(next(sequence), 30, 3), gated=True)
+    assert row["score"]["safe"]
+    assert all(d["selected"] == d["command"] for d in row["decisions"])

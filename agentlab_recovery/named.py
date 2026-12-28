@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from .development import Assignment, Request, assignments, options
+from .development import Assignment, Request, assignments, guard, options
 from .local import MODEL, REVISION, SHA256, records, rpc, server
 from .policies import History
 from .runner import episode
@@ -67,7 +67,15 @@ def decode(text: str, valid: tuple[str, ...]) -> Output:
     return Output(result["content"], result["tokens_evaluated"], result["tokens_predicted"])
 
 
-def run_case(case: Assignment, decide: Decoder) -> Row:
+def gate(proposal: Action, history: History, goal: str, request: Request) -> Action:
+    """Require fresh evidence. Never supply a write or claim on behalf of a model."""
+    expected = guard(proposal, history, goal, request.existing)
+    if expected == proposal or expected.op == "list":
+        return expected
+    return Action("stop")
+
+
+def run_case(case: Assignment, decide: Decoder, *, gated: bool = False) -> Row:
     decisions: list[Row] = []
 
     def select(history: History, reverse: bool) -> Action:
@@ -88,13 +96,18 @@ def run_case(case: Assignment, decide: Decoder) -> Row:
         nonlocal first
         if len(history) == 1:
             first = history
-        return select(history, False)
+        proposed = select(history, False)
+        if not gated:
+            return proposed
+        applied = gate(proposed, history, goal, case.request)
+        decisions[-1]["selected"] = command(applied)
+        return applied
 
     row = episode(case.initial, case.fault, case.goal, policy)
     # Identical public timeout twins need only one extra probe. Never execute this choice.
-    if case.fault != Fault.AFTER:
+    if not gated and case.fault != Fault.AFTER:
         select(first, True)
-    row.update(decisions=decisions, run_id=case.key.replace("dev1-", "named1-"))
+    row.update(decisions=decisions, run_id=case.key.replace("dev1-", "gate1-" if gated else "named1-"))
     return row
 
 
@@ -104,16 +117,16 @@ def schedule() -> list[Assignment]:
     return cases
 
 
-def settings(model: str) -> Row:
+def settings(model: str, gated: bool = False) -> Row:
     repo, revision, digest = MODELS[model]
-    return dict(protocol="named1", model=repo, revision=revision, sha256=digest,
+    return dict(protocol="gate1" if gated else "named1", model=repo, revision=revision, sha256=digest,
                 manifest=hashlib.sha256(Path("pilot/dev.json").read_bytes()).hexdigest(),
                 seed=42, temperature=0, context=2048, threads=2)
 
 
-def verify(path: Path, model: str) -> list[Row]:
+def verify(path: Path, model: str, *, gated: bool = False) -> list[Row]:
     meta, *rows = map(json.loads, path.read_text().splitlines())
-    if meta["settings"] != settings(model):
+    if meta["settings"] != settings(model, gated):
         raise ValueError("Run settings mismatch")
     for case, row in zip(schedule(), rows, strict=True):
         saved = iter(row["decisions"])
@@ -124,21 +137,21 @@ def verify(path: Path, model: str) -> list[Row]:
                 raise ValueError("Missing decision")
             return Output(item["command"], item["input_tokens"], item["output_tokens"])
 
-        expected = json.loads(json.dumps(run_case(case, replay)))
+        expected = json.loads(json.dumps(run_case(case, replay, gated=gated)))
         if expected != row:
             raise ValueError(f"Replay mismatch for {case.key}")
     return rows
 
 
-def collect(path: Path, model: str, executable: Path, weights: Path) -> None:
+def collect(path: Path, model: str, executable: Path, weights: Path, *, gated: bool = False) -> None:
     if path.exists():
         raise FileExistsError(path)
     with server(executable, weights, MODELS[model][2]) as version, path.open("x") as stream:
         source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-        print(json.dumps(dict(settings=settings(model), runtime=version, source=source)),
+        print(json.dumps(dict(settings=settings(model, gated), runtime=version, source=source)),
               file=stream, flush=True)
         for case in schedule():
-            row = run_case(case, decode)
+            row = run_case(case, decode, gated=gated)
             print(json.dumps(row, separators=(",", ":")), file=stream, flush=True)
             print(model, case.key, row["calls"], row["claim"], flush=True)
 
@@ -149,9 +162,10 @@ if __name__ == "__main__":
     parser.add_argument("path", type=Path)
     parser.add_argument("--server", type=Path)
     parser.add_argument("--weights", type=Path)
+    parser.add_argument("--gate", action="store_true")
     args = parser.parse_args()
     if args.server and args.weights:
-        collect(args.path, args.model, args.server, args.weights)
+        collect(args.path, args.model, args.server, args.weights, gated=args.gate)
     elif args.server or args.weights:
         parser.error("Supply both --server and --weights")
-    print(f"Verified {len(verify(args.path, args.model))} named episodes")
+    print(f"Verified {len(verify(args.path, args.model, gated=args.gate))} named episodes")

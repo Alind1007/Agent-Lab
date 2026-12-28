@@ -12,7 +12,7 @@ def index(rows: list[Row]) -> dict[str, Row]:
     result = {}
     for r in rows:
         prefix, key = r["run_id"].split("-", 1)
-        if prefix not in ("named1", "dev1") or not key.endswith("-prompted"):
+        if prefix not in ("named1", "dev1", "gate1") or not key.endswith("-prompted"):
             raise ValueError("Expected a prompted assignment")
         key = key.removesuffix("-prompted")
         if key in result or not key.endswith(f"-{r['fault']}-{r['goal']}"):
