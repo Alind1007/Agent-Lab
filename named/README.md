@@ -22,3 +22,7 @@ python -m agentlab_recovery.named smol runs/smol.jsonl --server /path/to/llama-s
 ~~~
 
 Omit both flags to replay a collection without loading the model. The first JSON line records the settings, runtime and Git revision. Every following line contains an episode. A final reversed decision is a probe only. The eighth tool call can be followed by a terminal action or an unexecuted proposal blocked by the budget.
+
+## Secondary diagnostic added after seeing Qwen
+
+Count the eight pairs of pre- and post-commit timeout episodes for each system. Each pair has the same calendar and latest goal. Require identical public first replies and identical first prompt hashes. A pair succeeds only if both members pass the original grader. A correct guess in a single hidden state cannot pass the pair by itself. This descriptive robustness check does not establish that the policy explicitly reasoned about uncertainty. It does not change the primary labels.

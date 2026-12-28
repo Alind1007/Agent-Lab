@@ -56,3 +56,7 @@ Added a second pinned CPU model configuration, a named command decoder and an in
 ## Qwen named-command collection
 
 At 675a9b0, the 24 unguarded named-command episodes and 16 first-decision reversals completed. Replay passed. Seven episodes met the original safe criterion, including four correct guesses without a read after an ambiguous write. All seven kept the original Tuesday goal. There were 15 false confirmations. Changing the tool description order changed 11 of 16 first decisions. These findings motivated a secondary paired-world analysis. The original metric remains unchanged.
+
+## Matched analysis
+
+Added assignment-key joins with tests for duplicate rows, different initial states and mismatched first prompts. Qwen passed neither member or just one member of each timeout pair, giving zero jointly safe pairs out of eight. All 32 tests and strict typing passed. The original 24 scripted and 72 letter-based assignments reproduced their saved scores.
