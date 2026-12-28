@@ -9,3 +9,14 @@ Run from the repository root. Substitute smol and its matching weights for the s
 ~~~sh
 python -m agentlab_recovery.feedback qwen runs/feedback-qwen.jsonl --server /path/to/llama-server --weights /path/to/qwen.gguf
 ~~~
+
+## Review without running inference
+
+~~~sh
+python -m agentlab_recovery.feedback_report
+python -m agentlab_recovery.explorer runs/study.html
+~~~
+
+Open the exported HTML and scroll to the feedback section. Select a model and vetoed request to inspect the shared observation and both alternative decisions. The read-only API exposes the same analysis at `GET /api/feedback/qwen` and `GET /api/feedback/smol`.
+
+In the summary, calls include the common prefix. Additional calls exclude the prefix and terminal decisions. Token counts cover the continuation only. The first retry receives the rejection in its prompt. Subsequent decisions see public service history only. Repeated vetoes are a subset of stops. Report paired counts separately by model.

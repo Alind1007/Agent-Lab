@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from .feedback_report import study as feedback_study
 from .intervention import study
 from .matched import compare
 from .named import Row
@@ -26,6 +27,9 @@ def comparison(folder: Path) -> Row:
             name = model + "_gate"
             data["groups"][name] = group
             data["summary"]["systems"][name] = experiment["summary"][model]
+    feedback = folder.parent.parent / "feedback" / "results"
+    if feedback.is_dir():
+        data["feedback"] = feedback_study(feedback)
     return data
 
 
@@ -44,6 +48,13 @@ def create_app(folder: Path = Path("named/results")) -> "FastAPI":
     @app.get("/api/summary")
     def summary() -> Row:
         return dict(dataset["summary"])
+
+    @app.get("/api/feedback/{model}")
+    def feedback(model: str) -> Row:
+        results = dataset.get("feedback", {})
+        if model not in results:
+            raise HTTPException(404, "Unknown model")
+        return dict(results[model])
 
     @app.get("/api/cases/{key}")
     def cases(key: str) -> Row:

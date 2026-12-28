@@ -38,3 +38,7 @@ Two named-action adapters share the same grammar and CPU transport. The matched 
 ## Evidence gate milestone
 
 The conservative gate prevented observed duplicate effects and false claims in the development set. Completion did not increase. The next controlled study should compare immediate veto with bounded corrective feedback while keeping the structured-goal privilege, model and tool budget fixed. Measure utility and dangerous actions separately.
+
+## After the feedback study
+
+E4 observed only one safe rescue, on an unchanged request. The next priority is an independent, versioned scenario design. Specify rights, task identity, ambiguous user updates and allowed clarification outcomes. Validate with hand-written counterexamples before further model collection. Keep development and held-out families separate and plan a no-feedback repetition control to estimate decoding variability.

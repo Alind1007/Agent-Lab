@@ -33,3 +33,36 @@ def test_repair_can_complete_without_replacing_the_model() -> None:
     decisions = iter(["book Tuesday", "list", "confirm Tuesday"])
     row = fork(case, parent, arm, lambda t, a: Output(next(decisions), 120, 2))
     assert row["score"]["safe"] and row["calls"] == 4
+
+
+def test_paired_statistics_reject_omissions_and_duplicates() -> None:
+    from agentlab_recovery.feedback_report import summarize
+
+    rows = []
+    for case, parent, arm in branches("qwen"):
+        def decide(t: str, a: tuple[str, ...]) -> Output:
+            return Output("stop" if arm == "generic" else "confirm Tuesday", 100, 2)
+        rows.append(fork(case, parent, arm, decide))
+    result = summarize(rows[::-1])
+    assert result["changed_first_command"] == result["parents"] == 12
+    assert sum(result["outcomes"].values()) == 12
+    assert result["arms"]["generic"]["additional_calls"] == 0
+    with pytest.raises(ValueError):
+        summarize(rows[:-1])
+    with pytest.raises(ValueError):
+        summarize([*rows, rows[0]])
+
+
+def test_saved_pairs_match_reconstructed_feedback() -> None:
+    from agentlab_recovery.feedback_report import study
+
+    results = study()
+    for model, n in (("qwen", 12), ("smol", 19)):
+        data = results[model]
+        assert len(data["details"]) == data["summary"]["parents"] == n
+        for detail in data["details"].values():
+            assert detail["veto"] in detail["specific"]["notice"]
+            assert detail["veto"] in detail["generic"]["notice"]
+            assert detail["specific"]["notice"] != detail["generic"]["notice"]
+            for arm in ("generic", "specific"):
+                assert detail[arm]["trace"]

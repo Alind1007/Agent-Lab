@@ -68,3 +68,7 @@ The GitHub Actions workflow supports manual runs. Pull request checks are opt-in
 ## Evidence gate study
 
 The [follow-up](EXPERIMENTS.md) covers 48 additional episodes. In the matched viewer, select **Qwen with gate** or **SmolLM2 with gate**. Look for an inserted read or a blocked action, then switch the timeout state. The gate observed zero duplicate writes and zero false claims, while safe completion remained unchanged. These are development results. Rebuild the paired analysis with `python -m agentlab_recovery.intervention`.
+
+## Feedback after a veto
+
+The matched explorer includes a second-chance comparison for all 31 vetoed histories. Run `python -m agentlab_recovery.feedback_report` to rebuild the [E4 statistics](feedback/results/summary.json). Each parent has two continuations with a shared prefix. The [protocol](feedback/README.md) describes the pairing and inference costs.

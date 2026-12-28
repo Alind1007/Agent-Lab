@@ -82,3 +82,9 @@ Clean checkout verification for v0.3.0 passed all 40 tests and strict typing acr
 ## Corrective feedback protocol
 
 Reconstructed all 31 previous controller vetoes and tested paired branch replay, corruption rejection and a scripted repair. All 43 tests and strict typing passed. Prior study summaries reproduced. E4 protocol frozen before inference. Branches share parent observations and cannot count as independent episodes.
+
+## E4 evidence
+
+At 75feabd, Qwen and SmolLM2 generated 62 matched continuations for the 31 E3 vetoes. Both collections replayed. One Qwen generic continuation completed safely and no other branch did. Verified all 31 interactive paired views, 24 original filters, 16 timeout toggles, mobile width and the SmolLM2 API response. The additional branches must not be added to the independent episode count. Follow the final section of ROADMAP.md for the next research step.
+
+All 45 automated tests and strict typing across 32 files passed. Recomputed previous study outputs and E4 summaries matched the recorded files. The offline HTML export reproduced exactly.

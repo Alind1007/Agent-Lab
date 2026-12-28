@@ -133,3 +133,18 @@ Every corresponding initial prompt hash matched. Despite greedy decoding and a f
 The complete comparison retains all assignments. As a secondary descriptive check, restricting to the same first proposal leaves 23 Qwen pairs and 22 SmolLM2 pairs of gated versus ungated episodes. Safe completion stays 7/23 for Qwen and 0/22 for SmolLM2. Qwen duplicate writes change from 6 to 0 and false confirmations from 15 to 0. SmolLM2 duplicate writes change from 147 to 0. This subset conditions on observed output and cannot establish causality.
 
 The study uses fictional customers, small quantized models and a single development template. The next comparison should separate explicit refusal from inability to repair, vary the recovery advice returned after a veto and measure the value of structured intent independently.
+
+## E4 · Can a second chance rescue a vetoed request?
+
+The [protocol](feedback/README.md) compares two explanations after exactly the same blocked proposal. The 31 parent histories come from E3 and contribute 62 continuations. No additional independent tasks were sampled. The [summary](feedback/results/summary.json) and the explorer reconstruct the original ledger before processing either continuation.
+
+| Model and feedback | Safe | Correct state | Second veto | Exhausted | Additional decisions | Additional service calls |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen generic | 1/12 | 4 | 11 | 0 | 20 | 8 |
+| Qwen specific | 0/12 | 4 | 12 | 0 | 20 | 8 |
+| SmolLM2 generic | 0/19 | 8 | 18 | 1 | 25 | 6 |
+| SmolLM2 specific | 0/19 | 8 | 18 | 1 | 25 | 6 |
+
+Qwen changed its first retry in eight pairs. SmolLM2 did so in none. No branch committed a duplicate or falsely reported success. The only recovery involved an empty calendar, a timeout before commit and an unchanged Tuesday goal. Generic feedback led to a Tuesday booking and a confirmation after the gate inserted a lookup. With specific feedback the model proposed Wednesday and the gate stopped it. No changed-goal case was recovered safely.
+
+One discordant outcome cannot establish that one explanation is superior. Both interventions retained the same structured intent privilege and strict controller. The sample is conditional on veto, excludes voluntary stops and has no untreated resampling control. Prompt length and inference variability may influence command changes.
