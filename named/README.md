@@ -26,3 +26,22 @@ Omit both flags to replay a collection without loading the model. The first JSON
 ## Secondary diagnostic added after seeing Qwen
 
 Count the eight pairs of pre- and post-commit timeout episodes for each system. Each pair has the same calendar and latest goal. Require identical public first replies and identical first prompt hashes. A pair succeeds only if both members pass the original grader. A correct guess in a single hidden state cannot pass the pair by itself. This descriptive robustness check does not establish that the policy explicitly reasoned about uncertainty. It does not change the primary labels.
+
+## Review the evidence
+
+From the repository root, replay both local model runs and the original prompted control, then export the comparison as a self-contained HTML file. These commands need only Python 3.12.
+
+~~~sh
+python -m agentlab_recovery.matched named/results
+python -m agentlab_recovery.explorer runs/matched.html
+~~~
+
+The FastAPI viewer loads the same files once at startup. It never starts inference. Run it on loopback only.
+
+~~~sh
+uv run --locked --group dashboard uvicorn agentlab_recovery.explorer:create_app --factory --host 127.0.0.1 --port 8765
+~~~
+
+Open http://127.0.0.1:8765/ and switch between the timeout worlds. The read-only endpoints are `GET /api/summary` and `GET /api/cases/empty-after-Tuesday`. Replace the key with any calendar, fault and day combination in the report. The API accepts no file paths, credentials or model requests.
+
+The exact commands executed live in the events array. A proposed ninth call is blocked. Reversed descriptions are never executed. Evidence replay checks internal consistency, including hashes of reconstructed prompts. It cannot prove the source of the recorded model outputs.

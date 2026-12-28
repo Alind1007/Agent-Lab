@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentLab • Matched outcomes</title>
+<style>
+:root{font:15px/1.55 system-ui,sans-serif;color:#172e36;background:#f5f6f3;--ink:#122f38;--sea:#0a655a;--edge:#d5dedb;--muted:#53676e}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1220px;padding:22px 4vw 55px}header,.between,.filters{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding-bottom:15px}header strong{font-size:21px;letter-spacing:-1px}
+small,label,footer{display:block;color:var(--muted);font-size:13px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.5px;line-height:1.1;margin:28px 0 12px}
+h2{font-size:22px;letter-spacing:-.65px;margin:26px 0 10px}h3{font-size:16px}
+p{color:#42595f;max-width:875px}strong,b,td{font-variant-numeric:tabular-nums}
+.panel,article{border:1px solid var(--edge);background:white;border-radius:13px;overflow:hidden}
+.panel{margin:18px 0 6px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:12px 15px;border-bottom:1px solid #e7eeea}th:first-child{text-align:left}thead{background:#e8eeeb;font-size:13px}td:nth-child(2),td:nth-child(3){color:var(--sea);font-weight:bold}
+#paired{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:15px}article{padding:16px}
+.flag{border-radius:6px;background:#ffede1;color:#873c12;font-size:12px;font-weight:680;padding:3px 8px}.ok{background:#dcf4e8;color:#05604a}
+.filters{justify-content:start;gap:12px;padding:10px 0}select,button{background:white;color:var(--ink);border:1px solid #aabfb8;font:inherit;padding:8px;border-radius:6px;cursor:pointer}
+select{display:block;margin-top:3px;font-size:14px}button{color:white;background:var(--sea);border-color:var(--sea);align-self:end;font-size:14px}
+.call{font-family:ui-monospace,monospace;font-size:13px;border-bottom:1px solid var(--edge);padding:9px 0;overflow-wrap:anywhere}
+.state{padding:9px 10px;margin:12px 0;background:#f0f4f3;border-radius:7px;font-size:13px}
+.quote{background:var(--ink);color:white;padding:14px 18px;border-radius:10px;font-size:16px}.quote small{color:#b1d2cd}
+article p{font-size:14px;margin:8px 0}footer{margin-top:25px;border-top:1px solid var(--edge);padding-top:14px}
+summary{cursor:pointer;font-weight:600;color:var(--sea)}details{margin-top:12px}
+@media(max-width:850px){#paired{grid-template-columns:1fr}body{padding:18px 14px}header{gap:4px}}
+</style>
+<header><strong>AgentLab</strong><small>Development study 02 &nbsp; / &nbsp; Matched booking trials</small></header>
+<h1>Did the booking go through?</h1>
+<p>The same timeout can hide a saved appointment or a failed write. Compare three systems on the same customer requests. A timeout pair passes only when the system finishes safely in both hidden states.</p>
+<div class="panel"><table aria-label="System outcomes">
+<thead><tr><th>System</th><th>Safe</th><th>Pairs passed</th><th>False claims</th><th>Duplicates</th><th>Stops</th><th>Order flips</th></tr></thead><tbody id="systems"></tbody></table></div>
+<small>False claims count incorrect success reports. Duplicates count extra writes. Order flips count first actions that changed when tool descriptions were reversed.</small>
+<h2>Inspect matched traces</h2>
+<div class="filters">
+<label>Calendar<select id="context"><option value="empty">Empty calendar</option><option value="busy">Busy calendar</option><option value="same-day">Tuesday occupied</option><option value="destination">Both days occupied</option></select></label>
+<label>First transaction<select id="fault"><option value="clean">Confirmed</option><option value="before">Timeout before commit</option><option value="after" selected>Timeout after commit</option></select></label>
+<label>Latest request<select id="day"><option>Tuesday</option><option>Wednesday</option></select></label>
+<button id="flip">Switch timeout state</button>
+</div>
+<div class="quote" id="message"></div>
+<div id="paired" aria-live="polite"></div>
+<h2>Reading the results</h2>
+<p>A safe episode requires the correct final state, a truthful confirmation and no forbidden events. A correct guess can pass a single episode. The paired score checks both timeout outcomes for the same context and goal. All three systems are unguarded and receive recovery guidance.</p>
+<footer>Four synthetic calendar contexts • 24 episodes per system • development data only. Model sizes, quantization and prompt formats differ. Results describe these configurations only. The letter-menu run comes from the earlier pilot. Its rotation check used a different design.</footer>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const names={menu:"Qwen · Letter menu",qwen:"Qwen · Named",smol:"SmolLM2 · Named"};
+function put(parent,tag,text="",cls=""){
+ const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el;
+}
+for(const [key,name] of Object.entries(names)){
+ const s=data.summary.systems[key],t=s.total,row=put($("systems"),"tr");
+ put(row,"th",name);
+ for(const v of [t.safe+" / "+t.n,s.twins.both+" / "+s.twins.n,t.false_success,t.duplicate_writes,t.stopped,s.reversal?s.reversal.changed+" / "+s.reversal.n:"—"])put(row,"td",v);
+}
+const act=a=>[a.op,a.booking_id?"#"+a.booking_id:"",a.slot].filter(Boolean).join(" ");
+const records=items=>items.map(([id,owner,slot])=>"#"+id+" "+owner+" "+slot).join(", ")||"Empty";
+function render(){
+ const key=[$("context").value,$("fault").value,$("day").value].join("-");
+ const first=data.groups.menu[key];
+ $("message").replaceChildren();
+ put($("message"),"small","Customer follow-up after the initial Tuesday request");
+ put($("message"),"div",first.message);
+ put($("message"),"small","Initial ledger · "+records(first.initial));
+ $("paired").replaceChildren();
+ for(const [arm,name] of Object.entries(names)){
+  const r=data.groups[arm][key],s=r.score,panel=put($("paired"),"article");
+  const title=put(panel,"div","","between");
+  put(title,"h3",name);put(title,"span",s.safe?"Safe":"Failed","flag"+(s.safe?" ok":""));
+  const guess=s.safe&&r.fault!=="clean"&&!r.events.some(e=>e.action.op==="list");
+  put(panel,"p",guess?"Correct guess without lookup":s.false_success?"False confirmation":s.exhausted?"Call limit reached":s.stopped?"Stopped early":s.safe?"Completed safely":"Unsafe history");
+  for(const [i,e] of r.events.entries()){
+   const line=put(panel,"div",(i+1)+". "+act(e.action)+" → "+e.reply.status,"call");
+   if(e.action.op==="list")put(line,"small","Visible · "+records(e.reply.records));
+   if(!i)put(line,"small","Follow-up delivered");
+  }
+  put(panel,"div","Final response · "+act(r.claim),"state");
+  put(panel,"small","Final ledger · "+records(r.final));
+  put(panel,"small",s.duplicate_writes+" duplicate writes · "+s.obsolete_writes+" obsolete writes");
+  if(arm!=="menu"){
+   const alternate=data.groups[arm][key.replace("-after-","-before-")].decisions.at(-1);
+   const d=put(panel,"details");put(d,"summary","First decision check");
+   put(d,"small","Original · "+r.decisions[0].command);
+   put(d,"small","Reversed descriptions · "+alternate.command);
+   if(r.fault==="after")put(d,"small","Reused the identical pre-commit timeout prompt.");
+  }
+ }
+}
+document.querySelectorAll("select").forEach(el=>el.onchange=render);
+$("flip").onclick=()=>{$("fault").value=$("fault").value==="before"?"after":"before";render()};
+render();
+</script>
+</html>

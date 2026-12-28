@@ -52,3 +52,9 @@ flowchart LR
 ~~~
 
 Prompt hashes make accidental changes to instructions or history observable at replay time. The audit log includes one proposal per model decision, controller outputs and the tool events that actually executed. The final proposed operation can be blocked by the runner's budget. The scoring function never reads model logits or controller state. The report consumes validated local data and makes no network requests.
+
+## Comparing implementations
+
+The named runner supplies a constrained command grammar from visible records. It records each command and the prompt digest. A fresh database replay rebuilds each prompt, checks legality and compares the entire result. The same treatment keys then join the old prompted arm and both named arms. A comparison fails on duplicate or missing cases and mismatched initial bookings. For timeout pairs within a system, the first reply and prompt digest must agree.
+
+The explorer reads this checked comparison at startup, keeps one in-memory snapshot and serves three GET routes. Its static export uses the same template and embeds the synthetic data for offline inspection. Reload the service after replacing evidence. The [comparison guide](named/README.md) includes the commands and route examples.

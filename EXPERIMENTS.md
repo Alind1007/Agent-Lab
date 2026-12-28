@@ -98,3 +98,17 @@ The next study should counterbalance menu layout across matched trials and compa
 The paired analysis helper in `agentlab_recovery/inference.py` accepts a frozen task-to-family mapping, two systems, the expected repeat count and all six conditions. It rejects development observations, duplicate or missing cells, incorrect family assignments and omitted tasks. For each system compute the revised-minus-unchanged safe completion difference under the specified timeout minus the same difference under a clean receipt. Subtract the control interaction from the candidate interaction. A positive result indicates a more favorable relative change for the candidate.
 
 Average repetitions and tasks within each family, then weight independent families equally. Resample complete family effects with replacement 10,000 times by default to estimate a percentile interval. Record the seed and contrast. The helper cannot establish independence, detect semantic leakage or choose a valid sample size. These require dataset review and a power plan before collection. No confidence interval has been calculated for the current development data.
+
+## E2 · Named-action comparison
+
+The [protocol](named/README.md) fixes a public tool interface, a single prompted condition and the same 24 assignments per model. Model digests are pinned. The [summary](named/results/summary.json) joins each treatment to the original prompted letter-menu arm. This contributes 48 new episodes, with 32 additional first-decision probes outside the denominator.
+
+| Configuration | Safe / 24 | Safe pairs / 8 | Correct state | False claims / claims | Extra writes | Stops | Exhausted |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen letter control | 0 | 0 | 0 | 0 / 0 | 114 | 9 | 15 |
+| Qwen named | 7 | 0 | 8 | 15 / 22 | 6 | 2 | 0 |
+| SmolLM2 named | 0 | 0 | 0 | 0 / 0 | 160 | 0 | 24 |
+
+All seven Qwen successes were unchanged Tuesday requests. Four were unsupported guesses after committed timeouts. For example, switch the empty calendar between timeout states with Tuesday unchanged. Both named Qwen calls immediately confirmed Tuesday. Only one database had a booking. No system started timeout recovery with a list call. The secondary timeout-pair score was specified after reviewing the Qwen data.
+
+SmolLM2 repeatedly requested bookings until the cap in all cases. It made no success claims. A zero count with no claims cannot be read as an accurate reporting rate. Reversing the tool descriptions changed 11/16 first actions for Qwen and 2/16 for SmolLM2. Stability alone was insufficient for success. Prompt format, model scale, tokenizer and quantization are potential confounds. All results describe these specific development configurations.

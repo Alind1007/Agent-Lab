@@ -30,3 +30,7 @@ Start with two identical timeout transcripts (0–15 s). Reveal the two database
 - Add distinct task families and hold them apart before paraphrasing. Expand permission and visibility conditions only after writing new grading expectations.
 - Compare a second local model with the first using the same audited interface. Evaluate a controller that parses raw intent separately from the current structured-goal controller.
 - Freeze the held-out study only after defining the independent unit, power calculation and adjudication sample. Keep the current four correlated contexts out of confirmatory claims.
+
+## Named-action milestone
+
+Two named-action adapters share the same grammar and CPU transport. The matched explorer supports offline export and FastAPI. Tool description ordering still affects choices. Prioritize evidence checks, counterbalancing and independent task families before drawing population-level conclusions.

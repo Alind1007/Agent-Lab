@@ -64,3 +64,7 @@ Added assignment-key joins with tests for duplicate rows, different initial stat
 ## Statistical checks for future held-out runs
 
 Added paired contrasts with deterministic family bootstrap resampling, frozen task coverage checks and development split rejection. Synthetic tests confirm equal family weighting under unequal task counts, repeatability and rejection of incomplete cells, missing tasks, split contamination and duplicate assignments. No held-out or population-level claims are made.
+
+## Two-model comparison and explorer
+
+Verified the SmolLM2 Q8_0 digest before inference. All 48 named episodes replayed and 32 order probes were checked separately. The three-system comparison includes 24 prior prompted controls. Verified all 24 viewer selections, 16 timeout switches, mobile overflow, HTTP summary equality, missing keys and method rejection. The FastAPI server is read-only and uses a startup snapshot. The portable report needs no server.

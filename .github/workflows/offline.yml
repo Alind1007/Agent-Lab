@@ -25,3 +25,6 @@ jobs:
       - run: python -m agentlab_recovery.report pilot/results runs/dashboard
       - run: diff pilot/results/summary.json runs/dashboard/summary.json
       - run: python -m agentlab_recovery.rotation pilot/results/rotation.json
+      - run: python -m agentlab_recovery.matched named/results > runs/matched.json
+      - run: diff named/results/summary.json runs/matched.json
+      - run: python -m agentlab_recovery.explorer runs/matched.html

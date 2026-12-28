@@ -32,3 +32,10 @@ No language model performance bullets are available. After verification, cite a 
 - Diagnosed action-menu sensitivity with 48 additional single-decision probes. All eight tested prompt groups changed their selected action under at least one rotation.
 
 The guarded system completed 6/24 tasks safely and both unguarded controls completed 0/24. The controller supplied corrective actions. These observations cannot support a claim that the model learned to recover.
+
+## Two-model study
+
+- Compared two local instruction models on 48 matched episodes with grammar-constrained commands. Built an offline and FastAPI trace viewer and identified four unsupported successes among seven passing Qwen episodes.
+- Added deterministic evidence replay and a paired-world check for ambiguous transactions. Neither named model passed both hidden outcomes in any of eight development pairs.
+
+These engineering claims refer to [E2](EXPERIMENTS.md). The comparisons use different quantization and one development template.

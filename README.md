@@ -4,7 +4,17 @@ A Tuesday booking times out. Before the agent can check whether it exists, the c
 
 This offline Python and SQLite benchmark records committed effects separately from tool responses. It checks whether a policy honors the latest request, preserves unrelated records and reports the outcome accurately.
 
-## Explore the local model pilot
+## Compare both local models
+
+Open a side-by-side trace explorer for Qwen2.5-0.5B and SmolLM2-360M with named commands and the earlier Qwen letter-menu control. Change a timeout from before commit to after commit to see what the agent can infer from its observations.
+
+~~~sh
+python -m agentlab_recovery.explorer runs/matched.html
+~~~
+
+Open `runs/matched.html` in a browser. The export replays all included assignments locally. The [study guide](named/README.md) covers the read-only FastAPI server, response schema and model reproduction commands.
+
+## Explore the original local model pilot
 
 We ran 72 episodes with Qwen2.5-0.5B-Instruct on CPU. Both unguarded arms had zero safe completions. The guarded system completed 6/24 safely, with the controller supplying corrective actions. In a separate sensitivity check, changing menu layout altered the selected action in all eight prompt groups. These exploratory results highlight a measurement problem. See the [analysis](EXPERIMENTS.md) and [protocol](pilot/README.md).
 

@@ -20,3 +20,9 @@ Use the Word plan’s six primary cells and atomic move. Cancel-and-rebook intro
 Use a small Apache-2.0 Qwen model in a CPU-only llama.cpp process. A single constrained letter keeps inference inexpensive and removes JSON syntax as a confound. It also introduces a possible menu-position effect. A separate cyclic rotation probe tests this risk. Before generalizing, compare with a counterbalanced menu and independently validated structured calls.
 
 Keep inference and visualization separate. A self-contained report works without an inference server, live database or credentials. Defer the FastAPI service until multi-run browsing or live experiment management needs it. Use the original fixed-case grader unchanged for comparability and expose unsupported successful guesses as a secondary statistic.
+
+## Named commands and evidence access
+
+The action grammar uses validated commands with IDs from the most recent list. This removes arbitrary letters and makes the transcript easier to inspect. It still exposes a sequence of tool descriptions and a fixed grammar. We reverse only the descriptions to test one source of ordering sensitivity.
+
+The read-only FastAPI application and standalone HTML share a single renderer. They load checked, synthetic recordings. No endpoint executes a model or accepts a path. Keep inference offline and separate from presentation. No database server is needed for this volume.
