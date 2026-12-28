@@ -52,3 +52,7 @@ All 24 automated tests and strict typing passed. The 24 original scripted traces
 ## Named-action protocol
 
 Added a second pinned CPU model configuration, a named command decoder and an independent reversal of the tool description order. Before collection, 30 tests and strict typing passed. Both previous benchmark suites replayed with unchanged scores. New tests cover action validation, visibility of move IDs, paired timeout observations and tamper detection.
+
+## Qwen named-command collection
+
+At 675a9b0, the 24 unguarded named-command episodes and 16 first-decision reversals completed. Replay passed. Seven episodes met the original safe criterion, including four correct guesses without a read after an ambiguous write. All seven kept the original Tuesday goal. There were 15 false confirmations. Changing the tool description order changed 11 of 16 first decisions. These findings motivated a secondary paired-world analysis. The original metric remains unchanged.
