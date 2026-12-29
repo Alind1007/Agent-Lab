@@ -108,3 +108,7 @@ Both deterministic controls produced identical traces across all 24 paired updat
 Froze rights-chat-v1 across 128 scripted decisions in 48 assignments (112 distinct inputs). All 16 timeout pairs had identical prompt text and command tuples before listing and differed after listing. Decoder tests covered hidden-record changes, protected appointments, stale IDs, invalid commands, token bounds and budget exhaustion. The protocol permits visible but unauthorized proposals for grading.
 
 All 57 tests passed and strict typing passed across 38 files. Node fixture checks, scripted replay, rotation and HTML export succeeded. Earlier scripted evidence, study summaries and rights control outputs matched saved files. The audit used scripted actions and no new model or held-out observations.
+
+## Replayable local rights runner
+
+Added collection and offline verification for the two pinned local models. Tests inject an inference timeout after a protected cancellation and check invalid output, altered effects, prompt drift, token bounds, model mismatch, missing, duplicate and reordered assignments. All 60 tests and strict typing across 40 files passed. Node checks, replay, rotation and HTML export succeeded. Earlier saved scores, traces and study summaries matched. No model results are inferred from these software checks.
