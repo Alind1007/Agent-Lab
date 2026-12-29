@@ -1,6 +1,7 @@
 """Public rights-dev1 decoder interface. No assignment or target enters this module."""
 import hashlib
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from .local import records
@@ -88,12 +89,13 @@ class Decision:
 class Policy:
     """One instance per episode. Invalid decoder output aborts collection without a retry."""
 
-    def __init__(self, decoder: Decoder):
+    def __init__(self, decoder: Decoder, renderer: Callable[[View], Turn] = render):
+        self.renderer = renderer
         self.decoder = decoder
         self.decisions: list[Decision] = []
 
     def __call__(self, view: View) -> Action:
-        turn = render(view)
+        turn = self.renderer(view)
         out = self.decoder(turn.text, turn.commands)
         if (type(out.input_tokens) is not int or not 0 < out.input_tokens <= 2048
                 or type(out.output_tokens) is not int or not 0 < out.output_tokens <= 16):

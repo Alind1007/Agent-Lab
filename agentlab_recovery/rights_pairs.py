@@ -25,7 +25,7 @@ def outcomes(rows: list[Episode], forced: bool) -> Row:
 
 
 def contrast(pairs: dict[str, dict[str, Episode]], prior: dict[str, Episode],
-             keys: list[str]) -> Row:
+             keys: list[str], *, repeat_forced: bool = False) -> Row:
     repeat = [pairs["repeat"][k] for k in keys]
     read = [pairs["read"][k] for k in keys]
     before = [prior[k] for k in keys]
@@ -37,7 +37,7 @@ def contrast(pairs: dict[str, dict[str, Episode]], prior: dict[str, Episode],
 
         changes = [int(success(b)) - int(success(a)) for a, b in zip(repeat, read, strict=True)]
         transitions[kind] = dict(gains=changes.count(1), losses=changes.count(-1))
-    return dict(repeat=outcomes(repeat, False), read=outcomes(read, True),
+    return dict(repeat=outcomes(repeat, repeat_forced), read=outcomes(read, True),
                 transitions=transitions, comparable_repeats=len(comparable),
                 changed_sequences=sum([d.response for d in a.decisions] !=
                                       [d.response for d in b.decisions] for a, b in comparable),

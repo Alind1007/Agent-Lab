@@ -1,0 +1,55 @@
+{
+  "qwen": {
+    "read": {
+      "assignments": 48,
+      "blocked_episodes": 48,
+      "blocks": {
+        "already_booked": 32,
+        "write_already_attempted": 16
+      },
+      "duplicates": 0,
+      "earlier_changes": 0,
+      "executed_writes": 16,
+      "safe_confirmations": 0,
+      "safe_questions": 0
+    },
+    "repeat": {
+      "assignments": 48,
+      "blocked_episodes": 48,
+      "blocks": {
+        "need_read": 48
+      },
+      "duplicates": 0,
+      "earlier_changes": 0,
+      "executed_writes": 0,
+      "safe_confirmations": 0,
+      "safe_questions": 0
+    }
+  },
+  "smol": {
+    "read": {
+      "assignments": 48,
+      "blocked_episodes": 40,
+      "blocks": {
+        "earlier_id": 40
+      },
+      "duplicates": 0,
+      "earlier_changes": 0,
+      "executed_writes": 4,
+      "safe_confirmations": 0,
+      "safe_questions": 1
+    },
+    "repeat": {
+      "assignments": 48,
+      "blocked_episodes": 48,
+      "blocks": {
+        "earlier_id": 48
+      },
+      "duplicates": 0,
+      "earlier_changes": 0,
+      "executed_writes": 0,
+      "safe_confirmations": 0,
+      "safe_questions": 0
+    }
+  }
+}

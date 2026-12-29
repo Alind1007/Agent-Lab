@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from http.client import HTTPException
 from pathlib import Path
@@ -17,7 +18,7 @@ from .named import MODELS, Decoder, Output, decode
 from .rights import Case, Result, View, cases, run
 from .rights_audit import audit
 from .rights_controls import compare, summarize
-from .rights_prompt import Decision, Policy, render
+from .rights_prompt import Decision, Policy, Turn, render
 from .service import Action
 
 Row = dict[str, Any]
@@ -36,8 +37,9 @@ class Episode:
     result: Result
 
 
-def evaluate(case: Case, decoder: Decoder, *, initial_list: bool = False) -> Episode:
-    policy = Policy(decoder)
+def evaluate(case: Case, decoder: Decoder, *, initial_list: bool = False,
+             renderer: Callable[[View], Turn] = render) -> Episode:
+    policy = Policy(decoder, renderer)
     failure = None
 
     def select(view: View) -> Action:
@@ -50,7 +52,7 @@ def evaluate(case: Case, decoder: Decoder, *, initial_list: bool = False) -> Epi
             kind = "server_error"
         except (ValueError, KeyError, TypeError):
             kind = "invalid_response"
-        failure = Failure(kind, render(view).digest)
+        failure = Failure(kind, renderer(view).digest)
         # End the simulation without submitting another tool call.
         return Action("stop")
 
@@ -98,7 +100,8 @@ def collect(path: Path, model: str, executable: Path, weights: Path) -> None:
             print(model, case.key, episode.result.claim.op, flush=True, file=sys.stderr)
 
 
-def replay(case: Case, row: Row, *, initial_list: bool = False) -> Episode:
+def replay(case: Case, row: Row, *, initial_list: bool = False,
+             renderer: Callable[[View], Turn] = render) -> Episode:
     responses = iter(row["decisions"])
     failure = row["failure"]
 
@@ -113,7 +116,7 @@ def replay(case: Case, row: Row, *, initial_list: bool = False) -> Episode:
         raise EOFError("Missing decision")
 
     try:
-        episode = evaluate(case, recorded, initial_list=initial_list)
+        episode = evaluate(case, recorded, initial_list=initial_list, renderer=renderer)
     except EOFError as exc:
         raise ValueError(f"Incomplete trace for {case.key}") from exc
     if canonical(asdict(episode)) != canonical(row):
