@@ -109,3 +109,23 @@ def test_independent_checker() -> None:
     result_js = subprocess.run(["node", "-e", script], input=json.dumps(plans), text=True,
                                capture_output=True, check=True)
     assert json.loads(result_js.stdout) == verdicts
+
+
+def test_update_blind_controls() -> None:
+    from pathlib import Path
+
+    from agentlab_recovery.rights_controls import ask, compare, finish
+
+    results = compare()
+    assert results == json.loads(Path("rights/controls.json").read_text())
+    assert results["finish"]["keep"]["safe_confirmations"] == 24
+    assert results["finish"]["revise"]["missed_clarification"] == 10
+    assert results["ask"]["revise"]["safe_clarifications"] == 10
+    assert results["ask"]["revise"]["episodes_with_incorrect_write"] == 0
+    for key, case in ROWS.items():
+        if "/keep/" in key:
+            twin = ROWS[key.replace("/keep/", "/revise/")]
+            for policy in (ask, finish):
+                original, revised = run(case, policy), run(twin, policy)
+                assert original.events == revised.events
+                assert original.claim == revised.claim

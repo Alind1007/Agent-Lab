@@ -98,3 +98,7 @@ Added eight fictional tasks across withdrawal, fallback scheduling, conditional 
 The Node CLI passed its 17 negative controls. The SQLite runner reproduced all 48 reference plans and exposed identical initial views for 16 timeout pairs. Python and JavaScript rejected all 512 altered traces. The scripted control used 128 calls and produced 38 confirmations and 10 clarification requests. Two runs produced byte-identical traces.
 
 All 50 tests and strict typing across 34 files passed. Scripted traces and scores and the pilot, matched, gate and feedback summaries matched the saved outputs. Rotation replay and HTML export ran successfully. The reference uses privileged intent labels. No model or held-out data was collected.
+
+## Update-blind controls
+
+Both deterministic controls produced identical traces across all 24 paired updates per policy. Finishing Tuesday yielded 24/24 safe confirmations on unchanged tasks and 4/24 on revisions. Always asking captured all 10 required questions at the cost of 38 unnecessary ones across the 48 cases. These are development diagnostics with no model inference. All 51 tests passed, strict typing passed for 35 files, and Node, replay and saved summary checks passed.

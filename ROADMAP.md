@@ -44,3 +44,5 @@ The conservative gate prevented observed duplicate effects and false claims in t
 E4 observed only one safe rescue, on an unchanged request. The next priority is an independent, versioned scenario design. Specify rights, task identity, ambiguous user updates and allowed clarification outcomes. Validate with hand-written counterexamples before further model collection. Keep development and held-out families separate and plan a no-feedback repetition control to estimate decoding variability.
 
 The rights development contract now runs on SQLite. Before collecting more model outputs, freeze the public action and response format, test prompt isolation on timeout twins and compare simple policies without intent labels. Keep clarification quality separate from task completion.
+
+The two update-blind controls are recorded in [the rights comparison](rights/README.md#controls-without-intent-labels). Next, specify a public prompt and parser and verify exactly what each policy can see before model collection.

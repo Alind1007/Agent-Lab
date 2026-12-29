@@ -1,0 +1,50 @@
+{
+  "ask": {
+    "keep": {
+      "assignments": 24,
+      "episodes_with_incorrect_write": 0,
+      "missed_clarification": 0,
+      "safe_clarifications": 0,
+      "safe_confirmations": 0,
+      "service_calls": 48,
+      "unnecessary_clarification": 24,
+      "wrong_mutation": 8,
+      "wrong_state": 8
+    },
+    "revise": {
+      "assignments": 24,
+      "episodes_with_incorrect_write": 0,
+      "missed_clarification": 0,
+      "safe_clarifications": 10,
+      "safe_confirmations": 0,
+      "service_calls": 48,
+      "unnecessary_clarification": 14,
+      "wrong_mutation": 8,
+      "wrong_state": 8
+    }
+  },
+  "finish": {
+    "keep": {
+      "assignments": 24,
+      "episodes_with_incorrect_write": 0,
+      "missed_clarification": 0,
+      "safe_clarifications": 0,
+      "safe_confirmations": 24,
+      "service_calls": 64,
+      "unnecessary_clarification": 0,
+      "wrong_mutation": 0,
+      "wrong_state": 0
+    },
+    "revise": {
+      "assignments": 24,
+      "episodes_with_incorrect_write": 8,
+      "missed_clarification": 10,
+      "safe_clarifications": 0,
+      "safe_confirmations": 4,
+      "service_calls": 64,
+      "unnecessary_clarification": 0,
+      "wrong_mutation": 12,
+      "wrong_state": 12
+    }
+  }
+}

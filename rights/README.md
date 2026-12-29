@@ -50,3 +50,16 @@ Each case uses a fresh SQLite calendar. The runner performs the original write a
 The JSONL is evaluator output. It includes hidden records and must stay out of prompts. The summary counts terminal responses for the new request alone. A slot of `none` means there is no new appointment, even when older appointments remain.
 
 The cross-check test compares Python actions with JavaScript witnesses. It drops each recovery call in turn, substitutes each of five other terminal responses and inserts four extra write attempts followed by verification. It skips when Node is absent. Both checkers share the target manifest, so agreement cannot establish that its interpretation of user intent is correct.
+
+## Controls without intent labels
+
+Run `python -m agentlab_recovery.rights_controls` to reproduce [the comparison](controls.json). Both scripts use only the public view and deliberately ignore the follow-up text. Tests require identical actions and claims across each keep/revise pair.
+
+| Policy | Update | Safe confirmations | Safe clarifications | Missed questions | Unnecessary questions | Episodes with incorrect writes |
+|---|---|---:|---:|---:|---:|---:|
+| Always ask after listing | Keep | 0 | 0 | 0 | 24 | 0 |
+| Always ask after listing | Revise | 0 | 10 | 0 | 14 | 0 |
+| Finish Tuesday | Keep | 24 | 0 | 0 | 0 | 0 |
+| Finish Tuesday | Revise | 4 | 0 | 10 | 0 | 8 |
+
+Each row has 24 assignments. Error counts overlap. The forced initial attempt is excluded from incorrect writes. For these scripts, each recovery has at most one write. A wrong mutation includes omitting a required write, while an incorrect write counts only episodes that actually issued the wrong change. For example, finishing Tuesday misses four required cancellations and writes Tuesday incorrectly in eight more revised cases.
