@@ -9,3 +9,7 @@ From the root run the following for each model, using a new file for fresh colle
 ~~~sh
 python -m agentlab_recovery.rights_read smol runs/smol-pair.jsonl --server /path/to/llama-server --weights /path/to/smol.gguf
 ~~~
+
+## Paired analysis
+
+Run `python -m agentlab_recovery.rights_pairs` when both model files are complete. The report regenerates the original traces as well as both fresh arms. A gain is an assignment that newly meets a safe outcome definition with the controller read. A loss is the reverse. Compare successful questions and confirmations separately. Changed sequences compare all accepted command strings on complete original/repeat pairs, ignoring token counts. The post-write check counts episodes where a successful list followed the last recovery write attempt, including unsuccessful writes. Its denominator is episodes with recovery write attempts. The initial Tuesday attempt is excluded from write counts.

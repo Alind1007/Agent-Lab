@@ -122,3 +122,7 @@ Added a standalone comparison with 48 expandable assignments and four histories 
 ## Paired initial read protocol
 
 Froze the 96-episode schedule per model and the read intervention before collection. Tests cover equal call budgets, attribution, initial ID visibility, swapped arm rejection and complete paired replay. All 65 tests and typing across 44 files passed. Node, earlier replay, summary comparisons and both HTML exports succeeded.
+
+## Paired measurement
+
+Added gain and loss counts by safe response type, original/repeat command agreement, separate controller and model reads, and verification after the last attempted write. Synthetic tests cover offsetting gains and losses, a stale read and inference failure after a write. All 67 tests and strict typing across 46 files passed. The prior evidence checks and exports passed. Paired model data is excluded from this code increment while collection runs.
