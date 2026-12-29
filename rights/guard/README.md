@@ -25,3 +25,18 @@ Run `python -m agentlab_recovery.rights_space` to reproduce [the enumeration](sp
 The 48 assignments yielded 2,896 prefixes and 20,272 terminal paths. None changed earlier records, created duplicates or attempted unverified writes. Every assignment retained a safe path. Of 464 safe paths, 240 include a recovery write. Redundant lists count as distinct paths, so these totals cannot estimate model success rates.
 
 Only 16 of 128 initial write options match the required change. There are 32 ineffective moves to the existing day. The grader rejects those as failed changes. The menu checks structural constraints and leaves intent and terminal correctness to the model.
+
+## Inspect the recorded comparison
+
+Open guard.html in the replay kit, or run `python -m agentlab_recovery.rights_read_view runs/guard.html --guard`. Both columns include the controller's first list. The left side uses the previous read study. The right side uses fresh constrained decoding.
+
+1. Filter to Qwen, Revise, After and expand Coaching. The controller sees the saved Tuesday booking. Qwen avoids a duplicate, lists five more times and asks a valid question. Tour has the other gain.
+2. Switch to SmolLM2, Revise, Clean and expand Repair. The earlier run in this case preserved both appointments. With the guard, the model cancels the new appointment 6 and leaves earlier appointment 2 intact. Its next list shows the removal, yet it still asks about a Tuesday appointment.
+3. Compare safe questions with write checks. The two constrained models always ended with the same question, even after successful verification calls. A read establishes what the model could observe. It cannot establish that the model understood the update.
+
+All scenarios are development data. See [Qwen](qwen.json) and [SmolLM2](smol.json) for outcomes by subset. To replay the saved runs from the repository root, omit server and weight arguments.
+
+~~~sh
+python -m agentlab_recovery.rights_mask qwen rights/guard/qwen.jsonl
+python -m agentlab_recovery.rights_mask smol rights/guard/smol.jsonl
+~~~

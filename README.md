@@ -107,3 +107,17 @@ Open `runs/paired.html` and filter by model, follow-up and initial write. Each m
 ## Private offline replay kit
 
 Run `python -m agentlab_recovery.rights_bundle --build runs/AgentLab-replay.zip` with a new output filename. Extract the archive and run `python -m agentlab_recovery.rights_bundle --check` from its root. Open paired.html for the [100-second demonstration and interview guide](rights/read/DEMO.md). The kit includes the fictional development evidence, Python replay source and two standalone pages. It omits weights, local environments and server logs. Checksums detect changes to files and do not attest authorship.
+
+## What the write guard protects
+
+The [guard study](EXPERIMENTS.md#guarding-writes-from-public-history) compares the previous controller read with the same read plus a restricted write menu. The guard prevented duplicates and changes to earlier appointments. The models still made mistakes about what the customer wanted.
+
+~~~sh
+python -m agentlab_recovery.rights_guard
+python -m agentlab_recovery.rights_space
+python -m agentlab_recovery.rights_mask qwen rights/guard/qwen.jsonl
+python -m agentlab_recovery.rights_mask smol rights/guard/smol.jsonl
+python -m agentlab_recovery.rights_read_view runs/guard.html --guard
+~~~
+
+Open `runs/guard.html` or guard.html in the updated replay kit. The [walkthrough](rights/guard/README.md#inspect-the-recorded-comparison) contrasts a successful clarification with a cancellation that the structural guard could not prevent.

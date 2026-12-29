@@ -142,3 +142,9 @@ All 48 scripted plans remained executable. Replay of the previous 192 model hist
 ## Exhaustive constrained continuation check
 
 Enumerated all 2,896 reachable SQLite prefixes and 20,272 terminal paths under the frozen menu. All assignments retained safe paths. No earlier changes, duplicates or unverified writes were reachable. The initial audit incorrectly assumed every permitted mutation changed state. Moving a new booking to its own day disproved that assumption. Counted those 32 initial options explicitly and kept the frozen rule and grader unchanged. All 74 tests and strict typing over 54 files passed, including prior offline evidence and replay checks.
+
+## Restricted menu development results and replay kit
+
+Replayed 96 additional episodes (478 model decisions, zero recorded inference failures). Neither model produced a duplicate or changed an earlier appointment. Qwen gained two safe questions and SmolLM2 lost one. No safe confirmations occurred. Both models asked about Tuesday on every assignment. The comparison uses the historical read control and is descriptive.
+
+All 75 tests and strict typing over 54 files passed. Node, previous evidence comparisons and exports passed. Clean extraction verified 384 episodes and three pages. Two builds produced identical archives. The earlier paired viewer reproduced byte-for-byte. HTML structure was tested without browser rendering.

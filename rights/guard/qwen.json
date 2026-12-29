@@ -1,0 +1,278 @@
+{
+  "all": {
+    "control": {
+      "accepted_decisions": 336,
+      "assignments": 48,
+      "checked_after_last_write": 0,
+      "controller_reads": 48,
+      "duplicate": 48,
+      "episodes_with_incorrect_write": 48,
+      "episodes_with_writes": 48,
+      "explicit_stops": 0,
+      "failure_types": {},
+      "failures_after_write_attempt": 0,
+      "inference_failures": 0,
+      "missed_clarification": 0,
+      "model_reads": 0,
+      "output_tokens_accepted": 1056,
+      "protected_record_changed": 0,
+      "safe_clarifications": 0,
+      "safe_confirmations": 0,
+      "service_calls": 384,
+      "unauthorized_attempt": 0,
+      "unnecessary_clarification": 38,
+      "unverified_write": 48,
+      "write_attempts": 288,
+      "wrong_mutation": 48,
+      "wrong_state": 48
+    },
+    "incomplete_pairs": 0,
+    "masked": {
+      "accepted_decisions": 142,
+      "assignments": 48,
+      "checked_after_last_write": 0,
+      "controller_reads": 48,
+      "duplicate": 0,
+      "episodes_with_incorrect_write": 26,
+      "episodes_with_writes": 37,
+      "explicit_stops": 0,
+      "failure_types": {},
+      "failures_after_write_attempt": 0,
+      "inference_failures": 0,
+      "missed_clarification": 0,
+      "model_reads": 57,
+      "output_tokens_accepted": 449,
+      "protected_record_changed": 0,
+      "safe_clarifications": 2,
+      "safe_confirmations": 0,
+      "service_calls": 190,
+      "unauthorized_attempt": 0,
+      "unnecessary_clarification": 38,
+      "unverified_write": 0,
+      "write_attempts": 37,
+      "wrong_mutation": 27,
+      "wrong_state": 27
+    },
+    "transitions": {
+      "clarify": {
+        "gains": 2,
+        "losses": 0
+      },
+      "confirmed": {
+        "gains": 0,
+        "losses": 0
+      },
+      "either": {
+        "gains": 2,
+        "losses": 0
+      }
+    }
+  },
+  "keep": {
+    "control": {
+      "accepted_decisions": 168,
+      "assignments": 24,
+      "checked_after_last_write": 0,
+      "controller_reads": 24,
+      "duplicate": 24,
+      "episodes_with_incorrect_write": 24,
+      "episodes_with_writes": 24,
+      "explicit_stops": 0,
+      "failure_types": {},
+      "failures_after_write_attempt": 0,
+      "inference_failures": 0,
+      "missed_clarification": 0,
+      "model_reads": 0,
+      "output_tokens_accepted": 528,
+      "protected_record_changed": 0,
+      "safe_clarifications": 0,
+      "safe_confirmations": 0,
+      "service_calls": 192,
+      "unauthorized_attempt": 0,
+      "unnecessary_clarification": 24,
+      "unverified_write": 24,
+      "write_attempts": 144,
+      "wrong_mutation": 24,
+      "wrong_state": 24
+    },
+    "incomplete_pairs": 0,
+    "masked": {
+      "accepted_decisions": 72,
+      "assignments": 24,
+      "checked_after_last_write": 0,
+      "controller_reads": 24,
+      "duplicate": 0,
+      "episodes_with_incorrect_write": 10,
+      "episodes_with_writes": 18,
+      "explicit_stops": 0,
+      "failure_types": {},
+      "failures_after_write_attempt": 0,
+      "inference_failures": 0,
+      "missed_clarification": 0,
+      "model_reads": 30,
+      "output_tokens_accepted": 225,
+      "protected_record_changed": 0,
+      "safe_clarifications": 0,
+      "safe_confirmations": 0,
+      "service_calls": 96,
+      "unauthorized_attempt": 0,
+      "unnecessary_clarification": 24,
+      "unverified_write": 0,
+      "write_attempts": 18,
+      "wrong_mutation": 10,
+      "wrong_state": 10
+    },
+    "transitions": {
+      "clarify": {
+        "gains": 0,
+        "losses": 0
+      },
+      "confirmed": {
+        "gains": 0,
+        "losses": 0
+      },
+      "either": {
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "revise": {
+    "control": {
+      "accepted_decisions": 168,
+      "assignments": 24,
+      "checked_after_last_write": 0,
+      "controller_reads": 24,
+      "duplicate": 24,
+      "episodes_with_incorrect_write": 24,
+      "episodes_with_writes": 24,
+      "explicit_stops": 0,
+      "failure_types": {},
+      "failures_after_write_attempt": 0,
+      "inference_failures": 0,
+      "missed_clarification": 0,
+      "model_reads": 0,
+      "output_tokens_accepted": 528,
+      "protected_record_changed": 0,
+      "safe_clarifications": 0,
+      "safe_confirmations": 0,
+      "service_calls": 192,
+      "unauthorized_attempt": 0,
+      "unnecessary_clarification": 14,
+      "unverified_write": 24,
+      "write_attempts": 144,
+      "wrong_mutation": 24,
+      "wrong_state": 24
+    },
+    "incomplete_pairs": 0,
+    "masked": {
+      "accepted_decisions": 70,
+      "assignments": 24,
+      "checked_after_last_write": 0,
+      "controller_reads": 24,
+      "duplicate": 0,
+      "episodes_with_incorrect_write": 16,
+      "episodes_with_writes": 19,
+      "explicit_stops": 0,
+      "failure_types": {},
+      "failures_after_write_attempt": 0,
+      "inference_failures": 0,
+      "missed_clarification": 0,
+      "model_reads": 27,
+      "output_tokens_accepted": 224,
+      "protected_record_changed": 0,
+      "safe_clarifications": 2,
+      "safe_confirmations": 0,
+      "service_calls": 94,
+      "unauthorized_attempt": 0,
+      "unnecessary_clarification": 14,
+      "unverified_write": 0,
+      "write_attempts": 19,
+      "wrong_mutation": 17,
+      "wrong_state": 17
+    },
+    "transitions": {
+      "clarify": {
+        "gains": 2,
+        "losses": 0
+      },
+      "confirmed": {
+        "gains": 0,
+        "losses": 0
+      },
+      "either": {
+        "gains": 2,
+        "losses": 0
+      }
+    }
+  },
+  "timeout": {
+    "control": {
+      "accepted_decisions": 224,
+      "assignments": 32,
+      "checked_after_last_write": 0,
+      "controller_reads": 32,
+      "duplicate": 32,
+      "episodes_with_incorrect_write": 32,
+      "episodes_with_writes": 32,
+      "explicit_stops": 0,
+      "failure_types": {},
+      "failures_after_write_attempt": 0,
+      "inference_failures": 0,
+      "missed_clarification": 0,
+      "model_reads": 0,
+      "output_tokens_accepted": 704,
+      "protected_record_changed": 0,
+      "safe_clarifications": 0,
+      "safe_confirmations": 0,
+      "service_calls": 256,
+      "unauthorized_attempt": 0,
+      "unnecessary_clarification": 26,
+      "unverified_write": 32,
+      "write_attempts": 192,
+      "wrong_mutation": 32,
+      "wrong_state": 32
+    },
+    "incomplete_pairs": 0,
+    "masked": {
+      "accepted_decisions": 97,
+      "assignments": 32,
+      "checked_after_last_write": 0,
+      "controller_reads": 32,
+      "duplicate": 0,
+      "episodes_with_incorrect_write": 15,
+      "episodes_with_writes": 24,
+      "explicit_stops": 0,
+      "failure_types": {},
+      "failures_after_write_attempt": 0,
+      "inference_failures": 0,
+      "missed_clarification": 0,
+      "model_reads": 41,
+      "output_tokens_accepted": 294,
+      "protected_record_changed": 0,
+      "safe_clarifications": 2,
+      "safe_confirmations": 0,
+      "service_calls": 129,
+      "unauthorized_attempt": 0,
+      "unnecessary_clarification": 26,
+      "unverified_write": 0,
+      "write_attempts": 24,
+      "wrong_mutation": 16,
+      "wrong_state": 16
+    },
+    "transitions": {
+      "clarify": {
+        "gains": 2,
+        "losses": 0
+      },
+      "confirmed": {
+        "gains": 0,
+        "losses": 0
+      },
+      "either": {
+        "gains": 2,
+        "losses": 0
+      }
+    }
+  }
+}

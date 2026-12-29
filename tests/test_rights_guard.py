@@ -70,3 +70,21 @@ def test_masked_replay() -> None:
     bad = evaluate(case, lambda t, c: Output("cancel 4", 150, 2), initial_list=True, renderer=constrained)
     assert bad.failure and len(bad.result.events) == 2
     assert replay(case, asdict(bad), initial_list=True, renderer=constrained) == bad
+
+
+def test_guard_evidence() -> None:
+    import json
+
+    from agentlab_recovery.rights_guard import study
+    from agentlab_recovery.rights_mask import FOLDER, report
+
+    assert study() == json.loads((FOLDER / "veto.json").read_text())
+    for model in ("qwen", "smol"):
+        result = report(FOLDER / f"{model}.jsonl", model)
+        assert result == json.loads((FOLDER / f"{model}.json").read_text())
+        for arm in ("control", "masked"):
+            stats = result["all"][arm]
+            assert stats["controller_reads"] == 48
+            assert stats["service_calls"] == 96 + stats["model_reads"] + stats["write_attempts"]
+        assert result["all"]["masked"]["protected_record_changed"] == 0
+        assert result["all"]["masked"]["duplicate"] == 0

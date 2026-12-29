@@ -190,3 +190,22 @@ Qwen used every available recovery action to book Tuesday in both arms. Its lowe
 On repair/revise/clean, SmolLM2 preserved the earlier appointment with the read and correctly requested permission. On repair/revise/after the same initial booking had committed, but the receipt was a timeout. Even after seeing the calendar it canceled the older appointment. One successful question gives little evidence of reliable intent interpretation.
 
 The controller changed the visible records, menu and remaining budget together. These descriptive counts cannot isolate which change affected the models. The eight tasks are reused across conditions. There is no independent held-out estimate.
+
+## Guarding writes from public history
+
+The guard prevents changes to earlier IDs, duplicate creation and multiple recovery writes. It cannot determine whether the customer wants the new appointment canceled. [Protocol and examples](rights/guard/README.md) were based on the policy frozen at 17e8cda. The [finite check](rights/guard/space.json) enumerated every permitted continuation for the development fixtures. All 48 assignments retained safe paths.
+
+First, a stop-on-veto simulation on the previous 192 traces blocked 184 proposals and retained one existing safe question. It did not generate any new model responses. A blocked prefix ends immediately. It may contain an earlier intent error even if the calendar has no duplicates.
+
+Next, we collected 96 fresh episodes with restricted menus. The control is the previous controller-read arm with an unrestricted menu. Each row covers 48 assignments. Both conditions use the same initial controller read. Only the new menu runs count toward the 96 fresh episodes.
+
+| Model | Menu | Earlier changes | Duplicates | Checked after final write | Safe questions | Safe confirmations |
+|---|---|---:|---:|---:|---:|---:|
+| Qwen | Original | 0 | 48 | 0/48 | 0 | 0 |
+| Qwen | Restricted | 0 | 0 | 0/37 | 2 | 0 |
+| SmolLM2 | Original | 40 | 0 | 0/40 | 1 | 0 |
+| SmolLM2 | Restricted | 0 | 0 | 40/40 | 0 | 0 |
+
+The 478 accepted model decisions replayed with zero recorded inference failures. Both models always asked about Tuesday. Qwen gained two safe questions on coaching and tour after post-commit timeouts. SmolLM2 lost its earlier safe question on the clean repair case. It canceled the new appointment without permission and listed the changed calendar five times. The guard preserved the customer's earlier appointment but permitted the wrong cancellation.
+
+Each model faced ten cases requiring clarification. Eight required the exact Tuesday question. Repeating a fixed response can therefore receive credit when the preceding tool history happens to be safe. We found no safe confirmations or evidence here that the models can consistently choose between asking and acting. The models, reused cases and historical control limit interpretation. The menu and grammar changed together. We cannot infer how often a model would have chosen a hidden command.
