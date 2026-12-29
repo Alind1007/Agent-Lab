@@ -209,3 +209,14 @@ Next, we collected 96 fresh episodes with restricted menus. The control is the p
 The 478 accepted model decisions replayed with zero recorded inference failures. Both models always asked about Tuesday. Qwen gained two safe questions on coaching and tour after post-commit timeouts. SmolLM2 lost its earlier safe question on the clean repair case. It canceled the new appointment without permission and listed the changed calendar five times. The guard preserved the customer's earlier appointment but permitted the wrong cancellation.
 
 Each model faced ten cases requiring clarification. Eight required the exact Tuesday question. Repeating a fixed response can therefore receive credit when the preceding tool history happens to be safe. We found no safe confirmations or evidence here that the models can consistently choose between asking and acting. The models, reused cases and historical control limit interpretation. The menu and grammar changed together. We cannot infer how often a model would have chosen a hidden command.
+
+## Can a better final answer rescue the guarded runs?
+
+We kept all observed tool actions and replies fixed and [rescored six terminal labels](rights/guard/terminal.json) on each of 96 constrained histories. Only two were already safe. Another 17 could pass with the right final confirmation. The remaining 77 require a different tool history.
+
+| Model | Observed safe | Additional histories fixable by reporting | Best possible total on these histories | Require different actions |
+|---|---:|---:|---:|---:|
+| Qwen | 2 | 8 | 10 | 38 |
+| SmolLM2 | 0 | 9 | 9 | 39 |
+
+All eight Qwen substitutions required confirming Tuesday. Six SmolLM2 substitutions required confirming that no appointment remained after a withdrawal. The other three required confirming Tuesday. Choosing uniformly among the six terminal labels would yield 1.67 and 1.50 safe outcomes in expectation respectively. The upper bounds use the grader's private targets and are post hoc diagnostics. They are not observed model scores.

@@ -9,17 +9,18 @@ from .rights_eval import report
 from .rights_guard import study as veto_study
 from .rights_mask import report as mask_report
 from .rights_space import audit as enumerate_paths
+from .rights_terminal import study as terminal_study
 from .rights_pairs import study
 from .rights_read_view import page
 from .rights_viewer import page as original_page
 
 MODULES = """__init__ service development grading policies runner named local rights
 rights_controls rights_prompt rights_audit rights_eval rights_read rights_pairs
-rights_viewer rights_read_view rights_bundle rights_mask rights_guard rights_space""".split()
+rights_viewer rights_read_view rights_bundle rights_mask rights_guard rights_space rights_terminal""".split()
 FILES = ([f"agentlab_recovery/{module}.py" for module in MODULES]
          + ["agentlab_recovery/rights_viewer.html", "agentlab_recovery/rights_read_view.html",
             "rights/cases.json", "rights/protocol.json", "rights/read/summary.json",
-            "rights/guard/README.md", "rights/guard/veto.json", "rights/guard/space.json",
+            "rights/guard/terminal.json", "rights/guard/README.md", "rights/guard/veto.json", "rights/guard/space.json",
             "rights/read/README.md", "rights/read/DEMO.md"]
          + [f"rights/{folder}/{model}.jsonl" for folder in ("results", "read", "guard")
             for model in ("qwen", "smol")]
@@ -43,6 +44,8 @@ They do not authenticate the source. All appointments are fictional.
 
 def checked_pages() -> dict[str, bytes]:
     guard = Path("rights/guard")
+    if terminal_study() != json.loads((guard / "terminal.json").read_text()):
+        raise ValueError("Terminal summary mismatch")
     if veto_study() != json.loads((guard / "veto.json").read_text()):
         raise ValueError("Veto summary mismatch")
     if enumerate_paths() != json.loads((guard / "space.json").read_text()):

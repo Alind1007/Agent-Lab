@@ -148,3 +148,7 @@ Enumerated all 2,896 reachable SQLite prefixes and 20,272 terminal paths under t
 Replayed 96 additional episodes (478 model decisions, zero recorded inference failures). Neither model produced a duplicate or changed an earlier appointment. Qwen gained two safe questions and SmolLM2 lost one. No safe confirmations occurred. Both models asked about Tuesday on every assignment. The comparison uses the historical read control and is descriptive.
 
 All 75 tests and strict typing over 54 files passed. Node, previous evidence comparisons and exports passed. Clean extraction verified 384 episodes and three pages. Two builds produced identical archives. The earlier paired viewer reproduced byte-for-byte. HTML structure was tested without browser rendering.
+
+## Final response diagnostic
+
+Rescored all six reporting labels on 96 verified constrained histories. Two were safe, 17 more could be repaired by reporting alone and 77 required different tool actions. These are hypothetical substitutions with private grading targets. All 77 tests passed, typing covered 56 files, earlier checks and isolated replay passed, and two updated kit builds matched byte-for-byte.

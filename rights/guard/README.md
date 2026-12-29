@@ -40,3 +40,9 @@ All scenarios are development data. See [Qwen](qwen.json) and [SmolLM2](smol.jso
 python -m agentlab_recovery.rights_mask qwen rights/guard/qwen.jsonl
 python -m agentlab_recovery.rights_mask smol rights/guard/smol.jsonl
 ~~~
+
+## Final response diagnostic
+
+Run `python -m agentlab_recovery.rights_terminal` to reconstruct [the terminal audit](terminal.json). Each of six possible confirmation and clarification labels replaces the final answer on each verified constrained history. Stop cannot pass this grader. Each fixed label gets the same 48 histories per model. The uniform reference is the mean safe count across the six labels, equivalent to choosing uniformly on each assignment in expectation.
+
+The oracle selects the passing label per assignment if one exists, using private grading targets. Its total is an upper bound for changing only the answer on these exact histories. The repairable list contains the additional successes beyond observed results. These substitutions are hypothetical and provide no evidence that a model could select the right label.

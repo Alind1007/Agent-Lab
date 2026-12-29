@@ -121,3 +121,5 @@ python -m agentlab_recovery.rights_read_view runs/guard.html --guard
 ~~~
 
 Open `runs/guard.html` or guard.html in the updated replay kit. The [walkthrough](rights/guard/README.md#inspect-the-recorded-comparison) contrasts a successful clarification with a cancellation that the structural guard could not prevent.
+
+Run `python -m agentlab_recovery.rights_terminal` for the [final response diagnostic](rights/guard/terminal.json). Of 96 guarded histories, two passed, 17 could pass with a different final answer and 77 required different tool actions.
