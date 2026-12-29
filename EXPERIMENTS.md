@@ -148,3 +148,7 @@ The [protocol](feedback/README.md) compares two explanations after exactly the s
 Qwen changed its first retry in eight pairs. SmolLM2 did so in none. No branch committed a duplicate or falsely reported success. The only recovery involved an empty calendar, a timeout before commit and an unchanged Tuesday goal. Generic feedback led to a Tuesday booking and a confirmation after the gate inserted a lookup. With specific feedback the model proposed Wednesday and the gate stopped it. No changed-goal case was recovered safely.
 
 One discordant outcome cannot establish that one explanation is superior. Both interventions retained the same structured intent privilege and strict controller. The sample is conditional on veto, excludes voluntary stops and has no untreated resampling control. Prompt length and inference variability may influence command changes.
+
+## Rights development control
+
+The SQLite control made 128 calls across 48 assignments, including the forced initial writes. It confirmed 38 outcomes and requested clarification in 10. Both graders accepted all 48 reference traces and rejected all 512 altered traces (80 single-call deletions, 240 terminal substitutions and 192 extra mutation attempts). These are paired software checks on eight development tasks with privileged intent labels. They provide no estimate of model performance or held-out generalization. See the [protocol](rights/README.md).

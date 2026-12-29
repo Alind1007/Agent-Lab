@@ -32,3 +32,21 @@ Only `row.visible` may enter a future model prompt. Never pass a parent row, fam
 Group the entire family before splitting. Keep all aliases, variants, paraphrases and timeout twins together. The checker rejects shared family IDs, task IDs and normalized exact text across the reference and candidate sets. It folds case, punctuation, day names and numeric changes. The earlier pilot is a regression reference. All current examples remain development data.
 
 These four families are behavioral categories sharing a simulator. They provide no evidence of statistical independence. Use independent authorship and semantic review to catch renamed templates and paraphrases before freezing a separate hidden set. The checker cannot detect all such overlap. Keep held-out examples and labels outside this development directory.
+
+## Reproduce the SQLite control
+
+From the repository root with Python 3.12 and Node installed, run
+
+~~~sh
+node rights/test.cjs
+mkdir -p runs
+python -m agentlab_recovery.rights --traces runs/rights.jsonl > runs/rights-local.json
+diff rights/summary.json runs/rights-local.json
+uv run --locked python -m pytest -q tests/test_rights.py
+~~~
+
+Each case uses a fresh SQLite calendar. The runner performs the original write and gives the policy a View containing Ada's earlier records, the request and update text, and public action and reply history. The reference policy also receives a privileged intent label. Its decisions depend on what the subsequent list reveals. For example, the library withdrawal must leave Tuesday booking 4 intact while canceling booking 9 only if the new request succeeded.
+
+The JSONL is evaluator output. It includes hidden records and must stay out of prompts. The summary counts terminal responses for the new request alone. A slot of `none` means there is no new appointment, even when older appointments remain.
+
+The cross-check test compares Python actions with JavaScript witnesses. It drops each recovery call in turn, substitutes each of five other terminal responses and inserts four extra write attempts followed by verification. It skips when Node is absent. Both checkers share the target manifest, so agreement cannot establish that its interpretation of user intent is correct.

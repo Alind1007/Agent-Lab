@@ -92,3 +92,9 @@ All 45 automated tests and strict typing across 32 files passed. Recomputed prev
 ## Rights and clarification development fixtures
 
 Added eight fictional tasks across withdrawal, fallback scheduling, conditional permission and clarification. The JavaScript audit core ran in an isolated V8 runtime. It accepted all 48 reference sequences, checked 16 indistinguishable timeout pairs, identified 10 required clarification cells and rejected 17 negative controls. No held-out or model observations were collected. The cloud executor failed to start due to a session limit, so the Node CLI and Python suite were not run in this session. The next integration step is to exercise the fixture contract against SQLite and the Python runner before any new model collection.
+
+## Rights SQLite integration
+
+The Node CLI passed its 17 negative controls. The SQLite runner reproduced all 48 reference plans and exposed identical initial views for 16 timeout pairs. Python and JavaScript rejected all 512 altered traces. The scripted control used 128 calls and produced 38 confirmations and 10 clarification requests. Two runs produced byte-identical traces.
+
+All 50 tests and strict typing across 34 files passed. Scripted traces and scores and the pilot, matched, gate and feedback summaries matched the saved outputs. Rotation replay and HTML export ran successfully. The reference uses privileged intent labels. No model or held-out data was collected.

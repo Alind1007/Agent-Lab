@@ -1,0 +1,11 @@
+{
+  "assignments": 48,
+  "outcomes": {
+    "clarify Tuesday": 8,
+    "clarify none": 2,
+    "confirmed Tuesday": 28,
+    "confirmed Wednesday": 4,
+    "confirmed none": 6
+  },
+  "service_calls": 128
+}
