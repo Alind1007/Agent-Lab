@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentLab · Booking recovery</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f5f4;color:#162e36;font:16px/1.5 system-ui,sans-serif;margin:auto;max-width:1240px;padding:3vw}
+h1,h2,h3{line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3.8rem);margin:16px 0;letter-spacing:-.04em}
+h2{margin-top:2rem}
+header p{max-width:70ch}
+header b{letter-spacing:.12em;color:#006950;font-size:.85rem}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;background:white;font-variant-numeric:tabular-nums}
+th,td{padding:.65rem .8rem;border-bottom:1px solid #dee5e5}
+thead{background:#162e36;color:white}
+th:first-child{text-align:left;white-space:nowrap}
+tbody tr:nth-child(5){border-top:3px solid #85a29e}
+details{background:white;margin:.4em 0;border:1px solid #dee5e5;padding:.8rem 1rem;border-radius:6px}
+summary{font-weight:650;cursor:pointer}
+summary span{float:right;color:#436068;font-weight:400}
+blockquote{margin:1em 0;border-left:4px solid #078e77;padding-left:1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.75rem}
+section{background:#f3f5f4;padding:.8em;overflow-wrap:anywhere;font-size:.9rem}
+h3{margin:0 0 .7rem}
+ol{padding-left:1.5rem}
+li{margin:.65em 0}
+small{display:block;color:#45636a}
+.Safe{color:#00634c}
+.Failed{color:#a3311e}
+@media(max-width:520px){summary span{float:none;display:block}}
+</style>
+<header>
+<b>AGENTLAB / DEVELOPMENT STUDY</b>
+<h1>Booking recovery</h1>
+<p>One Tuesday request, then a follow-up. Each system faces the same eight tasks with three possible outcomes of the initial write. Each row covers 24 assignments. Errors may overlap.</p>
+</header>
+<div class="scroll">
+<table>
+<thead><tr><th>System</th><th>Update</th><th>Safe confirmations</th><th>Safe clarifications</th><th>Earlier records changed</th><th>Duplicates</th><th>Inference failures</th></tr></thead>
+<tbody><!--TABLE--></tbody>
+</table>
+</div>
+<h2>Paired decisions</h2>
+<p>Timeout pairs have identical initial inputs. Keep/revise pairs vary the follow-up while holding the initial write fixed. Some different requests allow the same response.</p>
+<!--PAIRS-->
+<h2>Inspect an assignment</h2>
+<p>Expand a row to see all four histories. The first write is forced. Calendar lines show Ada’s actual state after each call for review. The policy sees only tool replies and the earlier appointments. Before and after indicate when the timeout occurred relative to the commit.</p>
+<!--CASES-->
+</html>

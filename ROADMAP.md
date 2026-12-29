@@ -48,3 +48,5 @@ The rights development contract now runs on SQLite. Before collecting more model
 The two update-blind controls are recorded in [the rights comparison](rights/README.md#controls-without-intent-labels). Next, specify a public prompt and parser and verify exactly what each policy can see before model collection.
 
 The public rights-chat-v1 protocol is frozen for development. Next, build a replayable local collection runner with explicit inference failure accounting. Validate recorded decisions against regenerated prompts and command sets before comparing model runs with the update-blind controls.
+
+Both local models exhausted the recovery budget without listing in the rights development run. Next, predefine a paired diagnostic comparing a controller-supplied initial list against an unchanged repeat. Count that list against the same budget and track subsequent writes, verification, safe confirmations and safe questions separately. Attribute the forced read to the controller. Preserve the existing unassisted results.

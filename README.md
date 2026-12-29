@@ -80,3 +80,15 @@ The [development fixtures](rights/README.md) cover withdrawal, fallback scheduli
 Run `python -m agentlab_recovery.rights --traces runs/rights.jsonl` from the repository root to execute the scripted control on SQLite. Compare stdout with [the expected summary](rights/summary.json). The control receives the intended meaning of each update. Its results measure fixture consistency only.
 
 Run `python -m agentlab_recovery.rights_audit` to verify the [public decoder protocol](rights/README.md#public-decoder-protocol) and compare the output with [the frozen fingerprint](rights/protocol.json). This checks timeout visibility and command parsing without inference.
+
+## Inspect the rights development study
+
+Both local models failed all 48 assignments each. Qwen repeatedly created bookings and SmolLM2 repeatedly attempted cancellations. The [results and limitations](EXPERIMENTS.md#rights-development-model-runs) explain why identical final responses can hide different effects.
+
+~~~sh
+python -m agentlab_recovery.rights_eval qwen rights/results/qwen.jsonl
+python -m agentlab_recovery.rights_eval smol rights/results/smol.jsonl
+python -m agentlab_recovery.rights_viewer runs/rights.html
+~~~
+
+Open `runs/rights.html` locally to compare each verified model history with both scripted controls. The export uses no external services. See the [collection protocol](rights/README.md#local-evaluation-and-replay) for fresh CPU runs.

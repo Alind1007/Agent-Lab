@@ -76,3 +76,12 @@ def test_full_schedule(tmp_path: Path) -> None:
         path.write_text("\n".join([header, *changed]))
         with pytest.raises(ValueError):
             verify(path, "smol")
+
+
+@pytest.mark.parametrize("model", ["smol", "qwen"])
+def test_recorded_development_evidence(model: str) -> None:
+    import json
+
+    folder = Path("rights/results")
+    result = report(folder / f"{model}.jsonl", model)
+    assert result == json.loads((folder / f"{model}.json").read_text())
