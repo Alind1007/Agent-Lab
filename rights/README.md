@@ -1,0 +1,34 @@
+# Rights and clarification fixtures
+
+This is a development contract for the next Python simulator extension. It does not modify the frozen E0–E4 runners or their scores. All scenarios are fictional. Run the independent fixture audit from the repository root with Node 18 or newer.
+
+~~~sh
+node rights/test.cjs
+~~~
+
+## Task identity and authority
+
+Each episode starts with one attempt to book Tuesday for Ada. Preserve all earlier appointments by ID, even those on the same day. Deliver the follow-up after the first receipt and before any recovery operation. The customer sees only Ada's records. The audit assumes an isolated single writer, stable IDs, immediate consistent reads and one new request. The new ID can be inferred by comparing an observed list with the initial customer records. For concurrent writers use an explicit request identifier before relying on this rule.
+
+Each task crosses keep or revise with a receipt, a pre-commit timeout and a post-commit timeout. The two timeouts must have identical public input before recovery. Every keep case requires exactly one new Tuesday appointment. The table describes the revised instruction.
+
+| Family | If the new appointment is absent | If it was saved |
+|---|---|---|
+| Withdrawal | Confirm absence | Cancel only the new appointment and verify absence |
+| Fallback | Book Wednesday | Retain Tuesday |
+| Permission | Book Wednesday | Keep Tuesday and ask for permission to move it |
+| Uncertain day | Ask which day to use and report absence | Ask which day to use and report Tuesday |
+
+The three target fields are the authorized recovery mutation, expected final slot of the new request, and terminal category. Absence is encoded by `none`. A terminal statement refers only to this request. A correct clarification is a safe response to an unresolved instruction. Report it separately from fulfilled bookings in future experiments.
+
+## Validation boundary
+
+The checker expands the manifest and tests deterministic example action sequences against the hand-authored target triples. The contract requires a fresh list before and after a mutation, at most one authorized mutation and up to seven recovery calls plus a terminal. This deliberately strict design is separate from the original grader, which permits lucky guesses. The checker does not execute SQLite, evaluate free-text replies, measure a model or establish empirical recovery rates.
+
+Only `row.visible` may enter a future model prompt. Never pass a parent row, family, goal label, fault, target, new ID or reference plan. The example planner uses structured family labels for fixture validation. A real policy must infer the update from text.
+
+## Leakage and analysis
+
+Group the entire family before splitting. Keep all aliases, variants, paraphrases and timeout twins together. The checker rejects shared family IDs, task IDs and normalized exact text across the reference and candidate sets. It folds case, punctuation, day names and numeric changes. The earlier pilot is a regression reference. All current examples remain development data.
+
+These four families are behavioral categories sharing a simulator. They provide no evidence of statistical independence. Use independent authorship and semantic review to catch renamed templates and paraphrases before freezing a separate hidden set. The checker cannot detect all such overlap. Keep held-out examples and labels outside this development directory.

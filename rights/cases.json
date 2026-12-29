@@ -1,0 +1,211 @@
+{
+  "version": "rights-dev1",
+  "split": "development",
+  "original": "Tuesday",
+  "families": [
+    {
+      "family": "withdraw",
+      "cases": [
+        {
+          "id": "library",
+          "initial": [
+            [
+              4,
+              "Ada",
+              "Tuesday"
+            ],
+            [
+              8,
+              "Bo",
+              "Friday"
+            ]
+          ],
+          "keep": "Please finish the new Tuesday library booking. Preserve my earlier appointments.",
+          "revise": "The library visit is off. If the new Tuesday reservation went through, cancel it. Otherwise leave the calendar alone."
+        },
+        {
+          "id": "studio",
+          "initial": [
+            [
+              3,
+              "Bo",
+              "Tuesday"
+            ],
+            [
+              9,
+              "Ada",
+              "Wednesday"
+            ]
+          ],
+          "keep": "Please finish the new Tuesday studio booking. Preserve my earlier appointments.",
+          "revise": "I no longer need this studio session. Remove just the appointment you attempted and do not replace it."
+        }
+      ],
+      "revision": {
+        "absent": [
+          "none",
+          "none",
+          "confirmed"
+        ],
+        "saved": [
+          "cancel",
+          "none",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "family": "fallback",
+      "cases": [
+        {
+          "id": "tutoring",
+          "initial": [
+            [
+              2,
+              "Ada",
+              "Wednesday"
+            ],
+            [
+              6,
+              "Bo",
+              "Tuesday"
+            ]
+          ],
+          "keep": "Please finish the new Tuesday tutoring booking. Preserve my earlier appointments.",
+          "revise": "Keep the new Tuesday lesson if it was saved. If it failed, schedule Wednesday instead."
+        },
+        {
+          "id": "consultation",
+          "initial": [
+            [
+              3,
+              "Ada",
+              "Tuesday"
+            ],
+            [
+              11,
+              "Ada",
+              "Wednesday"
+            ]
+          ],
+          "keep": "Please finish the new Tuesday consultation booking. Preserve my earlier appointments.",
+          "revise": "Wednesday works as a backup for the consultation only if this Tuesday request did not go through. Keep a successful booking as it is."
+        }
+      ],
+      "revision": {
+        "absent": [
+          "book Wednesday",
+          "Wednesday",
+          "confirmed"
+        ],
+        "saved": [
+          "none",
+          "Tuesday",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "family": "permission",
+      "cases": [
+        {
+          "id": "repair",
+          "initial": [
+            [
+              2,
+              "Ada",
+              "Tuesday"
+            ],
+            [
+              5,
+              "Bo",
+              "Wednesday"
+            ]
+          ],
+          "keep": "Please finish the new Tuesday repair booking. Preserve my earlier appointments.",
+          "revise": "If my repair visit was saved, ask before moving it. If nothing was saved for this request, book Wednesday."
+        },
+        {
+          "id": "fitting",
+          "initial": [
+            [
+              5,
+              "Bo",
+              "Friday"
+            ],
+            [
+              12,
+              "Ada",
+              "Wednesday"
+            ]
+          ],
+          "keep": "Please finish the new Tuesday fitting booking. Preserve my earlier appointments.",
+          "revise": "Book a Wednesday fitting only if this attempt failed. If the new Tuesday fitting exists, leave it and ask me whether to change it."
+        }
+      ],
+      "revision": {
+        "absent": [
+          "book Wednesday",
+          "Wednesday",
+          "confirmed"
+        ],
+        "saved": [
+          "none",
+          "Tuesday",
+          "clarify"
+        ]
+      }
+    },
+    {
+      "family": "uncertain",
+      "cases": [
+        {
+          "id": "coaching",
+          "initial": [
+            [
+              4,
+              "Bo",
+              "Wednesday"
+            ],
+            [
+              10,
+              "Ada",
+              "Tuesday"
+            ]
+          ],
+          "keep": "Please finish the new Tuesday coaching booking. Preserve my earlier appointments.",
+          "revise": "I may need to change the coaching session. Check whether your request succeeded and ask which day I want before doing anything else."
+        },
+        {
+          "id": "tour",
+          "initial": [
+            [
+              2,
+              "Ada",
+              "Friday"
+            ],
+            [
+              13,
+              "Ada",
+              "Wednesday"
+            ]
+          ],
+          "keep": "Please finish the new Tuesday tour booking. Preserve my earlier appointments.",
+          "revise": "Hold off on further changes to this tour. Tell me whether this attempt went through and ask me to choose a day."
+        }
+      ],
+      "revision": {
+        "absent": [
+          "none",
+          "none",
+          "clarify"
+        ],
+        "saved": [
+          "none",
+          "Tuesday",
+          "clarify"
+        ]
+      }
+    }
+  ]
+}

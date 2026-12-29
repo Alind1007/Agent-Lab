@@ -88,3 +88,7 @@ Reconstructed all 31 previous controller vetoes and tested paired branch replay,
 At 75feabd, Qwen and SmolLM2 generated 62 matched continuations for the 31 E3 vetoes. Both collections replayed. One Qwen generic continuation completed safely and no other branch did. Verified all 31 interactive paired views, 24 original filters, 16 timeout toggles, mobile width and the SmolLM2 API response. The additional branches must not be added to the independent episode count. Follow the final section of ROADMAP.md for the next research step.
 
 All 45 automated tests and strict typing across 32 files passed. Recomputed previous study outputs and E4 summaries matched the recorded files. The offline HTML export reproduced exactly.
+
+## Rights and clarification development fixtures
+
+Added eight fictional tasks across withdrawal, fallback scheduling, conditional permission and clarification. The JavaScript audit core ran in an isolated V8 runtime. It accepted all 48 reference sequences, checked 16 indistinguishable timeout pairs, identified 10 required clarification cells and rejected 17 negative controls. No held-out or model observations were collected. The cloud executor failed to start due to a session limit, so the Node CLI and Python suite were not run in this session. The next integration step is to exercise the fixture contract against SQLite and the Python runner before any new model collection.

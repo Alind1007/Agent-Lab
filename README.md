@@ -72,3 +72,7 @@ The [follow-up](EXPERIMENTS.md) covers 48 additional episodes. In the matched vi
 ## Feedback after a veto
 
 The matched explorer includes a second-chance comparison for all 31 vetoed histories. Run `python -m agentlab_recovery.feedback_report` to rebuild the [E4 statistics](feedback/results/summary.json). Each parent has two continuations with a shared prefix. The [protocol](feedback/README.md) describes the pairing and inference costs.
+
+## Rights and clarification cases
+
+The [development fixtures](rights/README.md) cover withdrawal, fallback scheduling, permission to move an appointment and unclear intent. Run `node rights/test.cjs` to check the data contract independently of model inference. These cases are separate from the reported experiments.
