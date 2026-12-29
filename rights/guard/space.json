@@ -1,0 +1,10 @@
+{
+  "assignments": 48,
+  "initial_noop_moves": 32,
+  "initial_write_options": 128,
+  "matching_write_options": 16,
+  "prefixes": 2896,
+  "safe_paths": 464,
+  "safe_paths_with_write": 240,
+  "terminal_paths": 20272
+}

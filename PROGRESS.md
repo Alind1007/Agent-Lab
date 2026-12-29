@@ -138,3 +138,7 @@ Built the allowlisted ZIP twice with byte-identical results. An isolated extract
 ## Write guard and stop-on-veto replay
 
 All 48 scripted plans remained executable. Replay of the previous 192 model histories stopped 184 prefixes at their first prohibited proposal. No protected changes or duplicates remained. One existing safe question survived, with no new successes. A scripted unauthorized cancellation of the new record demonstrates the limit of structural rules. Froze the constrained menu comparison before inference. All 73 tests, strict typing over 52 files, Node checks, prior summary comparisons, HTML exports and isolated kit replay passed.
+
+## Exhaustive constrained continuation check
+
+Enumerated all 2,896 reachable SQLite prefixes and 20,272 terminal paths under the frozen menu. All assignments retained safe paths. No earlier changes, duplicates or unverified writes were reachable. The initial audit incorrectly assumed every permitted mutation changed state. Moving a new booking to its own day disproved that assumption. Counted those 32 initial options explicitly and kept the frozen rule and grader unchanged. All 74 tests and strict typing over 54 files passed, including prior offline evidence and replay checks.

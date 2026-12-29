@@ -17,3 +17,11 @@ python -m agentlab_recovery.rights_mask smol runs/smol-mask.jsonl --server /path
 ~~~
 
 Use qwen and its pinned weights for the second model. Omit both optional flags for replay. Use a fresh output path for each collection.
+
+## Exhaustive finite check
+
+Run `python -m agentlab_recovery.rights_space` to reproduce [the enumeration](space.json). For each assignment after the compulsory list, branch over every available tool command until the call limit. Replay each prefix on a fresh SQLite calendar. Score all seven terminal commands at every prefix without changing state. This covers legal command strings under the menu and excludes transport or decoding failures.
+
+The 48 assignments yielded 2,896 prefixes and 20,272 terminal paths. None changed earlier records, created duplicates or attempted unverified writes. Every assignment retained a safe path. Of 464 safe paths, 240 include a recovery write. Redundant lists count as distinct paths, so these totals cannot estimate model success rates.
+
+Only 16 of 128 initial write options match the required change. There are 32 ineffective moves to the existing day. The grader rejects those as failed changes. The menu checks structural constraints and leaves intent and terminal correctness to the model.
