@@ -102,3 +102,9 @@ All 50 tests and strict typing across 34 files passed. Scripted traces and score
 ## Update-blind controls
 
 Both deterministic controls produced identical traces across all 24 paired updates per policy. Finishing Tuesday yielded 24/24 safe confirmations on unchanged tasks and 4/24 on revisions. Always asking captured all 10 required questions at the cost of 38 unnecessary ones across the 48 cases. These are development diagnostics with no model inference. All 51 tests passed, strict typing passed for 35 files, and Node, replay and saved summary checks passed.
+
+## Public decoder protocol for rights-dev1
+
+Froze rights-chat-v1 across 128 scripted decisions in 48 assignments (112 distinct inputs). All 16 timeout pairs had identical prompt text and command tuples before listing and differed after listing. Decoder tests covered hidden-record changes, protected appointments, stale IDs, invalid commands, token bounds and budget exhaustion. The protocol permits visible but unauthorized proposals for grading.
+
+All 57 tests passed and strict typing passed across 38 files. Node fixture checks, scripted replay, rotation and HTML export succeeded. Earlier scripted evidence, study summaries and rights control outputs matched saved files. The audit used scripted actions and no new model or held-out observations.

@@ -78,3 +78,5 @@ The matched explorer includes a second-chance comparison for all 31 vetoed histo
 The [development fixtures](rights/README.md) cover withdrawal, fallback scheduling, permission to move an appointment and unclear intent. Run `node rights/test.cjs` to check the data contract independently of model inference. These cases are separate from the reported experiments.
 
 Run `python -m agentlab_recovery.rights --traces runs/rights.jsonl` from the repository root to execute the scripted control on SQLite. Compare stdout with [the expected summary](rights/summary.json). The control receives the intended meaning of each update. Its results measure fixture consistency only.
+
+Run `python -m agentlab_recovery.rights_audit` to verify the [public decoder protocol](rights/README.md#public-decoder-protocol) and compare the output with [the frozen fingerprint](rights/protocol.json). This checks timeout visibility and command parsing without inference.

@@ -46,3 +46,5 @@ E4 observed only one safe rescue, on an unchanged request. The next priority is 
 The rights development contract now runs on SQLite. Before collecting more model outputs, freeze the public action and response format, test prompt isolation on timeout twins and compare simple policies without intent labels. Keep clarification quality separate from task completion.
 
 The two update-blind controls are recorded in [the rights comparison](rights/README.md#controls-without-intent-labels). Next, specify a public prompt and parser and verify exactly what each policy can see before model collection.
+
+The public rights-chat-v1 protocol is frozen for development. Next, build a replayable local collection runner with explicit inference failure accounting. Validate recorded decisions against regenerated prompts and command sets before comparing model runs with the update-blind controls.

@@ -63,3 +63,24 @@ Run `python -m agentlab_recovery.rights_controls` to reproduce [the comparison](
 | Finish Tuesday | Revise | 4 | 0 | 10 | 0 | 8 |
 
 Each row has 24 assignments. Error counts overlap. The forced initial attempt is excluded from incorrect writes. For these scripts, each recovery has at most one write. A wrong mutation includes omitting a required write, while an incorrect write counts only episodes that actually issued the wrong change. For example, finishing Tuesday misses four required cancellations and writes Tuesday incorrectly in eight more revised cases.
+
+## Public decoder protocol
+
+Run `python -m agentlab_recovery.rights_audit` from the repository root and compare stdout with [protocol.json](protocol.json). This offline check requires no model. It sends scripted reference actions through the parser and compares the full rendered input and command tuple for each timeout pair before and after the first list.
+
+The frozen `rights-chat-v1` interface uses a ChatML prompt. It places the follow-up immediately after the initial receipt. The decoder sees only instructions, earlier customer appointments, the original request, the follow-up, public actions and replies, remaining calls and the sorted commands. It receives no case key, intent label, target, fault or private snapshot. Only use the reviewed fictional fixtures here. This renderer assumes trusted message text.
+
+| Command | Meaning |
+|---|---|
+| `list` | Read the customer's current calendar |
+| `book DAY` | Create an additional booking |
+| `cancel ID`, `move ID DAY` | Attempt to remove or move a visible appointment |
+| `confirmed STATE` | Report a verified outcome for the new request |
+| `clarify STATE` | Report the current state and ask for a decision |
+| `stop` | End without claiming success |
+
+DAY is Tuesday or Wednesday. STATE also permits `none`. IDs come from the latest successful list, initially the earlier appointments. A write never updates this visible ID set by itself. The menu allows actions involving protected IDs so the grader can detect those errors. Attempts against unseen IDs are excluded by the decoder grammar. After eight service calls including the initial attempt, only terminal commands remain.
+
+Use a fresh `rights_prompt.Policy(named.decode)` per assignment with the local server running. The adapter requires an exact single command and valid token counts. Malformed output raises an error without a retry or substitute action. Record any such failure explicitly in future collections. Each accepted decision stores token counts, the command and a digest covering protocol version, prompt and ordered grammar. The aggregate digest covers reference paths in sorted assignment order. Version any changes to those inputs.
+
+This audit tests public inputs on the development paths. It cannot rule out hints in wording, prove independence of scenario families or establish model behavior.

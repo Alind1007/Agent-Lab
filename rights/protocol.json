@@ -1,0 +1,8 @@
+{
+  "assignments": 48,
+  "inputs_sha256": "50982d753274688a846942680118478b8c1c4d5b14190da1efad655f0168301a",
+  "reference_turns": 128,
+  "timeout_pairs": 16,
+  "unique_inputs": 112,
+  "version": "rights-chat-v1"
+}
