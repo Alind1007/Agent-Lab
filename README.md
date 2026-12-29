@@ -92,3 +92,14 @@ python -m agentlab_recovery.rights_viewer runs/rights.html
 ~~~
 
 Open `runs/rights.html` locally to compare each verified model history with both scripted controls. The export uses no external services. See the [collection protocol](rights/README.md#local-evaluation-and-replay) for fresh CPU runs.
+
+## Does a required read help?
+
+The [paired study](EXPERIMENTS.md#paired-initial-calendar-read) found one additional safe clarification and no additional safe confirmations across 96 comparisons. Rebuild the analysis and filterable offline viewer with Python 3.12 from the repository root.
+
+~~~sh
+python -m agentlab_recovery.rights_pairs
+python -m agentlab_recovery.rights_read_view runs/paired.html
+~~~
+
+Open `runs/paired.html` and filter by model, follow-up and initial write. Each matched history labels the controller action. The [protocol](rights/read/README.md) describes the equal-budget design.

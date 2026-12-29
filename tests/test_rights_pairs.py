@@ -38,3 +38,17 @@ def test_paired_changes() -> None:
     assert result["transitions"]["confirmed"] == dict(gains=0, losses=1)
     assert result["changed_sequences"] == 1
     assert result["repeat"]["model_reads"] == 1
+
+
+def test_assignment_card() -> None:
+    from agentlab_recovery.rights_read_view import panel
+
+    key = "repair/revise/after"
+    case = next(c for c, _ in plan() if c.key == key)
+    rows = {"read": scripted(key, "clarify Tuesday"), "repeat": scripted(key, "stop", forced=False)}
+    html = panel(case, "smol", rows)
+    assert 'class="smol revise after"' in html
+    assert html.count("<strong>Controller</strong>") == 1
+    assert "<span>Gain</span>" in html and html.count("<section>") == 2
+    rows["read"] = scripted(key)
+    assert "Inference failure" in panel(case, "smol", rows)

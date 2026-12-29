@@ -126,3 +126,7 @@ Froze the 96-episode schedule per model and the read intervention before collect
 ## Paired measurement
 
 Added gain and loss counts by safe response type, original/repeat command agreement, separate controller and model reads, and verification after the last attempted write. Synthetic tests cover offsetting gains and losses, a stale read and inference failure after a write. All 67 tests and strict typing across 46 files passed. The prior evidence checks and exports passed. Paired model data is excluded from this code increment while collection runs.
+
+## Initial read experiment and viewer
+
+Collected 192 episodes with both pinned local models at 9db5d68. Replayed all 1,440 decisions and regenerated the paired summary and offline viewer exactly. No inference failures. One additional safe clarification occurred on a clean receipt, with zero additional safe confirmations. All unassisted repeats matched original command sequences. No timeout case improved. The full development checks passed including prior evidence comparisons and Node audit. See EXPERIMENTS.md for denominators and limitations.

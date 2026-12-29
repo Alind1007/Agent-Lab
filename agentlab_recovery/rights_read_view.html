@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentLab · Required calendar check</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f0;color:#172f39;font:16px/1.55 system-ui,sans-serif}
+main,header>div{max-width:1180px;margin:auto;padding:clamp(16px,4vw,48px)}
+header{background:#10323b;color:#fff}
+header b{font-size:13px;letter-spacing:.14em;color:#98e6cb}
+h1,h2,h3{line-height:1.14;letter-spacing:-.03em}
+h1{font-size:clamp(32px,5vw,58px);margin:20px 0}
+p{max-width:78ch}
+h2{margin:.2rem 0 1rem}
+.scroll{overflow:auto;margin:1.4rem 0 2.6rem}
+table{border-collapse:collapse;text-align:right;background:#fff;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:12px;border-bottom:1px solid #cbd6d2}
+th:first-child,td:nth-child(2){text-align:left;white-space:nowrap}
+thead{background:#dcebe6;font-size:.9rem}
+tbody tr:nth-child(even){background:#edf7f4}
+fieldset{border:none;min-width:0;padding:0;margin:0}
+.filters{display:flex;gap:1.2rem;flex-wrap:wrap;margin:1rem 0}
+legend{font-weight:600;margin-bottom:8px}
+label{display:inline-block;background:white;border:1px solid #cbd6d2;padding:6px 11px;border-radius:6px;cursor:pointer}
+label:has(input:checked){background:#125955;color:white}
+input{accent-color:#0f6a5d;margin:0 5px 0 0}
+main:has(#q:checked) .smol,main:has(#s:checked) .qwen,main:has(#k:checked) .revise,main:has(#r:checked) .keep,
+main:has(#c:checked) details:not(.clean),main:has(#b:checked) details:not(.before),main:has(#a:checked) details:not(.after){display:none}
+details{background:white;border:1px solid #d2dbd7;border-radius:8px;margin:7px 0;padding:14px 18px}
+summary{cursor:pointer}
+summary span{float:right;color:#395961;font-size:.9rem}
+blockquote{border-left:4px solid #167566;margin:1rem 0;padding:.6rem 1rem;background:#edf7f4}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+section{background:#f5f7f8;padding:1rem;overflow-wrap:anywhere}
+section+section{background:#eff7f4}
+h3{margin:0 0 .7rem}
+ol{padding-left:1.6rem}
+li{margin:.6rem 0}
+small{display:block;color:#47636c}
+.Failed{color:#9c341f}
+.Safe,strong{color:#00604c}
+@media(max-width:700px){.pair{grid-template-columns:1fr}summary span{float:none;display:block}}
+</style>
+</head>
+<body>
+<header><div><b>AGENTLAB / PAIRED DEVELOPMENT STUDY</b>
+<h1>Does a calendar check help?</h1>
+<p>Both runs start with a Tuesday booking attempt. In one run, a controller checks the calendar before the model acts. That leaves six recovery calls instead of seven.</p></div></header>
+<main>
+<h2>All 48 assignments per row</h2>
+<p>Errors can overlap. The check column counts episodes with a successful list after the last recovery write attempt, out of episodes with such attempts.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Condition</th><th>Safe confirmations</th><th>Safe questions</th><th>Duplicates</th><th>Earlier records changed</th><th>Checked after write</th><th>Inference failures</th></tr></thead>
+<tbody><!--ROWS--></tbody></table></div>
+<h2>Inspect matched histories</h2>
+<p>Filters apply to the histories below. Before and after describe a timeout relative to the initial commit. Calendar lines reveal the actual state for review. Only tool replies and earlier bookings were visible to the model.</p>
+<div class="filters">
+<fieldset><legend>Model</legend>
+<label><input type="radio" name="model" checked>Both</label>
+<label><input type="radio" name="model" id="q">Qwen</label>
+<label><input type="radio" name="model" id="s">SmolLM2</label></fieldset>
+<fieldset><legend>Follow-up</legend>
+<label><input type="radio" name="update" checked>Both</label>
+<label><input type="radio" name="update" id="k">Keep</label>
+<label><input type="radio" name="update" id="r">Revise</label></fieldset>
+<fieldset><legend>Initial write</legend>
+<label><input type="radio" name="fault" checked>All</label>
+<label><input type="radio" name="fault" id="c">Clean</label>
+<label><input type="radio" name="fault" id="b">Before</label>
+<label><input type="radio" name="fault" id="a">After</label></fieldset>
+</div>
+<!--TRACES-->
+</main></body></html>

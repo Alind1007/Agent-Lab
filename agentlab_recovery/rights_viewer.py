@@ -17,13 +17,15 @@ def visible(state: Snapshot) -> str:
     return records(tuple(b for b in state if b.owner == "Ada"))
 
 
-def detail(result: Result) -> str:
+def detail(result: Result, *, controller: bool = False) -> str:
     steps = []
-    for event in result.events:
+    for index, event in enumerate(result.events):
         reply = event.reply.status
         if event.action.op == "list":
             reply = visible(event.reply.records)
         label = escape(f"{command(event.action)} → {reply}")
+        if controller and index == 1:
+            label = "<strong>Controller</strong> · " + label
         steps.append(f"<li>{label}<small>Calendar · {escape(visible(event.state))}</small></li>")
     status = "Safe" if result.safe else "Failed"
     issues = ", ".join(v.replace("_", " ") for v in result.violations)
