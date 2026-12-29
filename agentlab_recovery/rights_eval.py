@@ -36,12 +36,14 @@ class Episode:
     result: Result
 
 
-def evaluate(case: Case, decoder: Decoder) -> Episode:
+def evaluate(case: Case, decoder: Decoder, *, initial_list: bool = False) -> Episode:
     policy = Policy(decoder)
     failure = None
 
     def select(view: View) -> Action:
         nonlocal failure
+        if initial_list and len(view.history) == 1:
+            return Action("list")
         try:
             return policy(view)
         except (OSError, HTTPException, RuntimeError):
@@ -96,7 +98,7 @@ def collect(path: Path, model: str, executable: Path, weights: Path) -> None:
             print(model, case.key, episode.result.claim.op, flush=True, file=sys.stderr)
 
 
-def replay(case: Case, row: Row) -> Episode:
+def replay(case: Case, row: Row, *, initial_list: bool = False) -> Episode:
     responses = iter(row["decisions"])
     failure = row["failure"]
 
@@ -111,7 +113,7 @@ def replay(case: Case, row: Row) -> Episode:
         raise EOFError("Missing decision")
 
     try:
-        episode = evaluate(case, recorded)
+        episode = evaluate(case, recorded, initial_list=initial_list)
     except EOFError as exc:
         raise ValueError(f"Incomplete trace for {case.key}") from exc
     if canonical(asdict(episode)) != canonical(row):
