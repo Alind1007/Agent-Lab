@@ -103,3 +103,7 @@ python -m agentlab_recovery.rights_read_view runs/paired.html
 ~~~
 
 Open `runs/paired.html` and filter by model, follow-up and initial write. Each matched history labels the controller action. The [protocol](rights/read/README.md) describes the equal-budget design.
+
+## Private offline replay kit
+
+Run `python -m agentlab_recovery.rights_bundle --build runs/AgentLab-replay.zip` with a new output filename. Extract the archive and run `python -m agentlab_recovery.rights_bundle --check` from its root. Open paired.html for the [100-second demonstration and interview guide](rights/read/DEMO.md). The kit includes the fictional development evidence, Python replay source and two standalone pages. It omits weights, local environments and server logs. Checksums detect changes to files and do not attest authorship.

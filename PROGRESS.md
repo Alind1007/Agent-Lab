@@ -130,3 +130,7 @@ Added gain and loss counts by safe response type, original/repeat command agreem
 ## Initial read experiment and viewer
 
 Collected 192 episodes with both pinned local models at 9db5d68. Replayed all 1,440 decisions and regenerated the paired summary and offline viewer exactly. No inference failures. One additional safe clarification occurred on a clean receipt, with zero additional safe confirmations. All unassisted repeats matched original command sequences. No timeout case improved. The full development checks passed including prior evidence comparisons and Node audit. See EXPERIMENTS.md for denominators and limitations.
+
+## Private replay kit and demonstration
+
+Built the allowlisted ZIP twice with byte-identical results. An isolated extraction with site packages disabled verified the included checksums, 288 model episodes, original and paired summaries and both HTML pages. Altering a file failed verification. Added the demonstration and interview guide. All 69 tests passed and strict typing passed for 49 files. Validated locally on Linux, without Windows or browser rendering checks. No public release.

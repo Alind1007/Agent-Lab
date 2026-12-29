@@ -50,3 +50,5 @@ The two update-blind controls are recorded in [the rights comparison](rights/REA
 The public rights-chat-v1 protocol is frozen for development. Next, build a replayable local collection runner with explicit inference failure accounting. Validate recorded decisions against regenerated prompts and command sets before comparing model runs with the update-blind controls.
 
 Both local models exhausted the recovery budget without listing in the rights development run. Next, predefine a paired diagnostic comparing a controller-supplied initial list against an unchanged repeat. Count that list against the same budget and track subsequent writes, verification, safe confirmations and safe questions separately. Attribute the forced read to the controller. Preserve the existing unassisted results.
+
+The paired study and offline replay kit are complete. An initial read alone yielded no safe confirmations. Next, define a policy that can reject changes to earlier IDs using public history alone. Track blocked attempts separately from successful recovery, keep the same tool and decoding budgets, and test on scripted counterexamples before any further model collection.
