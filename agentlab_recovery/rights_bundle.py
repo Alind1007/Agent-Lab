@@ -7,6 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from .rights_eval import report
 from .rights_guard import study as veto_study
+from .rights_intent import report as intent_report
 from .rights_mask import report as mask_report
 from .rights_space import audit as enumerate_paths
 from .rights_terminal import study as terminal_study
@@ -16,18 +17,19 @@ from .rights_viewer import page as original_page
 
 MODULES = """__init__ service development grading policies runner named local rights
 rights_controls rights_prompt rights_audit rights_eval rights_read rights_pairs
-rights_viewer rights_read_view rights_bundle rights_mask rights_guard rights_space rights_terminal""".split()
+rights_viewer rights_read_view rights_bundle rights_mask rights_guard rights_space rights_terminal rights_intent""".split()
 FILES = ([f"agentlab_recovery/{module}.py" for module in MODULES]
          + ["agentlab_recovery/rights_viewer.html", "agentlab_recovery/rights_read_view.html",
-            "LICENSE", "THIRD_PARTY.md", "rights/cases.json", "rights/protocol.json", "rights/read/summary.json",
+            "LICENSE", "THIRD_PARTY.md", "rights/intent/README.md", "rights/cases.json", "rights/protocol.json", "rights/read/summary.json",
             "rights/guard/terminal.json", "rights/guard/README.md", "rights/guard/veto.json", "rights/guard/space.json",
             "rights/read/README.md", "rights/read/DEMO.md"]
-         + [f"rights/{folder}/{model}.jsonl" for folder in ("results", "read", "guard")
+         + [f"rights/{folder}/{model}.jsonl" for folder in ("results", "read", "guard", "intent")
             for model in ("qwen", "smol")]
-         + [f"rights/{folder}/{model}.json" for folder in ("results", "guard") for model in ("qwen", "smol")])
+         + [f"rights/{folder}/{model}.json" for folder in ("results", "guard", "intent") for model in ("qwen", "smol")])
 
 START = """AgentLab development replay kit
 
+See rights/intent/README.md for the separate intent classification study.
 Open guard.html to inspect the write guard and rights/guard/README.md for the protocol.
 Open paired.html for the required-read comparison and original.html for the
 unassisted runs alongside scripted controls. See rights/read/DEMO.md for a walkthrough.
@@ -51,6 +53,9 @@ def checked_pages() -> dict[str, bytes]:
     if enumerate_paths() != json.loads((guard / "space.json").read_text()):
         raise ValueError("Enumeration mismatch")
     for model in ("qwen", "smol"):
+        intents = Path("rights/intent")
+        if intent_report(intents / f"{model}.jsonl", model) != json.loads((intents / f"{model}.json").read_text()):
+            raise ValueError("Intent summary mismatch")
         if mask_report(guard / f"{model}.jsonl", model) != json.loads((guard / f"{model}.json").read_text()):
             raise ValueError("Constrained summary mismatch")
         folder = Path("rights/results")
@@ -96,4 +101,4 @@ if __name__ == "__main__":
         build(args.build)
     else:
         check()
-        print("Verified 384 episodes, all study summaries, three HTML pages and file checksums.")
+        print("Verified 384 episodes, 64 intent calls, all study summaries, three HTML pages and file checksums.")

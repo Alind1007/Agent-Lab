@@ -50,3 +50,7 @@ flowchart LR
 - [Report sensitive issues privately](SECURITY.md). See [third-party materials](THIRD_PARTY.md) and the [MIT license](LICENSE).
 
 This project is independent of [ServiceNow's AgentLab](https://github.com/ServiceNow/AgentLab). The Python module here is `agentlab_recovery`.
+
+## Can the models identify the customer's intent?
+
+In a [separate diagnostic](rights/intent/README.md), we gave each model 16 updates and reversed the definition order on a second pass. Qwen changed 15 predictions. SmolLM2 classified every request as uncertain. A scripted controller handled the calendar, so we report these 64 classification calls separately from the model-controlled episodes above.

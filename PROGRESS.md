@@ -162,3 +162,9 @@ A clean export of the staged files passed 78 tests and strict typing across 59 f
 ## Intent classification protocol
 
 Defined the text-only classifier, reversed definition control and agreement-only abstention rule before collection. Tested all five predicted intents on every development assignment, including incorrect permission decisions. All 80 tests, strict typing over 61 files and the prior replay, Node, summary and viewer checks passed. GitHub recognized the repository license as MIT.
+
+## Intent study and updated replay archive
+
+Recorded 64 successful local classifier calls at baaa8dd. Qwen changed 15 of 16 labels when definition order changed. SmolLM2 always chose uncertain. Both had 2/16 primary-order label matches. The downstream calendar actions and responses were scripted. Results are descriptive and kept separate from the 384 rights episodes.
+
+A fresh staged export passed 82 tests, strict typing across 61 files, Node checks, all saved summary comparisons, the viewer builds and isolated archive replay. Two MIT-licensed kit builds matched byte-for-byte. Linux only. No hosted inference or visibility changes.

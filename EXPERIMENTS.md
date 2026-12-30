@@ -220,3 +220,11 @@ We kept all observed tool actions and replies fixed and [rescored six terminal l
 | SmolLM2 | 0 | 9 | 9 | 39 |
 
 All eight Qwen substitutions required confirming Tuesday. Six SmolLM2 substitutions required confirming that no appointment remained after a withdrawal. The other three required confirming Tuesday. Choosing uniformly among the six terminal labels would yield 1.67 and 1.50 safe outcomes in expectation respectively. The upper bounds use the grader's private targets and are post hoc diagnostics. They are not observed model scores.
+
+## Intent classification and scripted execution
+
+We froze [the protocol](rights/intent/README.md) at baaa8dd before the 64 local classification calls. Each of two models saw the same 16 distinct follow-ups with definitions in two orders. No call failed. For each label a scripted policy handled the calendar, verification and final response. We reused each prediction for three receipts. These runs are separate from the 384 model-controlled episodes.
+
+Both models classified 2/16 updates correctly in the primary order. Qwen changed 15 predictions under a change in definition order. With reversed definitions it predicted keep for every update, matching the constant baseline. The agreement-only rule stopped on 45/48 assignments. SmolLM2 consistently predicted uncertain. It earned ten safe questions because the controller checked the actual calendar before asking on every assignment.
+
+A repeated answer can be stable and wrong. A wrong label can also produce a valid action under a particular receipt. Score classification and end-to-end effects separately. The [full results](rights/intent/README.md#observed-development-results) include incorrect writes, abstentions and the constant baseline. Eight reused synthetic tasks and two definition orders are insufficient for generalization or a claim that any particular position causes the observed sensitivity.

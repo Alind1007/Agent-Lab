@@ -43,3 +43,18 @@ def test_intent_replay(tmp_path: Path) -> None:
         with pytest.raises(ValueError):
             verify(path, "qwen")
     assert classify(prompt(*plan()[0]), lambda t, v: Output("keep", False, 2))["error"] == "invalid_response"
+
+
+@pytest.mark.parametrize("model", ["smol", "qwen"])
+def test_recorded_intent_study(model: str) -> None:
+    import json
+
+    root = Path("rights/intent")
+    summary = report(root / f"{model}.jsonl", model)
+    assert summary == json.loads((root / f"{model}.json").read_text())
+    assert summary["classifier_calls"] == 32 and summary["distinct_updates"] == 16
+    for mode in ("forward", "reverse", "agreement_only", "always_keep"):
+        assert sum(summary[mode]["confusion"].values()) == 16
+        for group in ("keep", "revise"):
+            assert summary[mode][group]["assignments"] == 24
+            assert summary[mode][group]["structural_harm"] == 0

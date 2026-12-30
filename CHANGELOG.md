@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Separated text-only classification from scripted recovery and recorded 64 local classifier decisions.
 - Added a public-history write guard, exhaustive finite checks and a diagnostic separating tool failures from reporting errors.
 - Recorded 384 local model episodes in the rights development series. Added independent SQLite replay, three offline HTML comparisons and a reproducible ZIP.
 - Added contribution guidelines, MIT licensing, publication checks and privacy guidance.

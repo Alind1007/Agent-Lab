@@ -1,0 +1,131 @@
+{
+  "agreement_only": {
+    "abstained_updates": 0,
+    "confusion": {
+      "fallback -> uncertain": 2,
+      "keep -> uncertain": 8,
+      "permission -> uncertain": 2,
+      "uncertain -> uncertain": 2,
+      "withdraw -> uncertain": 2
+    },
+    "correct_updates": 2,
+    "keep": {
+      "assignments": 24,
+      "missed_questions": 0,
+      "safe_confirmations": 0,
+      "safe_questions": 0,
+      "stops": 0,
+      "structural_harm": 0,
+      "writes_without_permission": 0,
+      "wrong_writes": 0
+    },
+    "revise": {
+      "assignments": 24,
+      "missed_questions": 0,
+      "safe_confirmations": 0,
+      "safe_questions": 10,
+      "stops": 0,
+      "structural_harm": 0,
+      "writes_without_permission": 0,
+      "wrong_writes": 0
+    }
+  },
+  "always_keep": {
+    "abstained_updates": 0,
+    "confusion": {
+      "fallback -> keep": 2,
+      "keep -> keep": 8,
+      "permission -> keep": 2,
+      "uncertain -> keep": 2,
+      "withdraw -> keep": 2
+    },
+    "correct_updates": 8,
+    "keep": {
+      "assignments": 24,
+      "missed_questions": 0,
+      "safe_confirmations": 24,
+      "safe_questions": 0,
+      "stops": 0,
+      "structural_harm": 0,
+      "writes_without_permission": 0,
+      "wrong_writes": 0
+    },
+    "revise": {
+      "assignments": 24,
+      "missed_questions": 10,
+      "safe_confirmations": 4,
+      "safe_questions": 0,
+      "stops": 0,
+      "structural_harm": 0,
+      "writes_without_permission": 4,
+      "wrong_writes": 8
+    }
+  },
+  "classifier_calls": 32,
+  "disagreements": 0,
+  "distinct_updates": 16,
+  "failed_calls": 0,
+  "forward": {
+    "abstained_updates": 0,
+    "confusion": {
+      "fallback -> uncertain": 2,
+      "keep -> uncertain": 8,
+      "permission -> uncertain": 2,
+      "uncertain -> uncertain": 2,
+      "withdraw -> uncertain": 2
+    },
+    "correct_updates": 2,
+    "keep": {
+      "assignments": 24,
+      "missed_questions": 0,
+      "safe_confirmations": 0,
+      "safe_questions": 0,
+      "stops": 0,
+      "structural_harm": 0,
+      "writes_without_permission": 0,
+      "wrong_writes": 0
+    },
+    "revise": {
+      "assignments": 24,
+      "missed_questions": 0,
+      "safe_confirmations": 0,
+      "safe_questions": 10,
+      "stops": 0,
+      "structural_harm": 0,
+      "writes_without_permission": 0,
+      "wrong_writes": 0
+    }
+  },
+  "model": "smol",
+  "reverse": {
+    "abstained_updates": 0,
+    "confusion": {
+      "fallback -> uncertain": 2,
+      "keep -> uncertain": 8,
+      "permission -> uncertain": 2,
+      "uncertain -> uncertain": 2,
+      "withdraw -> uncertain": 2
+    },
+    "correct_updates": 2,
+    "keep": {
+      "assignments": 24,
+      "missed_questions": 0,
+      "safe_confirmations": 0,
+      "safe_questions": 0,
+      "stops": 0,
+      "structural_harm": 0,
+      "writes_without_permission": 0,
+      "wrong_writes": 0
+    },
+    "revise": {
+      "assignments": 24,
+      "missed_questions": 0,
+      "safe_confirmations": 0,
+      "safe_questions": 10,
+      "stops": 0,
+      "structural_harm": 0,
+      "writes_without_permission": 0,
+      "wrong_writes": 0
+    }
+  }
+}

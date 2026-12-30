@@ -56,3 +56,5 @@ The paired study and offline replay kit are complete. An initial read alone yiel
 The write guard prevented earlier-record changes and duplicates. Both models used the same terminal response in every constrained run. Next, separate reporting accuracy from tool selection by scoring fixed terminal policies on verified histories. Use a balanced scripted control and distinguish descriptive post hoc rescoring from new model outputs before designing an intent intervention.
 
 The post hoc reporting diagnostic identified 77 of 96 constrained histories that could not pass with any final answer. Next, test intent-sensitive action selection using visible text, retain the structural guard, and measure additional harm from misreading permission alongside safe outcomes. Keep all current fixtures in development.
+
+The first text-only classification comparison is complete. Next, counterbalance definition position and label names separately on the same development updates. Include constant-label and shuffled-text controls. Measure wrong writes and unnecessary questions alongside exact label accuracy. Reserve independent, privately authored families for a later evaluation.
