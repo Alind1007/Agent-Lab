@@ -152,3 +152,9 @@ All 75 tests and strict typing over 54 files passed. Node, previous evidence com
 ## Final response diagnostic
 
 Rescored all six reporting labels on 96 verified constrained histories. Two were safe, 17 more could be repaired by reporting alone and 77 required different tool actions. These are hypothetical substitutions with private grading targets. All 77 tests passed, typing covered 56 files, earlier checks and isolated replay passed, and two updated kit builds matched byte-for-byte.
+
+## Contributor onboarding and publication review
+
+Added MIT licensing for the original code and documentation, third-party references, contributor and reporting guidelines, a changelog, issue templates, ignore rules and a local publication check. Moved the detailed reproduction commands to REPRODUCING.md. The opening review covered 39 reachable commits, 244 distinct blobs and three annotated tags. The heuristic reported no flags. This is not a guarantee against undiscovered sensitive content. Public Git history identifies the author by name.
+
+A clean export of the staged files passed 78 tests and strict typing across 59 files. Node, historical comparisons, independent replay, local documentation links and the three viewer builds passed. Tested on Linux with Python 3.12. No visibility or hosted workflow settings were changed.

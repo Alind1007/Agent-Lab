@@ -9,3 +9,18 @@ __pycache__/
 runs/
 *.docx
 *.gguf
+
+# Local inputs, private evaluation sets and exports
+private/
+heldout/
+held-out/
+held_out/
+credentials/
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.kdbx
+*.safetensors
+*.log
+*.zip

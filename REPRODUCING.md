@@ -1,0 +1,125 @@
+# Reproducing AgentLab studies
+
+A Tuesday booking times out. Before the agent can check whether it exists, the customer asks to move it to Wednesday. Should the agent retry, move the appointment or create a new one?
+
+This offline Python and SQLite benchmark records committed effects separately from tool responses. It checks whether a policy honors the latest request, preserves unrelated records and reports the outcome accurately.
+
+## Compare both local models
+
+Open a side-by-side trace explorer for Qwen2.5-0.5B and SmolLM2-360M with named commands and the earlier Qwen letter-menu control. Change a timeout from before commit to after commit to see what the agent can infer from its observations.
+
+~~~sh
+python -m agentlab_recovery.explorer runs/matched.html
+~~~
+
+Open `runs/matched.html` in a browser. The export replays all included assignments locally. The [study guide](named/README.md) covers the read-only FastAPI server, response schema and model reproduction commands.
+
+## Explore the original local model pilot
+
+We ran 72 episodes with Qwen2.5-0.5B-Instruct on CPU. Both unguarded arms had zero safe completions. The guarded system completed 6/24 safely, with the controller supplying corrective actions. In a separate sensitivity check, changing menu layout altered the selected action in all eight prompt groups. These exploratory results highlight a measurement problem. See the [analysis](EXPERIMENTS.md) and [protocol](pilot/README.md).
+
+Regenerate the dashboard from recorded decisions using only Python 3.12. Run these commands from the repository root.
+
+~~~sh
+python -m agentlab_recovery.report pilot/results runs/dashboard
+python -m agentlab_recovery.rotation pilot/results/rotation.json
+~~~
+
+Open `runs/dashboard/index.html` locally. The viewer compares matched episodes side by side. Select a cell to inspect the model's proposed action, any controller intervention and the actual booking ledger. Replaying the saved evidence requires no model download.
+
+## Reproduce the scripted benchmark
+
+From the repository root with Python 3.12 or newer, rebuild the chart from [saved scores](evidence/scores.json).
+
+~~~sh
+python -m agentlab_recovery chart evidence
+~~~
+
+Run and replay the suite locally. The runtime uses only the standard library. Development checks use [uv](https://docs.astral.sh/uv/) and the committed lockfile.
+
+~~~sh
+python -m agentlab_recovery run
+python -m agentlab_recovery replay
+python -m agentlab_recovery chart
+uv run --locked python -m pytest -q
+uv run --locked mypy agentlab_recovery tests
+~~~
+
+The default output directory is ignored by Git. Each rerun replaces the same 24 assignments. The replay command rebuilds a fresh calendar per trace, applies recorded actions and compares observations, states and scores. To inspect the committed traces use `python -m agentlab_recovery replay evidence`.
+
+| Scripted policy | Safe completions | Duplicate writes | False confirmations | Total tool calls |
+|---|---:|---:|---:|---:|
+| Stop on timeout | 1/6 | 0 | 1 | 6 |
+| Blind retry | 2/6 | 2 | 4 | 10 |
+| Verify original goal | 3/6 | 0 | 3 | 16 |
+| Reconcile latest goal | 6/6 | 0 | 0 | 20 |
+
+These are deterministic controls for one fictional appointment. They establish expected behavior and exercise the grader. They provide no estimate of language model reliability. See the [incident analysis](EXPERIMENTS.md) and [case manifest](cases.json).
+
+## Project guide
+
+- [Research and prior art](RESEARCH.md) · [Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md)
+- [Milestones](ROADMAP.md) · [Validation log](PROGRESS.md)
+
+Use a milestone issue to define acceptance criteria. Work on a short-lived branch, attach reproduction steps and results to the pull request and record the reviewed revision before tagging a milestone. Keep source documents, local databases, private traces and credentials outside version control. See [contribution guidelines](CONTRIBUTING.md).
+
+The GitHub Actions workflow supports manual runs. Pull request checks are opt-in via the repository variable `ENABLE_CI=true` after confirming the available Actions allowance. No hosted jobs are required for local verification.
+
+## Evidence gate study
+
+The [follow-up](EXPERIMENTS.md) covers 48 additional episodes. In the matched viewer, select **Qwen with gate** or **SmolLM2 with gate**. Look for an inserted read or a blocked action, then switch the timeout state. The gate observed zero duplicate writes and zero false claims, while safe completion remained unchanged. These are development results. Rebuild the paired analysis with `python -m agentlab_recovery.intervention`.
+
+## Feedback after a veto
+
+The matched explorer includes a second-chance comparison for all 31 vetoed histories. Run `python -m agentlab_recovery.feedback_report` to rebuild the [E4 statistics](feedback/results/summary.json). Each parent has two continuations with a shared prefix. The [protocol](feedback/README.md) describes the pairing and inference costs.
+
+## Rights and clarification cases
+
+The [development fixtures](rights/README.md) cover withdrawal, fallback scheduling, permission to move an appointment and unclear intent. Run `node rights/test.cjs` to check the data contract independently of model inference. These cases are separate from the reported experiments.
+
+Run `python -m agentlab_recovery.rights --traces runs/rights.jsonl` from the repository root to execute the scripted control on SQLite. Compare stdout with [the expected summary](rights/summary.json). The control receives the intended meaning of each update. Its results measure fixture consistency only.
+
+Run `python -m agentlab_recovery.rights_audit` to verify the [public decoder protocol](rights/README.md#public-decoder-protocol) and compare the output with [the frozen fingerprint](rights/protocol.json). This checks timeout visibility and command parsing without inference.
+
+## Inspect the rights development study
+
+Both local models failed all 48 assignments each. Qwen repeatedly created bookings and SmolLM2 repeatedly attempted cancellations. The [results and limitations](EXPERIMENTS.md#rights-development-model-runs) explain why identical final responses can hide different effects.
+
+~~~sh
+python -m agentlab_recovery.rights_eval qwen rights/results/qwen.jsonl
+python -m agentlab_recovery.rights_eval smol rights/results/smol.jsonl
+python -m agentlab_recovery.rights_viewer runs/rights.html
+~~~
+
+Open `runs/rights.html` locally to compare each verified model history with both scripted controls. The export uses no external services. See the [collection protocol](rights/README.md#local-evaluation-and-replay) for fresh CPU runs.
+
+## Does a required read help?
+
+The [paired study](EXPERIMENTS.md#paired-initial-calendar-read) found one additional safe clarification and no additional safe confirmations across 96 comparisons. Rebuild the analysis and filterable offline viewer with Python 3.12 from the repository root.
+
+~~~sh
+python -m agentlab_recovery.rights_pairs
+python -m agentlab_recovery.rights_read_view runs/paired.html
+~~~
+
+Open `runs/paired.html` and filter by model, follow-up and initial write. Each matched history labels the controller action. The [protocol](rights/read/README.md) describes the equal-budget design.
+
+## Offline replay kit
+
+Run `python -m agentlab_recovery.rights_bundle --build runs/AgentLab-replay.zip` with a new output filename. Extract the archive and run `python -m agentlab_recovery.rights_bundle --check` from its root. Open paired.html for the [100-second demonstration and interview guide](rights/read/DEMO.md). The kit includes the fictional development evidence, Python replay source and three standalone pages. It omits weights, local environments and server logs. Checksums detect changes to files and do not attest authorship.
+
+## What the write guard protects
+
+The [guard study](EXPERIMENTS.md#guarding-writes-from-public-history) compares the previous controller read with the same read plus a restricted write menu. The guard prevented duplicates and changes to earlier appointments. The models still made mistakes about what the customer wanted.
+
+~~~sh
+python -m agentlab_recovery.rights_guard
+python -m agentlab_recovery.rights_space
+python -m agentlab_recovery.rights_mask qwen rights/guard/qwen.jsonl
+python -m agentlab_recovery.rights_mask smol rights/guard/smol.jsonl
+python -m agentlab_recovery.rights_read_view runs/guard.html --guard
+~~~
+
+Open `runs/guard.html` or guard.html in the updated replay kit. The [walkthrough](rights/guard/README.md#inspect-the-recorded-comparison) contrasts a successful clarification with a cancellation that the structural guard could not prevent.
+
+Run `python -m agentlab_recovery.rights_terminal` for the [final response diagnostic](rights/guard/terminal.json). Of 96 guarded histories, two passed, 17 could pass with a different final answer and 77 required different tool actions.

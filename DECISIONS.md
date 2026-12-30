@@ -9,7 +9,7 @@
 | Delay idempotency keys | Automatic deduplication hides the failure mode under study | Add as a crossed intervention, binding keys to immutable payloads and logical operations |
 | Local CPU first | The reference suite requires no GPU or external inference | Choose quantization and context after target inventory and memory measurements |
 | Delay dashboard and Docker | The trace schema and reference outcomes should stabilize first | Package after clean command-line reproduction |
-| No release yet | License, third-party data rights, privacy checks and publication approval remain open | Resolve before public distribution |
+| MIT for original code and documentation | Preserve attribution and permit reuse. See [third-party terms](THIRD_PARTY.md) | Review any new external materials before distribution |
 
 ## Source reconciliation
 

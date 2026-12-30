@@ -1,6 +1,6 @@
 # Rights and clarification fixtures
 
-This is a development contract for the next Python simulator extension. It does not modify the frozen E0–E4 runners or their scores. All scenarios are fictional. Run the independent fixture audit from the repository root with Node 18 or newer.
+These development fixtures exercise permission and clarification in the SQLite simulator. It does not modify the frozen E0–E4 runners or their scores. All scenarios are fictional. Run the independent fixture audit from the repository root with Node 18 or newer.
 
 ~~~sh
 node rights/test.cjs

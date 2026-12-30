@@ -19,14 +19,14 @@ rights_controls rights_prompt rights_audit rights_eval rights_read rights_pairs
 rights_viewer rights_read_view rights_bundle rights_mask rights_guard rights_space rights_terminal""".split()
 FILES = ([f"agentlab_recovery/{module}.py" for module in MODULES]
          + ["agentlab_recovery/rights_viewer.html", "agentlab_recovery/rights_read_view.html",
-            "rights/cases.json", "rights/protocol.json", "rights/read/summary.json",
+            "LICENSE", "THIRD_PARTY.md", "rights/cases.json", "rights/protocol.json", "rights/read/summary.json",
             "rights/guard/terminal.json", "rights/guard/README.md", "rights/guard/veto.json", "rights/guard/space.json",
             "rights/read/README.md", "rights/read/DEMO.md"]
          + [f"rights/{folder}/{model}.jsonl" for folder in ("results", "read", "guard")
             for model in ("qwen", "smol")]
          + [f"rights/{folder}/{model}.json" for folder in ("results", "guard") for model in ("qwen", "smol")])
 
-START = """AgentLab private development replay kit
+START = """AgentLab development replay kit
 
 Open guard.html to inspect the write guard and rights/guard/README.md for the protocol.
 Open paired.html for the required-read comparison and original.html for the
