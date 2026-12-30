@@ -158,3 +158,7 @@ Rescored all six reporting labels on 96 verified constrained histories. Two were
 Added MIT licensing for the original code and documentation, third-party references, contributor and reporting guidelines, a changelog, issue templates, ignore rules and a local publication check. Moved the detailed reproduction commands to REPRODUCING.md. The opening review covered 39 reachable commits, 244 distinct blobs and three annotated tags. The heuristic reported no flags. This is not a guarantee against undiscovered sensitive content. Public Git history identifies the author by name.
 
 A clean export of the staged files passed 78 tests and strict typing across 59 files. Node, historical comparisons, independent replay, local documentation links and the three viewer builds passed. Tested on Linux with Python 3.12. No visibility or hosted workflow settings were changed.
+
+## Intent classification protocol
+
+Defined the text-only classifier, reversed definition control and agreement-only abstention rule before collection. Tested all five predicted intents on every development assignment, including incorrect permission decisions. All 80 tests, strict typing over 61 files and the prior replay, Node, summary and viewer checks passed. GitHub recognized the repository license as MIT.
