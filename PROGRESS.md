@@ -264,3 +264,7 @@ In the original cached direction the restriction retained five of nine correct Q
 ## One-answer viewer and walkthrough
 
 Exported 114 eligible development paths across eight overlapping conditions. Checked 456 path and reply combinations at 320, 375, 768 and 1024 pixels in local Chromium with no horizontal overflow, page errors or network requests. The default example shows the filter refusing a correct Tuesday answer and accepting a mistaken cancellation. The offline suite verified displayed outcomes against the study, passed 119 tests and checked 91 files with mypy.
+
+## Family coverage audit
+
+The 114 eligible appearances cover 34 assignments, 14 updates and eight tasks. All 32 single-family omissions still rejected some correct replies. Two reduced Qwen comparisons prevented no wrong writes. Recomputed the earlier scores and verified that every additive outcome survives three of four family omissions. Full verification passed 121 tests and strict typing on 93 files.

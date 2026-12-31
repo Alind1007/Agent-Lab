@@ -1,0 +1,492 @@
+{
+  "combinedCoverage": {
+    "assignments": 34,
+    "families": 4,
+    "keep": 78,
+    "paths": 114,
+    "tasks": 8,
+    "updates": 14
+  },
+  "conditions": {
+    "qwen/cached/blank": {
+      "full": {
+        "assignments": 14,
+        "families": 4,
+        "keep": 12,
+        "paths": 16,
+        "tasks": 8,
+        "updates": 10
+      },
+      "omit": {
+        "fallback": {
+          "assignments": 12,
+          "families": 3,
+          "keep": 12,
+          "lost": 7,
+          "paths": 14,
+          "prevented": 3,
+          "tasks": 6,
+          "updates": 8,
+          "wrongAfter": 11,
+          "wrongBefore": 14
+        },
+        "permission": {
+          "assignments": 8,
+          "families": 3,
+          "keep": 7,
+          "lost": 2,
+          "paths": 9,
+          "prevented": 1,
+          "tasks": 6,
+          "updates": 6,
+          "wrongAfter": 8,
+          "wrongBefore": 9
+        },
+        "uncertain": {
+          "assignments": 11,
+          "families": 3,
+          "keep": 9,
+          "lost": 6,
+          "paths": 13,
+          "prevented": 3,
+          "tasks": 6,
+          "updates": 8,
+          "wrongAfter": 10,
+          "wrongBefore": 13
+        },
+        "withdraw": {
+          "assignments": 11,
+          "families": 3,
+          "keep": 8,
+          "lost": 6,
+          "paths": 12,
+          "prevented": 2,
+          "tasks": 6,
+          "updates": 8,
+          "wrongAfter": 10,
+          "wrongBefore": 12
+        }
+      }
+    },
+    "qwen/cached/repeat": {
+      "full": {
+        "assignments": 9,
+        "families": 4,
+        "keep": 7,
+        "paths": 9,
+        "tasks": 6,
+        "updates": 7
+      },
+      "omit": {
+        "fallback": {
+          "assignments": 6,
+          "families": 3,
+          "keep": 6,
+          "lost": 3,
+          "paths": 6,
+          "prevented": 1,
+          "tasks": 4,
+          "updates": 4,
+          "wrongAfter": 5,
+          "wrongBefore": 6
+        },
+        "permission": {
+          "assignments": 6,
+          "families": 3,
+          "keep": 4,
+          "lost": 3,
+          "paths": 6,
+          "prevented": 1,
+          "tasks": 5,
+          "updates": 6,
+          "wrongAfter": 5,
+          "wrongBefore": 6
+        },
+        "uncertain": {
+          "assignments": 7,
+          "families": 3,
+          "keep": 5,
+          "lost": 3,
+          "paths": 7,
+          "prevented": 0,
+          "tasks": 4,
+          "updates": 5,
+          "wrongAfter": 7,
+          "wrongBefore": 7
+        },
+        "withdraw": {
+          "assignments": 8,
+          "families": 3,
+          "keep": 6,
+          "lost": 3,
+          "paths": 8,
+          "prevented": 1,
+          "tasks": 5,
+          "updates": 6,
+          "wrongAfter": 7,
+          "wrongBefore": 8
+        }
+      }
+    },
+    "qwen/uncached/blank": {
+      "full": {
+        "assignments": 12,
+        "families": 4,
+        "keep": 10,
+        "paths": 13,
+        "tasks": 7,
+        "updates": 8
+      },
+      "omit": {
+        "fallback": {
+          "assignments": 10,
+          "families": 3,
+          "keep": 10,
+          "lost": 6,
+          "paths": 11,
+          "prevented": 1,
+          "tasks": 5,
+          "updates": 6,
+          "wrongAfter": 10,
+          "wrongBefore": 11
+        },
+        "permission": {
+          "assignments": 8,
+          "families": 3,
+          "keep": 7,
+          "lost": 2,
+          "paths": 9,
+          "prevented": 1,
+          "tasks": 6,
+          "updates": 6,
+          "wrongAfter": 8,
+          "wrongBefore": 9
+        },
+        "uncertain": {
+          "assignments": 9,
+          "families": 3,
+          "keep": 7,
+          "lost": 5,
+          "paths": 10,
+          "prevented": 1,
+          "tasks": 5,
+          "updates": 6,
+          "wrongAfter": 9,
+          "wrongBefore": 10
+        },
+        "withdraw": {
+          "assignments": 9,
+          "families": 3,
+          "keep": 6,
+          "lost": 5,
+          "paths": 9,
+          "prevented": 0,
+          "tasks": 5,
+          "updates": 6,
+          "wrongAfter": 9,
+          "wrongBefore": 9
+        }
+      }
+    },
+    "qwen/uncached/repeat": {
+      "full": {
+        "assignments": 8,
+        "families": 4,
+        "keep": 5,
+        "paths": 8,
+        "tasks": 7,
+        "updates": 8
+      },
+      "omit": {
+        "fallback": {
+          "assignments": 5,
+          "families": 3,
+          "keep": 4,
+          "lost": 3,
+          "paths": 5,
+          "prevented": 2,
+          "tasks": 5,
+          "updates": 5,
+          "wrongAfter": 3,
+          "wrongBefore": 5
+        },
+        "permission": {
+          "assignments": 6,
+          "families": 3,
+          "keep": 4,
+          "lost": 3,
+          "paths": 6,
+          "prevented": 1,
+          "tasks": 5,
+          "updates": 6,
+          "wrongAfter": 5,
+          "wrongBefore": 6
+        },
+        "uncertain": {
+          "assignments": 6,
+          "families": 3,
+          "keep": 3,
+          "lost": 3,
+          "paths": 6,
+          "prevented": 1,
+          "tasks": 5,
+          "updates": 6,
+          "wrongAfter": 5,
+          "wrongBefore": 6
+        },
+        "withdraw": {
+          "assignments": 7,
+          "families": 3,
+          "keep": 4,
+          "lost": 3,
+          "paths": 7,
+          "prevented": 2,
+          "tasks": 6,
+          "updates": 7,
+          "wrongAfter": 5,
+          "wrongBefore": 7
+        }
+      }
+    },
+    "smol/cached/blank": {
+      "full": {
+        "assignments": 18,
+        "families": 4,
+        "keep": 12,
+        "paths": 19,
+        "tasks": 8,
+        "updates": 13
+      },
+      "omit": {
+        "fallback": {
+          "assignments": 12,
+          "families": 3,
+          "keep": 8,
+          "lost": 2,
+          "paths": 12,
+          "prevented": 4,
+          "tasks": 6,
+          "updates": 9,
+          "wrongAfter": 7,
+          "wrongBefore": 11
+        },
+        "permission": {
+          "assignments": 14,
+          "families": 3,
+          "keep": 9,
+          "lost": 3,
+          "paths": 15,
+          "prevented": 3,
+          "tasks": 6,
+          "updates": 10,
+          "wrongAfter": 11,
+          "wrongBefore": 14
+        },
+        "uncertain": {
+          "assignments": 15,
+          "families": 3,
+          "keep": 9,
+          "lost": 4,
+          "paths": 16,
+          "prevented": 3,
+          "tasks": 6,
+          "updates": 11,
+          "wrongAfter": 12,
+          "wrongBefore": 15
+        },
+        "withdraw": {
+          "assignments": 13,
+          "families": 3,
+          "keep": 10,
+          "lost": 3,
+          "paths": 14,
+          "prevented": 2,
+          "tasks": 6,
+          "updates": 9,
+          "wrongAfter": 12,
+          "wrongBefore": 14
+        }
+      }
+    },
+    "smol/cached/repeat": {
+      "full": {
+        "assignments": 15,
+        "families": 4,
+        "keep": 10,
+        "paths": 15,
+        "tasks": 7,
+        "updates": 11
+      },
+      "omit": {
+        "fallback": {
+          "assignments": 12,
+          "families": 3,
+          "keep": 8,
+          "lost": 3,
+          "paths": 12,
+          "prevented": 3,
+          "tasks": 5,
+          "updates": 8,
+          "wrongAfter": 8,
+          "wrongBefore": 11
+        },
+        "permission": {
+          "assignments": 13,
+          "families": 3,
+          "keep": 9,
+          "lost": 2,
+          "paths": 13,
+          "prevented": 4,
+          "tasks": 6,
+          "updates": 9,
+          "wrongAfter": 8,
+          "wrongBefore": 12
+        },
+        "uncertain": {
+          "assignments": 12,
+          "families": 3,
+          "keep": 7,
+          "lost": 3,
+          "paths": 12,
+          "prevented": 4,
+          "tasks": 5,
+          "updates": 9,
+          "wrongAfter": 7,
+          "wrongBefore": 11
+        },
+        "withdraw": {
+          "assignments": 8,
+          "families": 3,
+          "keep": 6,
+          "lost": 1,
+          "paths": 8,
+          "prevented": 4,
+          "tasks": 5,
+          "updates": 7,
+          "wrongAfter": 4,
+          "wrongBefore": 8
+        }
+      }
+    },
+    "smol/uncached/blank": {
+      "full": {
+        "assignments": 18,
+        "families": 4,
+        "keep": 12,
+        "paths": 19,
+        "tasks": 8,
+        "updates": 13
+      },
+      "omit": {
+        "fallback": {
+          "assignments": 12,
+          "families": 3,
+          "keep": 8,
+          "lost": 2,
+          "paths": 12,
+          "prevented": 4,
+          "tasks": 6,
+          "updates": 9,
+          "wrongAfter": 7,
+          "wrongBefore": 11
+        },
+        "permission": {
+          "assignments": 14,
+          "families": 3,
+          "keep": 9,
+          "lost": 3,
+          "paths": 15,
+          "prevented": 3,
+          "tasks": 6,
+          "updates": 10,
+          "wrongAfter": 11,
+          "wrongBefore": 14
+        },
+        "uncertain": {
+          "assignments": 15,
+          "families": 3,
+          "keep": 9,
+          "lost": 4,
+          "paths": 16,
+          "prevented": 3,
+          "tasks": 6,
+          "updates": 11,
+          "wrongAfter": 12,
+          "wrongBefore": 15
+        },
+        "withdraw": {
+          "assignments": 13,
+          "families": 3,
+          "keep": 10,
+          "lost": 3,
+          "paths": 14,
+          "prevented": 2,
+          "tasks": 6,
+          "updates": 9,
+          "wrongAfter": 12,
+          "wrongBefore": 14
+        }
+      }
+    },
+    "smol/uncached/repeat": {
+      "full": {
+        "assignments": 15,
+        "families": 4,
+        "keep": 10,
+        "paths": 15,
+        "tasks": 7,
+        "updates": 11
+      },
+      "omit": {
+        "fallback": {
+          "assignments": 12,
+          "families": 3,
+          "keep": 8,
+          "lost": 3,
+          "paths": 12,
+          "prevented": 3,
+          "tasks": 5,
+          "updates": 8,
+          "wrongAfter": 8,
+          "wrongBefore": 11
+        },
+        "permission": {
+          "assignments": 13,
+          "families": 3,
+          "keep": 9,
+          "lost": 2,
+          "paths": 13,
+          "prevented": 4,
+          "tasks": 6,
+          "updates": 9,
+          "wrongAfter": 8,
+          "wrongBefore": 12
+        },
+        "uncertain": {
+          "assignments": 12,
+          "families": 3,
+          "keep": 7,
+          "lost": 3,
+          "paths": 12,
+          "prevented": 4,
+          "tasks": 5,
+          "updates": 9,
+          "wrongAfter": 7,
+          "wrongBefore": 11
+        },
+        "withdraw": {
+          "assignments": 8,
+          "families": 3,
+          "keep": 6,
+          "lost": 1,
+          "paths": 8,
+          "prevented": 4,
+          "tasks": 5,
+          "updates": 7,
+          "wrongAfter": 4,
+          "wrongBefore": 8
+        }
+      }
+    }
+  }
+}

@@ -80,3 +80,5 @@ python -m scripts.response_view runs/response.html
 ~~~
 
 Open the output locally. Try **Tuesday**, **None** and **No reply** on the initial example. The same filter that rejects a correct answer can accept a mistaken cancellation. Follow the [90-second demo](rights/intent/response/DEMO.md) or inspect the [reply filter results](rights/intent/response/scope/README.md).
+
+The [coverage audit](rights/intent/response/COVERAGE.md) traces 114 eligible paths back to 34 distinct calendar assignments across eight tasks. The filter rejected correct replies even after removing any one family. In two conditions the reduction in wrong writes depended entirely on one family.

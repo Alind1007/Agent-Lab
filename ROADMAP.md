@@ -80,3 +80,5 @@ The mistaken-selection analysis is complete. Next, assess the [proposed-outcome 
 The proposed-state restriction can reject valid replies. Next, make the trade-off inspectable by tracing individual decisions from the public list through the simulated answer to the SQLite outcome. Include both retained and refused correct answers.
 
 The one-answer walkthrough is complete. Next, audit how many distinct updates and task families contribute to each assisted comparison. Report both path counts and coverage. Check whether conclusions are concentrated in one family before planning further collection.
+
+The [coverage audit](rights/intent/response/COVERAGE.md) shows why counting correlated paths as independent evidence is unsafe. Next, plan the family-level sample size for future paired evaluation under explicit assumptions about ties and effect size. Keep planning examples separate from observed development results.

@@ -29,3 +29,5 @@ uv run --offline --locked python -m pytest -q tests/test_response_scope.py
 ~~~
 
 The [summary](summary.json) retains confirmations, refusals, wrong writes, remaining exposure and calendar call costs. The exhaustive test derives expected admissible choices from independent single-plan rollouts.
+
+The [coverage audit](../COVERAGE.md) shows that removing one family eliminates the observed wrong-write reduction in two Qwen conditions. Correct answers are rejected under every family omission.
