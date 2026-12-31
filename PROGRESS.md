@@ -268,3 +268,7 @@ Exported 114 eligible development paths across eight overlapping conditions. Che
 ## Family coverage audit
 
 The 114 eligible appearances cover 34 assignments, 14 updates and eight tasks. All 32 single-family omissions still rejected some correct replies. Two reduced Qwen comparisons prevented no wrong writes. Recomputed the earlier scores and verified that every additive outcome survives three of four family omissions. Full verification passed 121 tests and strict typing on 93 files.
+
+## Synthetic family planning
+
+Computed 42 planning scenarios for an idealized family percentile interval. At +5 points and 20% ties the first tested size above 80% positive detection was 160 families. This assumes equal nonzero magnitudes and is not a sample-size decision. The full suite passed 124 tests and strict checks across 95 files. An additional table consistency check and the three arithmetic tests passed together after correcting two rounding entries.

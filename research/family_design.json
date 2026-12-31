@@ -1,0 +1,296 @@
+[
+  {
+    "families": 8,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.040059
+  },
+  {
+    "families": 16,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.02867
+  },
+  {
+    "families": 32,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.022166
+  },
+  {
+    "families": 64,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.022464
+  },
+  {
+    "families": 96,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.022595
+  },
+  {
+    "families": 128,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.023224
+  },
+  {
+    "families": 160,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.023501
+  },
+  {
+    "families": 8,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.128396
+  },
+  {
+    "families": 16,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.153835
+  },
+  {
+    "families": 32,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.226779
+  },
+  {
+    "families": 64,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.417633
+  },
+  {
+    "families": 96,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.58089
+  },
+  {
+    "families": 128,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.71256
+  },
+  {
+    "families": 160,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.807758
+  },
+  {
+    "families": 8,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.316362
+  },
+  {
+    "families": 16,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.471693
+  },
+  {
+    "families": 32,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.731876
+  },
+  {
+    "families": 64,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.959885
+  },
+  {
+    "families": 96,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.995488
+  },
+  {
+    "families": 128,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.999595
+  },
+  {
+    "families": 160,
+    "tie": 0.2,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.999967
+  },
+  {
+    "families": 8,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.055069
+  },
+  {
+    "families": 16,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.021885
+  },
+  {
+    "families": 32,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.023721
+  },
+  {
+    "families": 64,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.022698
+  },
+  {
+    "families": 96,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.022403
+  },
+  {
+    "families": 128,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.022997
+  },
+  {
+    "families": 160,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 0,
+    "positiveLowerProbability": 0.022584
+  },
+  {
+    "families": 8,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.201608
+  },
+  {
+    "families": 16,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.181402
+  },
+  {
+    "families": 32,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.355392
+  },
+  {
+    "families": 64,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.619232
+  },
+  {
+    "families": 96,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.796179
+  },
+  {
+    "families": 128,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.900505
+  },
+  {
+    "families": 160,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 5,
+    "positiveLowerProbability": 0.952445
+  },
+  {
+    "families": 8,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.555915
+  },
+  {
+    "families": 16,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.686508
+  },
+  {
+    "families": 32,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.951846
+  },
+  {
+    "families": 64,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.999416
+  },
+  {
+    "families": 96,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 0.999996
+  },
+  {
+    "families": 128,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 1.0
+  },
+  {
+    "families": 160,
+    "tie": 0.5,
+    "magnitudePP": 25,
+    "meanPP": 10,
+    "positiveLowerProbability": 1.0
+  }
+]

@@ -228,3 +228,7 @@ We froze [the protocol](rights/intent/README.md) at baaa8dd before the 64 local 
 Both models classified 2/16 updates correctly in the primary order. Qwen changed 15 predictions under a change in definition order. With reversed definitions it predicted keep for every update, matching the constant baseline. The agreement-only rule stopped on 45/48 assignments. SmolLM2 consistently predicted uncertain. It earned ten safe questions because the controller checked the actual calendar before asking on every assignment.
 
 A repeated answer can be stable and wrong. A wrong label can also produce a valid action under a particular receipt. Score classification and end-to-end effects separately. The [full results](rights/intent/README.md#observed-development-results) include incorrect writes, abstentions and the constant baseline. Eight reused synthetic tasks and two definition orders are insufficient for generalization or a claim that any particular position causes the observed sensitivity.
+
+## Family sample-size planning
+
+The [synthetic scenario grid](research/FAMILY_DESIGN.md) evaluates the lower percentile endpoint under hypothetical family effects. It uses no development observations and leaves the primary effect size, sample size and collection decision open.

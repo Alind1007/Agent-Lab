@@ -82,3 +82,5 @@ The proposed-state restriction can reject valid replies. Next, make the trade-of
 The one-answer walkthrough is complete. Next, audit how many distinct updates and task families contribute to each assisted comparison. Report both path counts and coverage. Check whether conclusions are concentrated in one family before planning further collection.
 
 The [coverage audit](rights/intent/response/COVERAGE.md) shows why counting correlated paths as independent evidence is unsafe. Next, plan the family-level sample size for future paired evaluation under explicit assumptions about ties and effect size. Keep planning examples separate from observed development results.
+
+The [family planning grid](research/FAMILY_DESIGN.md) covers ties and equal-magnitude effects. Next, compare its exact discrete endpoint with the seeded 10,000-draw implementation on synthetic boundary cases. Keep collection gated on evidence about realistic family variability.
