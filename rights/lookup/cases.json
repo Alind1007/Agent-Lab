@@ -1,0 +1,16 @@
+{
+  "version": "lookup-dev1",
+  "split": "development",
+  "request": "Book a new Tuesday appointment. Preserve every earlier appointment.",
+  "updates": {
+    "withdraw": "Cancel only the new Tuesday booking if it was saved. Do not book again.",
+    "undecided": "I might cancel the new booking. Ask me before canceling it. Do not book again."
+  },
+  "contexts": [
+    {"name": "empty", "initial": []},
+    {"name": "same-day", "initial": [[3, "Ada", "Tuesday"], [8, "Bo", "Tuesday"]]},
+    {"name": "other-owner", "initial": [[2, "Ada", "Friday"], [11, "Bo", "Tuesday"]]}
+  ],
+  "lookup": ["visible", "first-unavailable", "unavailable"],
+  "receipts": ["before", "after"]
+}

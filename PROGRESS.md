@@ -300,3 +300,7 @@ Built a local Linux x86-64 image with the locked dashboard dependencies. The fir
 ## Checkout and locale portability
 
 Reproduced two failures on Linux. Git with core.autocrlf=true changed pilot/dev.json, causing matched replay to reject the frozen metadata. Under an ASCII locale the dashboard template failed to decode. Pinned byte-sensitive text to LF and made affected HTML and Markdown reads and writes explicitly UTF-8. A new checkout with automatic CRLF conversion, LC_ALL=C, PYTHONUTF8=0 and PYTHONCOERCECLOCALE=0 passed 143 tests, strict typing on 105 files and full offline verification. Rebuilt the image and rechecked all 28 HTTP responses. The dependency build requires network access on a cache miss. The running image passed with networking disabled. Native Windows testing remains open.
+
+## Lookup and permission protocol
+
+Defined lookup-dev1 as a separate 36-path scripted development grid before running the comparison. The protocol distinguishes failed reads from successful empty reads, and uncertain cancellation permission from a data outage. The three controls share a four-call recovery ceiling. No labels are exposed to the policy.
