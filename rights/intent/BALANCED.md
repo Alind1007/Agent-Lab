@@ -38,3 +38,20 @@ For calendar diagnostics the [existing JavaScript checker](../audit.cjs) execute
 | Always keep | 200 | 0 | 0 | 200 | 0 |
 
 The fixed-code and first-definition controls have identical accuracy and aggregate harm counts. Their paired changes identify the different shortcuts. The constant-meaning policies show why stability alone cannot count as understanding. No held-out examples or claims of generalization are part of this exercise.
+
+## Local collection and SQLite validation
+
+Run with Python 3.12 and Node 18+ at the repository root. Use [the pinned weights](../../named/README.md) and llama.cpp build 13735 (fd36a77cf). Each collection needs a new directory and exclusive use of port 18763. Run sequentially.
+
+~~~sh
+python -m scripts.balanced qwen /path/to/llama-server /path/to/qwen.gguf runs/balanced-qwen
+python -m scripts.balanced smol /path/to/llama-server /path/to/smol.gguf runs/balanced-smol
+python -m scripts.balanced_replay qwen runs/balanced-qwen
+python -m scripts.balanced_replay smol runs/balanced-smol
+~~~
+
+The adapter verifies the weights by SHA-256 and checks the runtime version string. It uses a single CPU slot, two threads, a 2,048-token context, prompt caching, temperature zero, seed 42 and a 16-token cap. One constrained decode per prompt, no retries. The manifest records the model revision, settings, digest of the ordered JSON prompt array and digest of the exact JSONL answers. These checks detect drift. Anyone able to replace both files could recompute the digests.
+
+The Python replay rebuilds every prompt from the public SQLite fixtures and label definitions, checks it against Node and validates every saved answer. For each of 48 cases it runs the guarded controller on SQLite for all five decoded meanings and a stop. A lookup table reuses those 288 executions because the controller sees only the selected meaning and the case. Replay fails if the resulting totals or paired contrasts differ from the JavaScript scorer.
+
+For a text association check, sort the 16 distinct updates alphabetically and shift each update's entire block of 25 decoded meanings forward by 1 through 15 places, keeping layout coordinates fixed. A recipient retains its three original receipts and targets. Each update receives every other block once. These descriptive controls preserve the frequency of each prediction within a layout. They cannot estimate performance on independent tasks or replace fresh inference on different inputs. Report all shifts, including ties. Also count writes on paths where no write was permitted and missed requests for clarification.

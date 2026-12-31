@@ -194,3 +194,9 @@ A working Linux executor allowed us to complete the pending checkout checks. The
 Both checkouts passed 82 tests and mypy across 62 files. The Node commands reproduced the saved controls and exact diagnostics, exported 400 prompts and matched the fixed-code scores through stdin. The Python checks replayed the scripted benchmark, reproduced saved study summaries and generated the viewers.
 
 In the working checkout, llama.cpp build 13735 also returned a valid constrained answer for the first development prompt with each of Qwen and SmolLM2. These two calls checked local execution only. The full 800-response study remains pending.
+
+## Balanced collection and independent scoring
+
+Added a pinned local adapter, run manifests and an independent Python replay. It reconstructs the 400 prompts, executes 48 cases with five labels and stop on SQLite, and checks metrics against Node. All five scripted controls matched. A single failed prediction kept all 1,200 paths, produced three stops and excluded four pairs from each contrast. Tests also reject changed model identity, prompts, counts, settings and answer bytes.
+
+The offline verification command passed 86 tests, strict typing for 65 files and the saved evidence checks. Collection is separate. No live conclusions are included in this increment.
