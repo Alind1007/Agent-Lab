@@ -232,3 +232,7 @@ Retained all 80 pairs, original ordering and original scoring for both models. A
 ## Full cache-off results
 
 All 320 fresh calls returned valid codes and reported zero reused tokens. SmolLM2 matched all 160 previous answers. Qwen differed on six responses. Its 19 separator-sensitive pairs in each run overlapped on 17 pairs. Both models made seven more wrong writes in the blank arm across 240 scripted paths. After correcting the new test's nullable list annotations, offline verification passed all 99 tests, strict typing across 75 files and the complete replay checks.
+
+## Public-history write veto
+
+Replayed the two separator studies in both directions with a second interpretation required for writes. With the original prompt leading and caching enabled, Qwen avoided nine wrong writes and lost one safe outcome. SmolLM2 avoided eleven and lost six. Identical labels accounted for 45 of 46 and 41 of 42 remaining wrong writes respectively. Constant withdrawal still caused 140 wrong writes across 240 paths. No fresh calls or held-out data were used. All 1,728 assignment and prediction combinations passed the policy check. Full offline verification passed 103 tests and mypy on 78 files.

@@ -68,3 +68,5 @@ In a [separate diagnostic](rights/intent/README.md), we gave each model 16 updat
 In the [800-call menu study](rights/intent/balanced/README.md), neither model selected the first definition. SmolLM2 identified more intents correctly, yet its predictions led the scripted controller to make 287 wrong writes compared with Qwen's 253 across 1,200 replay paths each. The study reuses 16 development updates. The linked report includes a local viewer for inspecting all 25 layouts per update.
 
 In a [repeatability check](rights/intent/repeatability/README.md), an unchanged Qwen prompt switched from keeping a repair booking to withdrawing it when the preceding prompt changed with caching enabled. SQLite replay showed two unauthorized cancellations. The four prompts were deliberately selected to investigate two earlier discrepancies.
+
+[Checking a second interpretation before writing](rights/intent/veto/README.md) prevented 9 wrong writes for Qwen and 11 for SmolLM2 on the cached development pairs. It also cost one and six safe completions respectively. Both interpretations often agreed on the same mistake.

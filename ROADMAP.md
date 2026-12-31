@@ -66,3 +66,5 @@ The separator experiment is complete. SmolLM2 selected first only when the lette
 The targeted repeatability check reproduced both earlier Qwen changes. Next, quantify how much the original separator result depends on prefix reuse by repeating the original paired schedule with caching disabled, including all 80 pairs per model. Keep the original evidence and distinguish this sensitivity check from independent validation.
 
 The full cache-off comparison is complete. Next, test a public-history veto on destructive actions when two independently rendered versions of an instruction yield conflicting plans. Define the cost of abstention, include stable but wrong controls and preserve the original single-call evidence. Separate post hoc scoring from new inference and keep development distinct from independent evaluation.
+
+The write veto is complete. Most remaining wrong writes involved identical labels. Next, evaluate whether a second check for cancellations can recover more of the missed errors. Compare against suppressing every cancellation and account for valid withdrawals blocked, requests left unresolved and any added calls.
