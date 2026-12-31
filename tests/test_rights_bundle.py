@@ -25,7 +25,7 @@ def test_replay_clean_extraction(tmp_path: Path) -> None:
         for change in ("keep", "revise"):
             for fault in ("clean", "before", "after"):
                 assert html.count(f'class="{model} {change} {fault}"') == 8
-    guarded = (tmp_path / "guard.html").read_text()
+    guarded = (tmp_path / "guard.html").read_text(encoding="utf-8")
     assert guarded.count("<details ") == 96
     assert guarded.count("<strong>Controller</strong>") == 192
     assert guarded.count("Read + write guard") == 98

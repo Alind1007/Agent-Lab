@@ -41,7 +41,7 @@ def test_report_validates_metadata_and_escapes_embedded_text(tmp_path: Path) -> 
             row["elapsed_ms"] = 10
             print(json.dumps(row), file=stream)
     write_report(tmp_path, tmp_path)
-    assert (tmp_path / "index.html").read_text().count("</script>") == 1
+    assert (tmp_path / "index.html").read_text(encoding="utf-8").count("</script>") == 1
     assert json.loads((tmp_path / "summary.json").read_text())["plain"]["total"]["stopped"] == 24
     path.write_text("{}")
     with pytest.raises(ValueError, match="metadata"):

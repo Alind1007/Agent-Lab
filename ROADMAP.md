@@ -94,3 +94,5 @@ The model-blind development packet and two-sheet comparison are implemented. Hum
 The offline handoffs are complete. Independent human review and fresh evaluation families remain outstanding. Keep published project summaries aligned with the development evidence and distinguish the model, controller, grader and simulated user.
 
 The [read-only explorer image](CONTAINER.md) passed local Docker checks. A Git checkout with automatic CRLF conversion failed the matched-study metadata check. Fix the evidence line endings and rerun a clean checkout before assessing native Windows support.
+
+The automatic line-ending and non-UTF-8 locale regression checks passed in a fresh Linux checkout. Native Windows runtime verification still requires a Windows environment. Keep platform claims scoped to observed results.

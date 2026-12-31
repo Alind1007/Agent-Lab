@@ -78,7 +78,7 @@ def page(folder: Path) -> str:
             cells = "".join(f"<td>{n}</td>" for n in counts)
             body.append(f"<tr><th>{name}</th><td>{update}</td>{cells}</tr>")
     notes = "".join(f"<p><strong>{NAMES[i]}</strong> · {pairing(m)}</p>" for i, m in enumerate(models))
-    template = Path(__file__).with_name("rights_viewer.html").read_text()
+    template = Path(__file__).with_name("rights_viewer.html").read_text(encoding="utf-8")
     return (template.replace("<!--TABLE-->", "".join(body)).replace("<!--PAIRS-->", notes)
             .replace("<!--CASES-->", "".join(panel(c, rs) for c, rs in rows)))
 

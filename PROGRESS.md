@@ -296,3 +296,7 @@ Linked the classification, calendar, repeatability, veto and assisted-response s
 ## Containerized explorer
 
 Built a local Linux x86-64 image with the locked dashboard dependencies. The first build failed certificate verification on the managed network. Mounting the host CA bundle during dependency installation resolved it without disabling TLS checks. The non-root, read-only container ran with no external network and matched all 28 host response digests plus the expected 404 and 405 statuses. The offline suite passed 143 tests and strict typing on 105 files. Replaced the deprecated test-client adapter and reran both container tests successfully. No image was published.
+
+## Checkout and locale portability
+
+Reproduced two failures on Linux. Git with core.autocrlf=true changed pilot/dev.json, causing matched replay to reject the frozen metadata. Under an ASCII locale the dashboard template failed to decode. Pinned byte-sensitive text to LF and made affected HTML and Markdown reads and writes explicitly UTF-8. A new checkout with automatic CRLF conversion, LC_ALL=C, PYTHONUTF8=0 and PYTHONCOERCECLOCALE=0 passed 143 tests, strict typing on 105 files and full offline verification. Rebuilt the image and rechecked all 28 HTTP responses. The dependency build requires network access on a cache miss. The running image passed with networking disabled. Native Windows testing remains open.

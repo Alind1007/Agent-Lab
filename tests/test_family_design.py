@@ -57,7 +57,7 @@ def test_published_table_matches_grid() -> None:
     from pathlib import Path
 
     grid = json.loads(Path("research/family_design.json").read_text())
-    table = Path("research/FAMILY_DESIGN.md").read_text().splitlines()
+    table = Path("research/FAMILY_DESIGN.md").read_text(encoding="utf-8").splitlines()
     rows = [line for line in table if " pp |" in line]
     assert len(rows) == 6
     for line in rows:

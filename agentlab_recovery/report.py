@@ -74,9 +74,9 @@ def write_report(folder: Path, destination: Path) -> None:
     stats = analyze(rows)
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "summary.json").write_text(json.dumps(stats, indent=2) + "\n")
-    template = Path(__file__).with_name("viewer.html").read_text()
+    template = Path(__file__).with_name("viewer.html").read_text(encoding="utf-8")
     payload = json.dumps(dict(meta=metadata, stats=stats, rows=rows), allow_nan=False)
-    (destination / "index.html").write_text(template.replace("/*DATA*/", payload.replace("<", r"\u003c")))
+    (destination / "index.html").write_text(template.replace("/*DATA*/", payload.replace("<", r"\u003c")), encoding="utf-8")
     for arm, values in stats.items():
         total = values["total"]
         print(f"{arm:10} {total['safe']}/{total['n']} safe, "

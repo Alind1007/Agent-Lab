@@ -217,3 +217,16 @@ Each ZIP includes LICENSE and SHA256SUMS. The build uses an explicit list of gen
 ## Docker runtime
 
 See [container build and validation](CONTAINER.md) for the matched explorer. After building the local image, run `python -m scripts.container_check` to verify the HTTP responses with networking isolated from the host.
+
+## Checkout portability
+
+Use a fresh Git checkout so .gitattributes applies to the evidence files. The project keeps JSON, JSONL and offline archive inputs on LF even when Git normally converts text to CRLF. Several replay protocols verify exact input bytes. A line-ending-only edit can therefore cause a metadata mismatch. Keep original digests intact. If replay fails, inspect `git ls-files --eol pilot/dev.json rights/cases.json named/gate/qwen.jsonl` and compare with a fresh checkout before changing anything.
+
+The following commands work in PowerShell from the repository root with uv, Python 3.12 and Node 18+ on PATH.
+
+~~~powershell
+uv sync --locked --python 3.12
+uv run --offline --locked python -m scripts.verify
+~~~
+
+The Linux portability test used a clean checkout with core.autocrlf=true, a C locale and Python UTF-8 mode and locale coercion disabled. The full suite and offline replay passed. That exercise checks text conversion and encoding assumptions. Native Windows execution and the user's hardware remain unverified.

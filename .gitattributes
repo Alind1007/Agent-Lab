@@ -1,4 +1,7 @@
-rights/intent/balanced/*/answers.jsonl text eol=lf
-rights/intent/separator/*/answers.jsonl text eol=lf
-rights/intent/repeatability/*/records.jsonl text eol=lf
-rights/intent/uncached/*/records.jsonl text eol=lf
+# Keep manifests, evidence digests and offline archive members byte-stable.
+*.json text eol=lf
+*.jsonl text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+LICENSE text eol=lf
