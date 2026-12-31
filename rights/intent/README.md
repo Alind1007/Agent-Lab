@@ -34,3 +34,5 @@ Each row uses 16 updates and 48 scripted executions. Safe questions and confirma
 Qwen changed 15 labels when the definitions were reversed. The reverse order produced exactly the always-keep predictions. Agreement left a single fallback update labeled keep. The unchanged Tuesday plan happened to satisfy that request on the two saved-booking receipts, despite the incorrect label. It chose the wrong day on the remaining receipt.
 
 SmolLM2 always selected uncertain. The scripted controller consequently asked on all 48 assignments. Ten required a question and 38 did not. Agreement across orders did not establish understanding. See the replayed [Qwen](qwen.json) and [SmolLM2](smol.json) summaries for confusion counts, follow-up strata and missed questions.
+
+See [constant-label and shifted prediction controls](CONTROLS.md) for a post hoc comparison and the proposed balanced layout design.

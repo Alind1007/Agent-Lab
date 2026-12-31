@@ -168,3 +168,9 @@ Defined the text-only classifier, reversed definition control and agreement-only
 Recorded 64 successful local classifier calls at baaa8dd. Qwen changed 15 of 16 labels when definition order changed. SmolLM2 always chose uncertain. Both had 2/16 primary-order label matches. The downstream calendar actions and responses were scripted. Results are descriptive and kept separate from the 384 rights episodes.
 
 A fresh staged export passed 82 tests, strict typing across 61 files, Node checks, all saved summary comparisons, the viewer builds and isolated archive replay. Two MIT-licensed kit builds matched byte-for-byte. Linux only. No hosted inference or visibility changes.
+
+## Intent controls and layout design
+
+Added five constant predictions and exact average outcomes across 15 nonidentity shifts of the 16 published update predictions. Independent action-table enumeration agreed for both models and orders. The 25 proposed layouts covered 125 distinct meaning-position-code cells. Five malformed-input checks passed. No new model calls or held-out data were used.
+
+The cloud executor could not start due to a session limit. Tests ran in an isolated V8 runtime against GitHub files with injected module inputs. The Node CLI, full Python suite and repository publication script still require a working checkout. Reviewed the changed files with a separate pattern check. Keep this increment on a review branch pending those checks.
