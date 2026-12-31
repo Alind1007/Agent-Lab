@@ -292,3 +292,7 @@ Built separate demo and blind-review ZIP files twice and compared the bytes. Bot
 ## Research synthesis and interview evidence
 
 Linked the classification, calendar, repeatability, veto and assisted-response studies in one report. Updated the interview walkthrough and unreleased changes. Checked all five tabulated research rows against saved JSON, verified local Markdown file targets and retained development limitations. This documentation increment changes no executable behavior.
+
+## Containerized explorer
+
+Built a local Linux x86-64 image with the locked dashboard dependencies. The first build failed certificate verification on the managed network. Mounting the host CA bundle during dependency installation resolved it without disabling TLS checks. The non-root, read-only container ran with no external network and matched all 28 host response digests plus the expected 404 and 405 statuses. The offline suite passed 143 tests and strict typing on 105 files. Replaced the deprecated test-client adapter and reran both container tests successfully. No image was published.

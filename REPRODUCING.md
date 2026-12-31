@@ -213,3 +213,7 @@ The demo contains layouts.html, response.html and a short guide. Extract and ope
 The review ZIP contains review.html, traces.json, the reviewer rubric and a newly generated blank ratings.csv. It omits named model comparisons and the grader key. Keep demonstration materials away from reviewers until both sets of ratings are locked. Two reviewers should each work from their own copy. See [scoring instructions](research/BLIND_REVIEW.md).
 
 Each ZIP includes LICENSE and SHA256SUMS. The build uses an explicit list of generated content and never reads an existing rating sheet. The check regenerates every member using the current checkout, rejects missing, extra or duplicated filenames and compares file contents without extracting them. Check the original archives before editing any working copies. Rebuilding with the same runtime and checkout should produce the same bytes. Different compression libraries may encode the same contents differently. These checks detect drift, without authenticating the origin.
+
+## Docker runtime
+
+See [container build and validation](CONTAINER.md) for the matched explorer. After building the local image, run `python -m scripts.container_check` to verify the HTTP responses with networking isolated from the host.

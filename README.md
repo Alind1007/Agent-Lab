@@ -54,6 +54,7 @@ flowchart LR
 ## Explore the project
 
 - [Reproduce the studies](REPRODUCING.md) including the original pilot, control policies and offline replay kit.
+- [Run the explorer locally with Docker](CONTAINER.md) and compare all 28 HTTP responses with the Python replay.
 - [Inspect the guard](rights/guard/README.md) and [study limitations](EXPERIMENTS.md).
 - [Read the architecture](ARCHITECTURE.md), [prior work](RESEARCH.md) and [design decisions](DECISIONS.md).
 - [Follow progress](PROGRESS.md) or [choose a contribution](CONTRIBUTING.md). Use fictional development data only. Keep held-out evaluation material private.
