@@ -63,8 +63,13 @@ def development() -> list[Task]:
         for case in group["cases"]:
             rows.append(dict(family=group["family"], task=case["id"], template=group["family"],
                              updates=[case["keep"], case["revise"]]))
-    if len(rows) != 12:
+    lookup = json.loads(Path("rights/lookup/cases.json").read_text(encoding="utf-8"))
+    if (len(rows) != 12 or lookup["version"] != "lookup-dev1" or lookup["split"] != "development"
+            or len(lookup["contexts"]) != 3 or set(lookup["updates"]) != {"withdraw", "undecided"}):
         raise ValueError
+    for case in lookup["contexts"]:
+        rows.append(dict(family="lookup-dev1", task=case["name"], template="lookup-dev1",
+                         updates=list(lookup["updates"].values())))
     return parse(json.dumps(rows))
 
 

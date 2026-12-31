@@ -1,6 +1,6 @@
 # Screen a candidate evaluation split locally
 
-The [family design](FAMILY_DESIGN.md) depends on independent task families. Run this screen before model collection and before any private data enters a prompt or report. It compares candidate tasks with the twelve public tasks in pilot/dev.json and rights/cases.json. It also flags shared templates and text between candidate families. It does not decide whether two tasks are semantically independent.
+The [family design](FAMILY_DESIGN.md) depends on independent task families. Run this screen before model collection and before any private data enters a prompt or report. It compares candidate tasks with 15 public context entries in pilot/dev.json, rights/cases.json and rights/lookup/cases.json. It also flags shared templates and text between candidate families. It does not decide whether two tasks are semantically independent.
 
 ## Input
 
@@ -33,9 +33,9 @@ python -m scripts.split_check < /path/to/local-candidate-manifest.json
 
 Public flags count candidate tasks, once per category. A task may match multiple categories. The flagged_tasks field counts distinct input rows with any public match. Other fields count unordered candidate pairs. Duplicate task IDs are always flagged. Shared template IDs and similar wording are flagged between different candidate families. Shared wording within a family can be intentional.
 
-The screen applies Unicode NFKC normalization, case folding, punctuation removal and whitespace normalization. It compares family, task and template IDs within each namespace. The pilot uses dev1 as a family and template proxy. Each rights family uses its revision family name for both. These proxies cannot capture every source template.
+The screen applies Unicode NFKC normalization, case folding, punctuation removal and whitespace normalization. It compares family, task and template IDs within each namespace. The pilot uses dev1 as a family and template proxy. The three lookup contexts share the lookup-dev1 proxy and two updates. Repeated matches to the same update flag a candidate once per category. Each rights family uses its revision family name for both. These proxies cannot capture every source template.
 
-Text matching checks normalized equality, then equality after masking English weekday names and whole numeric tokens, then word-set Jaccard similarity of at least 0.80 when each side has five or more distinct masked words. This heuristic can flag unrelated examples and miss translations, synonym substitutions and renamed templates. It covers the two named manifests only. It cannot check external pretraining data or unlisted prompts. Pairwise comparison grows quadratically with task count.
+Text matching checks normalized equality, then equality after masking English weekday names and whole numeric tokens, then word-set Jaccard similarity of at least 0.80 when each side has five or more distinct masked words. This heuristic can flag unrelated examples and miss translations, synonym substitutions and renamed templates. It covers the three named manifests only. It cannot check external pretraining data or unlisted prompts. Pairwise comparison grows quadratically with task count.
 
 ## Review before proceeding
 

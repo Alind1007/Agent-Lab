@@ -308,3 +308,7 @@ Defined lookup-dev1 as a separate 36-path scripted development grid before runni
 ## Lookup availability comparison
 
 Implemented the frozen three-policy grid on SQLite. After the first read failed, one retry restored nine verified confirmations and three required questions across twelve paths. Under a persistent outage it spent twelve additional calls without completing any task. Treating a failed list as empty made twelve unsupported claims per outage condition, six factually false. The full offline checks passed 147 tests and strict typing across 107 files. These are scripted development controls only.
+
+## Public lookup wording and next diagnostic
+
+Extended local overlap screening to the three lookup contexts and tested both new updates with unrelated candidate IDs. Nine split checks and focused typing passed. Recorded the paired lookup decision design before new model collection.

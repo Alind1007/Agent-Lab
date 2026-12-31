@@ -10,10 +10,10 @@ from scripts.split_check import development, parse, screen
 
 def test_public_self_match() -> None:
     rows = development()
-    assert len(rows) == 12 and sum(len(r.updates) for r in rows) == 24
+    assert len(rows) == 15 and sum(len(r.updates) for r in rows) == 30
     counts = screen(rows)
     for field in ("family", "task", "template", "exact"):
-        assert counts["public_" + field] == 12
+        assert counts["public_" + field] == 15
 
 
 def test_normalization_and_cross_family_overlap() -> None:
@@ -49,3 +49,12 @@ def test_cli_never_echoes_text() -> None:
         assert proc.returncode == status and "synthetic_canary" not in proc.stdout + proc.stderr
         if status != 2:
             assert json.loads(proc.stdout)["semanticReviewRequired"] is True
+
+def test_lookup_updates_without_matching_ids() -> None:
+    from agentlab_recovery.lookup import UNDECIDED, WITHDRAW
+
+    for text in (WITHDRAW, UNDECIDED):
+        candidate = dict(family="unseen", task="separate", template="different", updates=[text])
+        flags = screen(parse(json.dumps([candidate])))
+        assert flags["public_exact"] == flags["flagged_tasks"] == 1
+        assert not any(flags[key] for key in ("public_family", "public_task", "public_template"))
