@@ -21,3 +21,7 @@ dev = [
 
 [tool.mypy]
 strict = true
+
+[tool.uv]
+# Keep lock files writable when the home directory is read-only.
+cache-dir = ".uv_cache"

@@ -186,3 +186,11 @@ Ran the previous controls and the new tests in isolated V8 with injected module 
 Enumerated all distinct placements of the published predictions. Qwen forward had 16 placements, with safe totals between 9 and 15. Its observed 13 tied the mean and 13 wrong writes tied the maximum. Each constant vector had only one placement. Checked counts against an independent per-intent calculation and the previous additive shift means. These are descriptive results on reused predictions.
 
 The GitHub branch was available while the cloud executor remained inaccessible. Ran the calculation, independent tests and earlier controls in isolated V8 with injected module inputs. Reviewed changed files with the repository's publication patterns. The full Python checks, Node CLI and Git history scan remain pending before merging. No new inference or hosted jobs were started.
+
+## Execution environment and intent branch validation
+
+A working Linux executor allowed us to complete the pending checkout checks. The default uv cache could not create its lock under a read-only home directory. The project now uses an ignored checkout-local cache. A clean export installed 27 locked packages and passed the offline verification command with Python 3.12.14, SQLite 3.53.1 and Node.js 24.22.3.
+
+Both checkouts passed 82 tests and mypy across 62 files. The Node commands reproduced the saved controls and exact diagnostics, exported 400 prompts and matched the fixed-code scores through stdin. The Python checks replayed the scripted benchmark, reproduced saved study summaries and generated the viewers.
+
+In the working checkout, llama.cpp build 13735 also returned a valid constrained answer for the first development prompt with each of Qwen and SmolLM2. These two calls checked local execution only. The full 800-response study remains pending.

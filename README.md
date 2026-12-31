@@ -17,6 +17,16 @@ python -m agentlab_recovery.rights_read_view runs/guard.html --guard
 
 The first command replays 24 scripted episodes. Open `runs/guard.html` locally. Select **SmolLM2 → Revise → Clean** and expand **Repair**. Both histories end with the same question. Only one preserves the new booking the customer asked about.
 
+## Run the full local checks
+
+With Python 3.12, uv and Node.js 18 or newer installed, run the following from the repository root. The first run installs locked development dependencies into an isolated environment.
+
+~~~sh
+uv run --locked python -m scripts.verify
+~~~
+
+See [environment setup](REPRODUCING.md#execution-environment) for offline use, local model checks and troubleshooting.
+
 ## What we measured
 
 The rights study includes 384 recorded model episodes across several conditions on eight fictional tasks. Each model faced 48 assignments per condition. A model receives the customer's messages and visible replies. The grader also sees the hidden calendar and expected outcome.

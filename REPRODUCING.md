@@ -4,6 +4,33 @@ A Tuesday booking times out. Before the agent can check whether it exists, the c
 
 This offline Python and SQLite benchmark records committed effects separately from tool responses. It checks whether a policy honors the latest request, preserves unrelated records and reports the outcome accurately.
 
+## Execution environment
+
+Use a writable checkout with Python 3.12, [uv](https://docs.astral.sh/uv/) and Node.js 18 or newer on PATH. Development dependencies are pinned in uv.lock. Node checks use built-in modules. Run from the repository root.
+
+~~~sh
+uv sync --locked
+uv run --offline --locked python -m scripts.verify
+~~~
+
+The initial sync needs network access unless dependencies are cached. The second command uses the project environment without downloading dependencies. It checks the JavaScript controls and a 400-prompt fixed-code round trip, runs pytest and mypy, recreates study results and exports the viewers under a temporary directory. The test suite also checks isolated replay kit extraction. To keep a viewer, run its export command below. No hosted workflow, API key or model is needed for these checks.
+
+### Optional local inference
+
+With the [pinned local runtime and weights](named/README.md), substitute their paths below. Supply one or both models. The check validates the weights, starts a loopback server on port 18763 for one model at a time and requests one constrained completion per model. It does not collect research evidence.
+
+~~~sh
+uv run --offline --locked python -m scripts.verify --server /path/to/llama-server --qwen /path/to/qwen.gguf --smol /path/to/smol.gguf
+~~~
+
+### Troubleshooting
+
+- **Read-only home directory** — The project sets uv's cache to the ignored `.uv_cache/` directory. Run `uv cache dir` to check it. An explicit UV_CACHE_DIR overrides this setting. Use a writable directory when overriding it.
+- **Missing pytest or mypy** — Use the uv commands above so the tools run in `.venv/`. The system interpreter can replay data without the development dependencies.
+- **Missing Node** — Install Node.js 18+ and verify `node --version`. The full command fails if Node cannot run, preventing a silent skip.
+- **Offline dependency unavailable** — Run `uv sync --locked` once with network access. Keep the lockfile unchanged.
+- **Executor unavailable before a shell opens** — A provider session limit or provisioning error happens outside the checkout. Retry when capacity is available or use the same commands on another machine. No repository configuration can restore a stopped cloud instance.
+
 ## Compare both local models
 
 Open a side-by-side trace explorer for Qwen2.5-0.5B and SmolLM2-360M with named commands and the earlier Qwen letter-menu control. Change a timeout from before commit to after commit to see what the agent can infer from its observations.

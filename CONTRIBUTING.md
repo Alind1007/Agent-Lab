@@ -14,6 +14,8 @@ Check existing issues first. Open a proposal before changing an experimental con
 
 Use Python 3.12, [uv](https://docs.astral.sh/uv/) and Node 18 or newer. The first uv run may download the locked development dependencies. No model or paid service is required.
 
+For the full suite run `uv run --locked python -m scripts.verify` from the repository root. This includes the Node control and balanced prompt checks, all Python tests, strict typing and reproduction checks. To run a subset while developing, use the individual commands below.
+
 ~~~sh
 uv run --locked python -m pytest -q
 uv run --locked mypy agentlab_recovery tests scripts
