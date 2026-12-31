@@ -1,7 +1,7 @@
 """Replay the public separator decisions with a write-only disagreement veto."""
 import json
 from collections import Counter, defaultdict
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from functools import lru_cache
 
 from agentlab_recovery.named import MODELS
@@ -66,11 +66,10 @@ def measure(pairs: Sequence[Pair]) -> dict[str, int]:
     return dict(counts)
 
 
-def study() -> dict[str, dict[str, int]]:
+def inputs() -> Iterator[tuple[str, list[Pair], dict[str, int]]]:
     jobs = schedule()
     requests = plan(jobs)
     texts = [text for _, _, text in requests]
-    output = {}
     for model in MODELS:
         folder = ROOT / "uncached" / model
         summaries = replay(model, folder)
@@ -84,14 +83,20 @@ def study() -> dict[str, dict[str, int]]:
             arms = (summaries["uncached"]["arms"] if source == "uncached"
                     else json.loads((cached / "summary.json").read_text())["arms"])
             for lead, check in (("repeat", "blank"), ("blank", "repeat")):
-                row = measure([(jobs[i].update, values[lead], values[check]) for i, values in labels.items()])
-                base = arms[lead]
-                if (row["pairs"] != 80 or row["paths"] != base["assignments"]
-                        or row["wrongBefore"] != base["wrongWrites"]
-                        or row["safeBefore"] != base["safeQuestions"] + base["safeConfirmations"]
-                        or row["wrongBefore"] - row["wrongAfter"] != row["blockedWrong"]):
-                    raise ValueError("Single-call baseline mismatch")
-                output[f"{model}/{source}/{lead}"] = row
+                pairs = [(jobs[i].update, values[lead], values[check]) for i, values in labels.items()]
+                yield f"{model}/{source}/{lead}", pairs, arms[lead]
+
+
+def study() -> dict[str, dict[str, int]]:
+    output = {}
+    for name, pairs, base in inputs():
+        row = measure(pairs)
+        if (row["pairs"] != 80 or row["paths"] != base["assignments"]
+                or row["wrongBefore"] != base["wrongWrites"]
+                or row["safeBefore"] != base["safeQuestions"] + base["safeConfirmations"]
+                or row["wrongBefore"] - row["wrongAfter"] != row["blockedWrong"]):
+            raise ValueError("Single-call baseline mismatch")
+        output[name] = row
     updates = sorted({case.update for case in cases()})
     for label in ("keep", "withdraw", "uncertain"):
         output[f"constant/{label}"] = measure([(u, label, label) for u in updates] * 5)

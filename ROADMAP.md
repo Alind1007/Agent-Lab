@@ -70,3 +70,5 @@ The full cache-off comparison is complete. Next, test a public-history veto on d
 The write veto is complete. Most remaining wrong writes involved identical labels. Next, evaluate whether a second check for cancellations can recover more of the missed errors. Compare against suppressing every cancellation and account for valid withdrawals blocked, requests left unresolved and any added calls.
 
 The cancellation comparison covers all four alternative rotations of each menu factor. Next, design a prospective test of clarification after disagreement. Score requests for confirmation separately from required questions and successful completion. Preserve the stop-only baseline and count the cost of involving a customer.
+
+The [terminal clarification comparison](rights/intent/clarification/README.md) is complete. Next, follow the [one-answer protocol](rights/intent/response/PROTOCOL.md) to measure assisted recovery under silence, deferral and an ideal structured answer. Keep the user burden and additional tool calls visible.

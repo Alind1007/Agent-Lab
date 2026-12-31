@@ -244,3 +244,7 @@ Replayed all eight alternative menu rotations with the veto restricted to cancel
 ## Clarification comparison design
 
 Fixed two terminal question policies and the unchanged veto before scoring. The planned check separates accepted questions, unnecessary contacts and completed tasks, requires identical SQLite events and covers missing predictions. Only previously published development inputs are in scope.
+
+## Clarification after conflicting predictions
+
+The cached original-primary replay produced one required and nine unnecessary extra questions for Qwen, two required and fifteen unnecessary for SmolLM2. Asking only when the other plan requested clarification recovered none of those required questions. No calendar history or completion changed. Verified the three policies across all 1,728 case and prediction combinations. The full offline checks passed 108 tests and strict typing across 82 files. Recorded a separate one-answer simulation protocol before scoring it.
