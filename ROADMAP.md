@@ -84,3 +84,5 @@ The one-answer walkthrough is complete. Next, audit how many distinct updates an
 The [coverage audit](rights/intent/response/COVERAGE.md) shows why counting correlated paths as independent evidence is unsafe. Next, plan the family-level sample size for future paired evaluation under explicit assumptions about ties and effect size. Keep planning examples separate from observed development results.
 
 The [family planning grid](research/FAMILY_DESIGN.md) covers ties and equal-magnitude effects. Next, compare its exact discrete endpoint with the seeded 10,000-draw implementation on synthetic boundary cases. Keep collection gated on evidence about realistic family variability.
+
+The synthetic boundary check is complete. Next, provide an offline screen for family, task and template overlap before a future private evaluation. Exercise it with public and synthetic inputs only. Preserve the requirement for semantic review.

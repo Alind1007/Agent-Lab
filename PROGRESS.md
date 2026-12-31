@@ -272,3 +272,7 @@ The 114 eligible appearances cover 34 assignments, 14 updates and eight tasks. A
 ## Synthetic family planning
 
 Computed 42 planning scenarios for an idealized family percentile interval. At +5 points and 20% ties the first tested size above 80% positive detection was 160 families. This assumes equal nonzero magnitudes and is not a sample-size decision. The full suite passed 124 tests and strict checks across 95 files. An additional table consistency check and the three arithmetic tests passed together after correcting two rounding entries.
+
+## Bootstrap boundary check
+
+Ran the actual 10,000-draw estimator with seeds 0–11 on two intentionally borderline synthetic fixtures. One had an exact zero lower endpoint and six positive seeded endpoints. The other had a positive exact endpoint and twelve positive seeded endpoints. No evaluation data was used. Full verification passed 128 tests and strict typing across 97 files.

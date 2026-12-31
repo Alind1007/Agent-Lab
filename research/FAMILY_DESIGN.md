@@ -39,3 +39,5 @@ The [scenario grid](family_design.json) stores probabilities from zero to one. T
 ## Before collection
 
 Specify one primary contrast and a practically meaningful change, pilot the distribution of family effects on separate development material, check sensitivity to heterogeneous magnitudes and measurement noise, and confirm feasibility with the actual estimator. Screen for semantic overlap and common templates before counting families. Repeating seeds, menu layouts or receipt types cannot increase this sample size. Until those conditions are met, keep the results descriptive.
+
+The [seed sensitivity diagnostic](BOOTSTRAP_CHECK.md) compares this idealized calculation with the repository's 10,000-draw estimator on two deliberately borderline synthetic compositions.
