@@ -252,3 +252,7 @@ The cached original-primary replay produced one required and nine unnecessary ex
 ## Bounded response simulation
 
 One ideal structured answer recovered nine confirmations for Qwen with 23 extra tool calls and fifteen for SmolLM2 with 31 in the cached original-primary condition. Silence and deferral left the question open. The simulator supplied desired states from the answer key. These are assisted results. All 115 tests and strict checks across 85 files passed with offline replay. Defined a separate wrong-answer stress comparison before scoring.
+
+## Mistaken structured selections
+
+Tried both alternative choices wherever the ideal simulator supplied an answer. In the original cached comparison, at least one choice produced a wrong write on 9/9 eligible Qwen paths and 13/15 SmolLM2 paths. All malformed inputs and deferrals avoided writes. Full verification passed 116 tests and strict typing on 87 files. Recorded the proposed-outcome filter before measuring its trade-off.

@@ -35,3 +35,5 @@ uv run --offline --locked python -m pytest -q tests/test_response.py
 ~~~
 
 The tests exercise all 1,728 case and prediction combinations plus changed calendars, failed writes, missing verification, deferral and invalid responses. No customer was contacted.
+
+The [incorrect-selection stress test](stress/README.md) examines both alternative choices for each path where an ideal reply was possible.

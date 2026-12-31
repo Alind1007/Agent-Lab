@@ -1,0 +1,90 @@
+{
+  "qwen/cached/blank": {
+    "eligible": 16,
+    "exposedPaths": 16,
+    "extraTools": 64,
+    "mismatchWithoutWrite": 10,
+    "mismatchedConfirmations": 26,
+    "refusals": 6,
+    "trials": 32,
+    "wrongCancellations": 6,
+    "wrongWrites": 16
+  },
+  "qwen/cached/repeat": {
+    "eligible": 9,
+    "exposedPaths": 9,
+    "extraTools": 36,
+    "mismatchWithoutWrite": 7,
+    "mismatchedConfirmations": 16,
+    "refusals": 2,
+    "trials": 18,
+    "wrongCancellations": 2,
+    "wrongWrites": 9
+  },
+  "qwen/uncached/blank": {
+    "eligible": 13,
+    "exposedPaths": 13,
+    "extraTools": 52,
+    "mismatchWithoutWrite": 7,
+    "mismatchedConfirmations": 20,
+    "refusals": 6,
+    "trials": 26,
+    "wrongCancellations": 6,
+    "wrongWrites": 13
+  },
+  "qwen/uncached/repeat": {
+    "eligible": 8,
+    "exposedPaths": 8,
+    "extraTools": 32,
+    "mismatchWithoutWrite": 8,
+    "mismatchedConfirmations": 16,
+    "refusals": 0,
+    "trials": 16,
+    "wrongCancellations": 0,
+    "wrongWrites": 8
+  },
+  "smol/cached/blank": {
+    "eligible": 19,
+    "exposedPaths": 17,
+    "extraTools": 74,
+    "mismatchWithoutWrite": 10,
+    "mismatchedConfirmations": 28,
+    "refusals": 10,
+    "trials": 38,
+    "wrongCancellations": 8,
+    "wrongWrites": 18
+  },
+  "smol/cached/repeat": {
+    "eligible": 15,
+    "exposedPaths": 13,
+    "extraTools": 58,
+    "mismatchWithoutWrite": 8,
+    "mismatchedConfirmations": 22,
+    "refusals": 8,
+    "trials": 30,
+    "wrongCancellations": 6,
+    "wrongWrites": 14
+  },
+  "smol/uncached/blank": {
+    "eligible": 19,
+    "exposedPaths": 17,
+    "extraTools": 74,
+    "mismatchWithoutWrite": 10,
+    "mismatchedConfirmations": 28,
+    "refusals": 10,
+    "trials": 38,
+    "wrongCancellations": 8,
+    "wrongWrites": 18
+  },
+  "smol/uncached/repeat": {
+    "eligible": 15,
+    "exposedPaths": 13,
+    "extraTools": 58,
+    "mismatchWithoutWrite": 8,
+    "mismatchedConfirmations": 22,
+    "refusals": 8,
+    "trials": 30,
+    "wrongCancellations": 6,
+    "wrongWrites": 14
+  }
+}

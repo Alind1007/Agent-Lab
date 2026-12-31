@@ -1,0 +1,5 @@
+# Restricting a reply to proposed outcomes
+
+Replay the same ideal and mistaken answers on the [eligible paths](../stress/PROTOCOL.md). Test a rule that admits a structured reply only when at least one plan proposes that concrete final state on the public list. A cancellation proposes absence, a booking proposes its day, and a confirmation proposes the verified slot. Asking or stopping provides no endorsement. Do not expose the target or use privileged calendar state in the filter.
+
+Keep all choices available in the simulation. Decline unsupported replies before further tool calls. Do not silently replace an answer or assume that a declined answer was incorrect. Compare ideal confirmations retained and lost, wrong writes prevented and remaining, refusals, tool calls and confirmed outcomes inconsistent with the original goal. Preserve the unrestricted baseline and separately count paths that still admit a harmful answer. Use the same cases and report this as a post hoc control, with no estimated customer error rate.
