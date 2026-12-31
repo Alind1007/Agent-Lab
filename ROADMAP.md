@@ -60,3 +60,5 @@ The post hoc reporting diagnostic identified 77 of 96 constrained histories that
 The first text-only classification comparison is complete. Next, counterbalance definition position and label names separately on the same development updates. Include constant-label and shuffled-text controls. Measure wrong writes and unnecessary questions alongside exact label accuracy. Reserve independent, privately authored families for a later evaluation.
 
 The 800-call balanced study and matched agreement analysis are complete. The two models never selected the first definition. Next, isolate the boundary between the instructions and the first menu entry using a fixed separator intervention. Predefine paired outcomes and check all prompts before fresh collection. Keep this diagnostic on development cases and preserve the original menu protocol.
+
+The separator experiment is complete. SmolLM2 selected first only when the letter was A. Qwen also changed two answers on identical prompts across runs. Before interpreting more formatting comparisons, measure repeatability under controlled prompt ordering and cache settings. Keep whole-run and within-run differences separate.

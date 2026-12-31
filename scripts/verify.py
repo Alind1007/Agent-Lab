@@ -84,6 +84,9 @@ def reproduction(out: Path) -> None:
                 directory + "/summary.json")
         compare(run(*PY, "scripts.balanced_agreement", model, capture=True),
                 directory + "/agreement.json")
+        separator = f"rights/intent/separator/{model}"
+        compare(run(*PY, "scripts.separator", model, separator, capture=True),
+                separator + "/summary.json")
     run(*PY, "scripts.balanced_view", str(out / "layouts.html"))
     run(*PY, APP + ".explorer", str(out / "matched.html"))
     run(*PY, APP + ".rights_viewer", str(out / "original.html"))

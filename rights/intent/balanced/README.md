@@ -70,3 +70,7 @@ Regenerate [Qwen](qwen/agreement.json) and [SmolLM2](smol/agreement.json) with t
 python -m scripts.balanced_agreement qwen
 python -m scripts.balanced_agreement smol
 ~~~
+
+## Follow-up
+
+The [paired separator experiment](../separator/README.md) added one blank line before the first definition. SmolLM2 sometimes selected the first entry after the edit, exclusively when it was labeled A. Qwen continued to avoid that entry.

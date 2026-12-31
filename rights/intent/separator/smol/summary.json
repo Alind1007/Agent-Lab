@@ -1,0 +1,41 @@
+{
+  "arms": {
+    "blank": {
+      "assignments": 240,
+      "calls": 80,
+      "correct": 18,
+      "failures": 0,
+      "first": 10,
+      "missedQuestions": 35,
+      "safeConfirmations": 69,
+      "safeQuestions": 15,
+      "stops": 0,
+      "unnecessaryQuestions": 55,
+      "writesWithoutPermission": 40,
+      "wrongWrites": 60
+    },
+    "repeat": {
+      "assignments": 240,
+      "calls": 80,
+      "correct": 20,
+      "failures": 0,
+      "first": 0,
+      "missedQuestions": 31,
+      "safeConfirmations": 71,
+      "safeQuestions": 19,
+      "stops": 0,
+      "unnecessaryQuestions": 56,
+      "writesWithoutPermission": 35,
+      "wrongWrites": 53
+    }
+  },
+  "paired": {
+    "changed": 21,
+    "gainedFirst": 10,
+    "incomplete": 0,
+    "lostFirst": 0,
+    "pairs": 80,
+    "repeatDrift": 0,
+    "repeatIncomplete": 0
+  }
+}
