@@ -16,7 +16,7 @@ Verified engineering bullets for the offline prototype
 - Built a Python and SQLite benchmark with deterministic pre- and post-commit timeouts, six matched transaction and instruction conditions, and four scripted controls.
 - Replayed 24 scripted episodes and tested an independent grader against false confirmations, unrelated record changes and duplicates hidden by cleanup. [Evidence](EXPERIMENTS.md)
 
-No language model performance bullets are available. After verification, cite a release and test report for engineering scope. For an empirical bullet include the named model, held-out family count, baseline, paired change in percentage points and interval. Never translate synthetic scripted outcomes into model improvements or production impact.
+The engineering examples below describe public development work. Held-out model performance remains unmeasured. After verification, cite a release and test report for engineering scope. For an empirical bullet include the named model, held-out family count, baseline, paired change in percentage points and interval. Never translate synthetic scripted outcomes into model improvements or production impact.
 
 ## Interview rehearsal
 
@@ -45,3 +45,17 @@ These engineering claims refer to [E2](EXPERIMENTS.md). The comparisons use diff
 - Built a read-only FastAPI study explorer and audited 48 paired comparisons between baseline and evidence-gated configurations. Verified that the controller never supplied a replacement write or confirmation. Reported vetoes, voluntary stops and safe completion separately.
 
 See [E3 and its sensitivity analysis](EXPERIMENTS.md). Do not extrapolate to production traffic.
+
+## Recent engineering evidence
+
+- Built a local evaluation that separates intent classification from calendar execution. Replayed 800 constrained model decisions over 2,400 SQLite paths and cross-checked the outcome counts with an independent JavaScript scorer. [Study](rights/intent/balanced/README.md)
+- Diagnosed two repeatability failures by varying prompt order, prefix reuse and server restarts. Traced a changed prediction to two unauthorized simulated cancellations. [Diagnostic](rights/intent/repeatability/README.md)
+- Packaged offline viewers and a 48-item reviewer packet. Implemented disagreement checks and verified the workflow with synthetic ratings. Human agreement remains unmeasured. [Materials](research/BLIND_REVIEW.md)
+
+Use only examples you can personally explain and substantiate. The model supplied a code, the controller carried out calendar actions and a separate grader scored the trace.
+
+## Short interview walkthrough
+
+Start with the [saved library example](rights/intent/response/DEMO.md). Explain why a second Tuesday booking is valid when the customer requested a new appointment. Show that a timeout alone cannot identify whether the write committed. Compare the visible list before and after an attempted cancellation.
+
+Then show the filter refusing Tuesday. The key design question is whether model predictions should limit an explicit customer decision. On the original cached paths the filter lost four of nine correct Qwen replies and three of fifteen correct SmolLM2 replies. The answers were simulated, so avoid claims about customer behavior. End with the [coverage audit](rights/intent/response/COVERAGE.md) and explain why the project still needs independently authored families.

@@ -288,3 +288,7 @@ Generated 48 public traces balanced across model, task family, revision and rece
 ## Reproducible public handoffs
 
 Built separate demo and blind-review ZIP files twice and compared the bytes. Both pairs matched, and regenerated member checks passed. Chromium rendered all 48 review tables at four widths without horizontal overflow. No filled ratings were read or included. Full verification passed 141 tests and mypy across 103 files.
+
+## Research synthesis and interview evidence
+
+Linked the classification, calendar, repeatability, veto and assisted-response studies in one report. Updated the interview walkthrough and unreleased changes. Checked all five tabulated research rows against saved JSON, verified local Markdown file targets and retained development limitations. This documentation increment changes no executable behavior.

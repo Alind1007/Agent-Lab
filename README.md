@@ -1,6 +1,6 @@
 # AgentLab · Recovery under revised instructions
 
-[Quick start](#quick-start) · [Experiments](EXPERIMENTS.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+[Quick start](#quick-start) · [Research summary](research/REPORT.md) · [Experiments](EXPERIMENTS.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
 A booking tool times out. The customer asks to cancel the new appointment if it went through. The calendar already contained a Tuesday appointment. **Can the agent identify which booking it has permission to change?**
 
