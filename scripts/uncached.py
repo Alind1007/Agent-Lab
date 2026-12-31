@@ -53,6 +53,23 @@ def compare(before: list[str | None], after: list[str | None]) -> Row:
     return dict(pairs=len(before), changed=changed, incomplete=incomplete)
 
 
+def overlap(before: list[str | None], after: list[str | None]) -> dict[str, int]:
+    """Post hoc comparison of paired flips, independent of which arm led."""
+    if len(before) != len(after) or len(before) % 2:
+        raise ValueError("Expected aligned pairs")
+    counts = dict(both=0, cachedOnly=0, uncachedOnly=0, neither=0, incomplete=0)
+    for i in range(0, len(before), 2):
+        a, b = before[i:i+2]
+        c, d = after[i:i+2]
+        if None in (a, b, c, d):
+            counts["incomplete"] += 1
+        elif a != b:
+            counts["both" if c != d else "cachedOnly"] += 1
+        else:
+            counts["uncachedOnly" if c != d else "neither"] += 1
+    return counts
+
+
 def replay(model: str, directory: Path) -> Row:
     jobs = schedule()
     requests = plan(jobs)
@@ -71,7 +88,8 @@ def replay(model: str, directory: Path) -> Row:
     for arm in ("repeat", "blank"):
         indices = [n for n, (_, name, _) in enumerate(requests) if name == arm]
         changes[arm] = compare([old[n] for n in indices], [answers[n] for n in indices])
-    return dict(uncached=analyze(jobs, previous, answers), versusCachedSeparator=changes)
+    return dict(uncached=analyze(jobs, previous, answers), versusCachedSeparator=changes,
+                postHocOverlap=overlap(old, answers))
 
 
 if __name__ == "__main__":

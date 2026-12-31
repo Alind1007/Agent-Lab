@@ -228,3 +228,7 @@ All 256 local requests succeeded. Qwen changed in 8/16 comparisons when switchin
 ## Cache-off control design
 
 Retained all 80 pairs, original ordering and original scoring for both models. Added zero-reuse validation and matched comparisons with the earlier cached separator runs. Verification passed 98 tests and strict typing across 75 files before collection.
+
+## Full cache-off results
+
+All 320 fresh calls returned valid codes and reported zero reused tokens. SmolLM2 matched all 160 previous answers. Qwen differed on six responses. Its 19 separator-sensitive pairs in each run overlapped on 17 pairs. Both models made seven more wrong writes in the blank arm across 240 scripted paths. After correcting the new test's nullable list annotations, offline verification passed all 99 tests, strict typing across 75 files and the complete replay checks.

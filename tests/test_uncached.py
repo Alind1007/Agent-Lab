@@ -22,3 +22,14 @@ def test_require_no_reuse() -> None:
 def test_cross_run_failures() -> None:
     assert compare(["A", None, "B", "C"], ["B", "D", "B", None]) == dict(
         pairs=4, changed=1, incomplete=2)
+
+
+def test_overlap_can_differ_at_equal_change_counts() -> None:
+    from scripts.uncached import overlap
+
+    cached: list[str | None] = [*"ABAABBAB", None, "A"]
+    uncached: list[str | None] = [*"BBABBBAB", "C", "D"]
+    assert overlap(cached, uncached) == dict(
+        both=1, cachedOnly=1, uncachedOnly=1, neither=1, incomplete=1)
+    with pytest.raises(ValueError):
+        overlap(["A"], ["B"])

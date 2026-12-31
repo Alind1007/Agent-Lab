@@ -92,6 +92,9 @@ def reproduction(out: Path) -> None:
                 repeat + "/summary.json")
         compare(run(*PY, "scripts.repeatability_effects", model, capture=True),
                 repeat + "/effects.json")
+        uncached = f"rights/intent/uncached/{model}"
+        compare(run(*PY, "scripts.uncached", model, uncached, capture=True),
+                uncached + "/summary.json")
     run(*PY, "scripts.balanced_view", str(out / "layouts.html"))
     run(*PY, APP + ".explorer", str(out / "matched.html"))
     run(*PY, APP + ".rights_viewer", str(out / "original.html"))

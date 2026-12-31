@@ -64,3 +64,5 @@ The 800-call balanced study and matched agreement analysis are complete. The two
 The separator experiment is complete. SmolLM2 selected first only when the letter was A. Qwen also changed two answers on identical prompts across runs. Before interpreting more formatting comparisons, measure repeatability under controlled prompt ordering and cache settings. Keep whole-run and within-run differences separate.
 
 The targeted repeatability check reproduced both earlier Qwen changes. Next, quantify how much the original separator result depends on prefix reuse by repeating the original paired schedule with caching disabled, including all 80 pairs per model. Keep the original evidence and distinguish this sensitivity check from independent validation.
+
+The full cache-off comparison is complete. Next, test a public-history veto on destructive actions when two independently rendered versions of an instruction yield conflicting plans. Define the cost of abstention, include stable but wrong controls and preserve the original single-call evidence. Separate post hoc scoring from new inference and keep development distinct from independent evaluation.

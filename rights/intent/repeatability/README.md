@@ -60,3 +60,5 @@ python -m scripts.repeatability smol rights/intent/repeatability/smol
 python -m scripts.repeatability_effects qwen
 python -m scripts.repeatability_effects smol
 ~~~
+
+The [full cache-off comparison](../uncached/README.md) repeats all 80 separator pairs per model and checks the identity of the affected pairs.
