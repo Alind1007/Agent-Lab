@@ -76,3 +76,5 @@ The [terminal clarification comparison](rights/intent/clarification/README.md) i
 The [assisted simulation](rights/intent/response/README.md) improved confirmations only with ideal responses. Next, follow the [incorrect answer protocol](rights/intent/response/stress/PROTOCOL.md) and check how often a valid but mistaken choice could lead to a wrong change.
 
 The mistaken-selection analysis is complete. Next, assess the [proposed-outcome filter](rights/intent/response/scope/PROTOCOL.md) against both ideal and mistaken replies.
+
+The proposed-state restriction can reject valid replies. Next, make the trade-off inspectable by tracing individual decisions from the public list through the simulated answer to the SQLite outcome. Include both retained and refused correct answers.

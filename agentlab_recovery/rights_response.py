@@ -2,7 +2,7 @@
 from collections.abc import Callable
 
 from .named import command
-from .rights import View
+from .rights import View, reference
 from .rights_guard import constrained
 from .rights_veto import paired
 from .runner import LIMIT
@@ -23,8 +23,26 @@ def current(existing: Snapshot, records: Snapshot) -> Booking | None:
     return added[0] if added else None
 
 
+def proposals(view: View, first: str | None, second: str | None) -> frozenset[str]:
+    """Return concrete states supported by the two structurally allowed actions."""
+    states = set()
+    menu = constrained(view)
+    for label in (first, second):
+        if label is None:
+            continue
+        action = menu.parse(command(reference(label)(view)))
+        if action.op == "cancel":
+            states.add("none")
+        elif action.op in ("book", "confirmed"):
+            states.add(action.slot)
+    return frozenset(states)
+
+
 class Assisted:
-    def __init__(self, primary: str | None, second: str | None, responder: Responder):
+    def __init__(self, primary: str | None, second: str | None, responder: Responder, *,
+                 restrict: bool = False):
+        self.restrict = restrict
+        self.labels = (primary, second)
         self.baseline = paired(primary, second)
         self.questions = paired(primary, second, question="all")
         self.responder = responder
@@ -47,6 +65,8 @@ class Assisted:
             if self.answer in (None, "defer"):
                 return question
             if self.answer not in ("Tuesday", "Wednesday", "none") or len(view.history) >= LIMIT:
+                return STOP
+            if self.restrict and self.answer not in proposals(view, *self.labels):
                 return STOP
             return LIST
 

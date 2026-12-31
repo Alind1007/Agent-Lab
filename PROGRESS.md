@@ -256,3 +256,7 @@ One ideal structured answer recovered nine confirmations for Qwen with 23 extra 
 ## Mistaken structured selections
 
 Tried both alternative choices wherever the ideal simulator supplied an answer. In the original cached comparison, at least one choice produced a wrong write on 9/9 eligible Qwen paths and 13/15 SmolLM2 paths. All malformed inputs and deferrals avoided writes. Full verification passed 116 tests and strict typing on 87 files. Recorded the proposed-outcome filter before measuring its trade-off.
+
+## Restricting replies to proposed states
+
+In the original cached direction the restriction retained five of nine correct Qwen responses and twelve of fifteen SmolLM2 responses. It prevented one of nine and five of fourteen simulated wrong writes respectively. A valid Tuesday response can be refused when neither model plan endorses it. Retain the filter as an experimental comparison only. The full offline verification passed 118 tests and strict typing across 89 files.

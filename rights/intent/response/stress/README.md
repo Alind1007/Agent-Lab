@@ -31,3 +31,5 @@ uv run --offline --locked python -m pytest -q tests/test_response_stress.py
 ~~~
 
 See the [machine-readable summary](summary.json). Tests also enumerate both saved and absent states across every eligible ordered prediction pair.
+
+The [reply filter comparison](../scope/README.md) tests whether limiting accepted outcomes to those proposed by either plan helps, including how often that rejects an ideal answer.
