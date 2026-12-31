@@ -224,3 +224,7 @@ Selected two previously changed prompts and two stable comparisons. Crossed imme
 ## Repeatability evidence and calendar effects
 
 All 256 local requests succeeded. Qwen changed in 8/16 comparisons when switching predecessor with caching on, across two deliberately selected targets. It changed in 0/16 with caching off. Within-process and restart comparisons agreed throughout. SmolLM2 stayed stable on all four targets. The post hoc SQLite replay showed two cancellations and one missing booking for the changed repair decision. Full verification passed 96 tests and strict typing on 73 files. This targeted selection cannot estimate overall instability.
+
+## Cache-off control design
+
+Retained all 80 pairs, original ordering and original scoring for both models. Added zero-reuse validation and matched comparisons with the earlier cached separator runs. Verification passed 98 tests and strict typing across 75 files before collection.
