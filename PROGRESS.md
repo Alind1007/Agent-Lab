@@ -280,3 +280,7 @@ Ran the actual 10,000-draw estimator with seeds 0–11 on two intentionally bord
 ## Local overlap screen
 
 Added a counts-only local check for family, task, template and text reuse against the two public development manifests and among candidate families. All twelve public self-matches were flagged. Fixed missing zero-count fields and a type annotation during testing. Synthetic checks covered altered wording, normalized collisions, malformed JSON and output privacy. The full suite passed 136 tests and mypy across 99 files. No private cases were accessed or assessed.
+
+## Blinded development review workflow
+
+Generated 48 public traces balanced across model, task family, revision and receipt. The reviewer sees visible replies and committed states without model identities or grader decisions. Synthetic ratings tested missing and duplicate rows, changed IDs and a one-item disagreement. No human agreement has been measured. Full verification passed 139 tests and strict typing for 101 files.

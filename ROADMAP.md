@@ -88,3 +88,5 @@ The [family planning grid](research/FAMILY_DESIGN.md) covers ties and equal-magn
 The synthetic boundary check is complete. Next, provide an offline screen for family, task and template overlap before a future private evaluation. Exercise it with public and synthetic inputs only. Preserve the requirement for semantic review.
 
 The offline overlap screen is ready for local review. Before collecting new evaluation evidence, separate structural checks from human judgments about independence. Next, define a reproducible blinded review workflow using public example traces to test it.
+
+The model-blind development packet and two-sheet comparison are implemented. Human ratings remain outstanding. Next, make the review and interactive demonstrations reproducible from an offline public-only handoff without including any filled ratings or development environment.

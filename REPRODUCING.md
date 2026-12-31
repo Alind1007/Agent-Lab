@@ -192,3 +192,7 @@ python -m scripts.response_stress
 python -m scripts.response_scope
 python -m scripts.response_view runs/response.html
 ~~~
+
+## Independent trace review
+
+Generate a fresh, model-blind development packet with `python -m scripts.blind_review --export runs/review`. The [review rubric](research/BLIND_REVIEW.md) explains what a reviewer sees and how the coordinator scores separate sheets. The verification command exports a temporary packet and checks the workflow with synthetic ratings.

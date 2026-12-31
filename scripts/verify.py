@@ -106,6 +106,7 @@ def reproduction(out: Path) -> None:
     compare(run(*PY, "scripts.bootstrap_check", capture=True), "research/bootstrap_check.json")
     run(*PY, "scripts.balanced_view", str(out / "layouts.html"))
     run(*PY, "scripts.response_view", str(out / "response.html"))
+    run(*PY, "scripts.blind_review", "--export", str(out / "review"))
     run(*PY, APP + ".explorer", str(out / "matched.html"))
     run(*PY, APP + ".rights_viewer", str(out / "original.html"))
     run(*PY, APP + ".rights_read_view", str(out / "paired.html"))
