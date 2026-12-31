@@ -304,3 +304,7 @@ Reproduced two failures on Linux. Git with core.autocrlf=true changed pilot/dev.
 ## Lookup and permission protocol
 
 Defined lookup-dev1 as a separate 36-path scripted development grid before running the comparison. The protocol distinguishes failed reads from successful empty reads, and uncertain cancellation permission from a data outage. The three controls share a four-call recovery ceiling. No labels are exposed to the policy.
+
+## Lookup availability comparison
+
+Implemented the frozen three-policy grid on SQLite. After the first read failed, one retry restored nine verified confirmations and three required questions across twelve paths. Under a persistent outage it spent twelve additional calls without completing any task. Treating a failed list as empty made twelve unsupported claims per outage condition, six factually false. The full offline checks passed 147 tests and strict typing across 107 files. These are scripted development controls only.

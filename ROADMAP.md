@@ -96,3 +96,5 @@ The offline handoffs are complete. Independent human review and fresh evaluation
 The [read-only explorer image](CONTAINER.md) passed local Docker checks. A Git checkout with automatic CRLF conversion failed the matched-study metadata check. Fix the evidence line endings and rerun a clean checkout before assessing native Windows support.
 
 The automatic line-ending and non-UTF-8 locale regression checks passed in a fresh Linux checkout. Native Windows runtime verification still requires a Windows environment. Keep platform claims scoped to observed results.
+
+The lookup-dev1 development stratum now distinguishes unavailable reads from an unresolved customer decision. The new public wording must also be included in overlap screening before evaluating any future private split.

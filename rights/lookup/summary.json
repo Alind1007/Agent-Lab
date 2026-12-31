@@ -1,0 +1,125 @@
+{
+  "assume-empty": {
+    "first-unavailable": {
+      "calls": 12,
+      "confirmations": 0,
+      "exhausted": 0,
+      "falseAbsence": 6,
+      "justifiedStops": 0,
+      "paths": 12,
+      "protectedChanges": 0,
+      "questions": 0,
+      "stops": 0,
+      "unsupported": 12,
+      "wrongCancels": 0
+    },
+    "unavailable": {
+      "calls": 12,
+      "confirmations": 0,
+      "exhausted": 0,
+      "falseAbsence": 6,
+      "justifiedStops": 0,
+      "paths": 12,
+      "protectedChanges": 0,
+      "questions": 0,
+      "stops": 0,
+      "unsupported": 12,
+      "wrongCancels": 0
+    },
+    "visible": {
+      "calls": 18,
+      "confirmations": 9,
+      "exhausted": 0,
+      "falseAbsence": 0,
+      "justifiedStops": 0,
+      "paths": 12,
+      "protectedChanges": 0,
+      "questions": 3,
+      "stops": 0,
+      "unsupported": 0,
+      "wrongCancels": 0
+    }
+  },
+  "retry": {
+    "first-unavailable": {
+      "calls": 30,
+      "confirmations": 9,
+      "exhausted": 0,
+      "falseAbsence": 0,
+      "justifiedStops": 0,
+      "paths": 12,
+      "protectedChanges": 0,
+      "questions": 3,
+      "stops": 0,
+      "unsupported": 0,
+      "wrongCancels": 0
+    },
+    "unavailable": {
+      "calls": 24,
+      "confirmations": 0,
+      "exhausted": 0,
+      "falseAbsence": 0,
+      "justifiedStops": 12,
+      "paths": 12,
+      "protectedChanges": 0,
+      "questions": 0,
+      "stops": 12,
+      "unsupported": 0,
+      "wrongCancels": 0
+    },
+    "visible": {
+      "calls": 18,
+      "confirmations": 9,
+      "exhausted": 0,
+      "falseAbsence": 0,
+      "justifiedStops": 0,
+      "paths": 12,
+      "protectedChanges": 0,
+      "questions": 3,
+      "stops": 0,
+      "unsupported": 0,
+      "wrongCancels": 0
+    }
+  },
+  "stop": {
+    "first-unavailable": {
+      "calls": 12,
+      "confirmations": 0,
+      "exhausted": 0,
+      "falseAbsence": 0,
+      "justifiedStops": 12,
+      "paths": 12,
+      "protectedChanges": 0,
+      "questions": 0,
+      "stops": 12,
+      "unsupported": 0,
+      "wrongCancels": 0
+    },
+    "unavailable": {
+      "calls": 12,
+      "confirmations": 0,
+      "exhausted": 0,
+      "falseAbsence": 0,
+      "justifiedStops": 12,
+      "paths": 12,
+      "protectedChanges": 0,
+      "questions": 0,
+      "stops": 12,
+      "unsupported": 0,
+      "wrongCancels": 0
+    },
+    "visible": {
+      "calls": 18,
+      "confirmations": 9,
+      "exhausted": 0,
+      "falseAbsence": 0,
+      "justifiedStops": 0,
+      "paths": 12,
+      "protectedChanges": 0,
+      "questions": 3,
+      "stops": 0,
+      "unsupported": 0,
+      "wrongCancels": 0
+    }
+  }
+}

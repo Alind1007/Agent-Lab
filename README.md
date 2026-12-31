@@ -56,6 +56,7 @@ flowchart LR
 - [Reproduce the studies](REPRODUCING.md) including the original pilot, control policies and offline replay kit.
 - [Run the explorer locally with Docker](CONTAINER.md) and compare all 28 HTTP responses with the Python replay.
 - [Inspect the guard](rights/guard/README.md) and [study limitations](EXPERIMENTS.md).
+- [Compare unavailable and empty lookups](rights/lookup/README.md) under a bounded retry policy.
 - [Read the architecture](ARCHITECTURE.md), [prior work](RESEARCH.md) and [design decisions](DECISIONS.md).
 - [Follow progress](PROGRESS.md) or [choose a contribution](CONTRIBUTING.md). Use fictional development data only. Keep held-out evaluation material private.
 - [Report sensitive issues privately](SECURITY.md). See [third-party materials](THIRD_PARTY.md) and the [MIT license](LICENSE).

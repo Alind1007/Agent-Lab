@@ -236,3 +236,7 @@ The [synthetic scenario grid](research/FAMILY_DESIGN.md) evaluates the lower per
 ## Local split review
 
 Use the [offline overlap screen](research/SPLIT_CHECK.md) before collecting private evaluation decisions. Its aggregate output checks public fixture reuse and cross-family overlap. Human review of shared templates, task meaning and authoring history remains necessary.
+
+## Lookup availability and permission
+
+The [lookup-dev1 scripted comparison](rights/lookup/README.md) crosses three calendar contexts, two customer instructions, two timeout outcomes and three lookup conditions. A second read recovered evidence after a single unavailable lookup. Under a persistent outage, both commit histories remained indistinguishable. A request to the customer is appropriate only when a known booking requires a decision. The existing rights study and its model counts are unchanged.

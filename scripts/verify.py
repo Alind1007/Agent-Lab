@@ -66,6 +66,7 @@ def reproduction(out: Path) -> None:
         ("feedback_report", [], "feedback/results/summary.json"),
         ("rights", ["--traces", str(out / "rights.jsonl")], "rights/summary.json"),
         ("rights_controls", [], "rights/controls.json"),
+        ("lookup", [], "rights/lookup/summary.json"),
         ("rights_audit", [], "rights/protocol.json"),
         ("rights_pairs", [], "rights/read/summary.json"),
         ("rights_guard", [], "rights/guard/veto.json"),

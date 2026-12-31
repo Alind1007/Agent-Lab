@@ -230,3 +230,7 @@ uv run --offline --locked python -m scripts.verify
 ~~~
 
 The Linux portability test used a clean checkout with core.autocrlf=true, a C locale and Python UTF-8 mode and locale coercion disabled. The full suite and offline replay passed. That exercise checks text conversion and encoding assumptions. Native Windows execution and the user's hardware remain unverified.
+
+## Lookup availability
+
+Run `python -m agentlab_recovery.lookup` to reproduce the [scripted lookup controls](rights/lookup/README.md). Full verification compares all nine rows against the committed summary.
