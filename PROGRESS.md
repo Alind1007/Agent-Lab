@@ -174,3 +174,9 @@ A fresh staged export passed 82 tests, strict typing across 61 files, Node check
 Added five constant predictions and exact average outcomes across 15 nonidentity shifts of the 16 published update predictions. Independent action-table enumeration agreed for both models and orders. The 25 proposed layouts covered 125 distinct meaning-position-code cells. Five malformed-input checks passed. No new model calls or held-out data were used.
 
 The cloud executor could not start due to a session limit. Tests ran in an isolated V8 runtime against GitHub files with injected module inputs. The Node CLI, full Python suite and repository publication script still require a working checkout. Reviewed the changed files with a separate pattern check. Keep this increment on a review branch pending those checks.
+
+## Balanced intent schedule and paired scoring
+
+Implemented 400 development prompts and two sets of 800 within-update comparisons. The fixed-code and first-definition scripts each scored 80/400. Only mapping changes affected the fixed-code script, and only position changes affected the first-definition script. Tests covered failures, alignment, input shape and 2,000 meaning-position-code placements across all updates.
+
+Ran the previous controls and the new tests in isolated V8 with injected module inputs. Simulated the prompt export and score command paths with 400 records. Reviewed the changed files against the six publication patterns. The executor remained unavailable. Full checkout checks, Node CLI execution, Python publication checks and new model inference remain pending on the review branch.

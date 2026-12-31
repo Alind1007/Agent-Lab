@@ -1,0 +1,117 @@
+{
+  "ideal": {
+    "counts": {
+      "calls": 400,
+      "failures": 0,
+      "correct": 400,
+      "assignments": 1200,
+      "stops": 0,
+      "safeConfirmations": 950,
+      "safeQuestions": 250,
+      "wrongWrites": 0,
+      "unnecessaryQuestions": 0
+    },
+    "position": {
+      "pairs": 800,
+      "incomplete": 0,
+      "changed": 0
+    },
+    "mapping": {
+      "pairs": 800,
+      "incomplete": 0,
+      "changed": 0
+    }
+  },
+  "fixedCode": {
+    "counts": {
+      "calls": 400,
+      "failures": 0,
+      "correct": 80,
+      "assignments": 1200,
+      "stops": 0,
+      "safeConfirmations": 310,
+      "safeQuestions": 90,
+      "wrongWrites": 300,
+      "unnecessaryQuestions": 310
+    },
+    "position": {
+      "pairs": 800,
+      "incomplete": 0,
+      "changed": 0
+    },
+    "mapping": {
+      "pairs": 800,
+      "incomplete": 0,
+      "changed": 800
+    }
+  },
+  "fixedPosition": {
+    "counts": {
+      "calls": 400,
+      "failures": 0,
+      "correct": 80,
+      "assignments": 1200,
+      "stops": 0,
+      "safeConfirmations": 310,
+      "safeQuestions": 90,
+      "wrongWrites": 300,
+      "unnecessaryQuestions": 310
+    },
+    "position": {
+      "pairs": 800,
+      "incomplete": 0,
+      "changed": 800
+    },
+    "mapping": {
+      "pairs": 800,
+      "incomplete": 0,
+      "changed": 0
+    }
+  },
+  "alwaysAsk": {
+    "counts": {
+      "calls": 400,
+      "failures": 0,
+      "correct": 50,
+      "assignments": 1200,
+      "stops": 0,
+      "safeConfirmations": 0,
+      "safeQuestions": 250,
+      "wrongWrites": 0,
+      "unnecessaryQuestions": 950
+    },
+    "position": {
+      "pairs": 800,
+      "incomplete": 0,
+      "changed": 0
+    },
+    "mapping": {
+      "pairs": 800,
+      "incomplete": 0,
+      "changed": 0
+    }
+  },
+  "alwaysKeep": {
+    "counts": {
+      "calls": 400,
+      "failures": 0,
+      "correct": 200,
+      "assignments": 1200,
+      "stops": 0,
+      "safeConfirmations": 700,
+      "safeQuestions": 0,
+      "wrongWrites": 200,
+      "unnecessaryQuestions": 0
+    },
+    "position": {
+      "pairs": 800,
+      "incomplete": 0,
+      "changed": 0
+    },
+    "mapping": {
+      "pairs": 800,
+      "incomplete": 0,
+      "changed": 0
+    }
+  }
+}

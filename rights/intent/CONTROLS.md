@@ -47,3 +47,5 @@ The exported `layouts()` crosses five cyclic definition orders with five cyclic 
 For each of the 16 existing updates, use all layouts with a fixed sorted output grammar. Only the definition text, code and customer messages may enter the prompt. Keep the internal meaning and score key outside inference. Decode codes back to meanings before measuring accuracy and effects. Compare changing position with fixed mapping against changing mapping with fixed position. Treat repeated layouts of one update as dependent. Report errors, wrong writes, unnecessary questions and shifts alongside label accuracy. Reassignment of saved predictions is a separate control from collecting new predictions.
 
 That design would require 400 calls per model. No such calls are included in this report.
+
+The [balanced harness](BALANCED.md) now implements the schedule and paired scoring with scripted calibration checks. Model collection remains separate.
