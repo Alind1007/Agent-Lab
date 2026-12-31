@@ -208,3 +208,7 @@ Collected 400 responses per model using the pinned local CPU builds. Both runs c
 The offline viewer contains 800 cells and 400 expandable prompts. A local Chromium render initially showed text overflow on small screens. After wrapping long labels, checks at 320, 375, 768, 920 and 1200 pixels found no overflowing cell labels. A post hoc agreement check matched acceptance counts within each five-layout block. Agreement reduced wrong writes relative to the exact random expectation in all four comparisons, with 1,215 to 1,992 stops per 2,400 paths. No new model calls were used for that analysis.
 
 The full offline verification command passed 89 tests, strict typing across 68 files, both fresh replay summaries, the agreement controls and viewer generation.
+
+## Freeze the separator check
+
+Before collecting new answers, fixed 80 pairs per model and a one-newline edit. Each update has every first letter and every first definition exactly once. Each arm leads 40 times. Unit checks cover answer changes, drift and partial pairs. Offline verification passed 91 tests and mypy across 70 files. No model results for this check yet.
