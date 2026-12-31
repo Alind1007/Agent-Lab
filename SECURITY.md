@@ -13,3 +13,5 @@ Review all branches and tags, author identities, filenames, releases, issue and 
 Run `python scripts/public_check.py` from a full checkout after staging. This local heuristic inspects reachable commits, tag objects, tracked paths and staged blobs. It reports categories and object IDs without printing matched content. It can miss secrets, encoded data, personal details and copyright problems. It cannot inspect unfetched refs, remote discussions, attachments, untracked files or server settings. A clean result does not certify a repository for release.
 
 If a credential was exposed, revoke or rotate it first. Pause publication and coordinate remediation with the owner before rewriting shared history. Exclude compromised held-out examples from future confirmatory studies.
+
+For local review of future evaluation manifests, see the [split check](research/SPLIT_CHECK.md). Keep private inputs and review output outside Git. Use synthetic data when reporting issues with the checker.

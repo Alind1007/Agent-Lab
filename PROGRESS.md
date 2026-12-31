@@ -276,3 +276,7 @@ Computed 42 planning scenarios for an idealized family percentile interval. At +
 ## Bootstrap boundary check
 
 Ran the actual 10,000-draw estimator with seeds 0–11 on two intentionally borderline synthetic fixtures. One had an exact zero lower endpoint and six positive seeded endpoints. The other had a positive exact endpoint and twelve positive seeded endpoints. No evaluation data was used. Full verification passed 128 tests and strict typing across 97 files.
+
+## Local overlap screen
+
+Added a counts-only local check for family, task, template and text reuse against the two public development manifests and among candidate families. All twelve public self-matches were flagged. Fixed missing zero-count fields and a type annotation during testing. Synthetic checks covered altered wording, normalized collisions, malformed JSON and output privacy. The full suite passed 136 tests and mypy across 99 files. No private cases were accessed or assessed.

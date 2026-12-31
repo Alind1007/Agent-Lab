@@ -86,3 +86,5 @@ The [coverage audit](rights/intent/response/COVERAGE.md) shows why counting corr
 The [family planning grid](research/FAMILY_DESIGN.md) covers ties and equal-magnitude effects. Next, compare its exact discrete endpoint with the seeded 10,000-draw implementation on synthetic boundary cases. Keep collection gated on evidence about realistic family variability.
 
 The synthetic boundary check is complete. Next, provide an offline screen for family, task and template overlap before a future private evaluation. Exercise it with public and synthetic inputs only. Preserve the requirement for semantic review.
+
+The offline overlap screen is ready for local review. Before collecting new evaluation evidence, separate structural checks from human judgments about independence. Next, define a reproducible blinded review workflow using public example traces to test it.

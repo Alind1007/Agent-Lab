@@ -232,3 +232,7 @@ A repeated answer can be stable and wrong. A wrong label can also produce a vali
 ## Family sample-size planning
 
 The [synthetic scenario grid](research/FAMILY_DESIGN.md) evaluates the lower percentile endpoint under hypothetical family effects. It uses no development observations and leaves the primary effect size, sample size and collection decision open.
+
+## Local split review
+
+Use the [offline overlap screen](research/SPLIT_CHECK.md) before collecting private evaluation decisions. Its aggregate output checks public fixture reuse and cross-family overlap. Human review of shared templates, task meaning and authoring history remains necessary.
