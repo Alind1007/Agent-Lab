@@ -240,3 +240,7 @@ Replayed the two separator studies in both directions with a second interpretati
 ## Cancellation-specific second checks
 
 Replayed all eight alternative menu rotations with the veto restricted to cancellation. The unchanged policies completed 24 of 100 required cancellations each. One-step letter reassignment retained 14 for Qwen and eight for SmolLM2, with eight wrong cancellations each. Suppressing all cancellations lost all 24 valid ones. The comparison used only saved development outputs. All 106 tests, strict typing across 80 files and full offline replay passed.
+
+## Clarification comparison design
+
+Fixed two terminal question policies and the unchanged veto before scoring. The planned check separates accepted questions, unnecessary contacts and completed tasks, requires identical SQLite events and covers missing predictions. Only previously published development inputs are in scope.
