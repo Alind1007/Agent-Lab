@@ -196,3 +196,20 @@ python -m scripts.response_view runs/response.html
 ## Independent trace review
 
 Generate a fresh, model-blind development packet with `python -m scripts.blind_review --export runs/review`. The [review rubric](research/BLIND_REVIEW.md) explains what a reviewer sees and how the coordinator scores separate sheets. The verification command exports a temporary packet and checks the workflow with synthetic ratings.
+
+## Separate offline archives
+
+Build the two ZIP files under ignored runs/ using Python 3.12 and Node 18+. The filenames must be new. The resulting materials open without Python, Node, a model or a network connection.
+
+~~~sh
+python -m scripts.handoff demo --build runs/AgentLab-demo.zip
+python -m scripts.handoff demo --check runs/AgentLab-demo.zip
+python -m scripts.handoff review --build runs/AgentLab-review.zip
+python -m scripts.handoff review --check runs/AgentLab-review.zip
+~~~
+
+The demo contains layouts.html, response.html and a short guide. Extract and open locally. JavaScript must be enabled for the reply comparison.
+
+The review ZIP contains review.html, traces.json, the reviewer rubric and a newly generated blank ratings.csv. It omits named model comparisons and the grader key. Keep demonstration materials away from reviewers until both sets of ratings are locked. Two reviewers should each work from their own copy. See [scoring instructions](research/BLIND_REVIEW.md).
+
+Each ZIP includes LICENSE and SHA256SUMS. The build uses an explicit list of generated content and never reads an existing rating sheet. The check regenerates every member using the current checkout, rejects missing, extra or duplicated filenames and compares file contents without extracting them. Check the original archives before editing any working copies. Rebuilding with the same runtime and checkout should produce the same bytes. Different compression libraries may encode the same contents differently. These checks detect drift, without authenticating the origin.

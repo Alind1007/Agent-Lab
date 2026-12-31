@@ -35,3 +35,7 @@ python -m scripts.blind_review --score runs/review/ratings-a.csv runs/review/rat
 The scorer rejects unknown, incomplete, repeated or malformed rows and the same input file twice. It cannot establish independence of two separate files. The output contains one 2×2 count table per question for reviewer A versus B, A versus grader and B versus grader. In each table, agreement is bothYes plus bothNo divided by the number of items. Inspect the directional disagreements as well. needsReview lists item IDs where at least one party differs.
 
 Have a separate adjudicator resolve each flagged item using the original evidence. Retain the original sheets, record the resolution and distinguish wording, grading and policy errors. After any grader correction, rerun all affected policies and version changed contracts. Do not edit ratings to match the automated key.
+
+## Offline reviewer copy
+
+Generate a separate [review archive](../REPRODUCING.md#separate-offline-archives) with the same item IDs and blank ratings.csv. The HTML page puts the tool reply next to the committed calendar on every step. Keep two independent copies and use the --score command above with their respective file paths. Do not show the demonstration archive before ratings are locked.

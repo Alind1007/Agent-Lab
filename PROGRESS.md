@@ -284,3 +284,7 @@ Added a counts-only local check for family, task, template and text reuse agains
 ## Blinded development review workflow
 
 Generated 48 public traces balanced across model, task family, revision and receipt. The reviewer sees visible replies and committed states without model identities or grader decisions. Synthetic ratings tested missing and duplicate rows, changed IDs and a one-item disagreement. No human agreement has been measured. Full verification passed 139 tests and strict typing for 101 files.
+
+## Reproducible public handoffs
+
+Built separate demo and blind-review ZIP files twice and compared the bytes. Both pairs matched, and regenerated member checks passed. Chromium rendered all 48 review tables at four widths without horizontal overflow. No filled ratings were read or included. Full verification passed 141 tests and mypy across 103 files.
