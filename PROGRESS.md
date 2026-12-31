@@ -260,3 +260,7 @@ Tried both alternative choices wherever the ideal simulator supplied an answer. 
 ## Restricting replies to proposed states
 
 In the original cached direction the restriction retained five of nine correct Qwen responses and twelve of fifteen SmolLM2 responses. It prevented one of nine and five of fourteen simulated wrong writes respectively. A valid Tuesday response can be refused when neither model plan endorses it. Retain the filter as an experimental comparison only. The full offline verification passed 118 tests and strict typing across 89 files.
+
+## One-answer viewer and walkthrough
+
+Exported 114 eligible development paths across eight overlapping conditions. Checked 456 path and reply combinations at 320, 375, 768 and 1024 pixels in local Chromium with no horizontal overflow, page errors or network requests. The default example shows the filter refusing a correct Tuesday answer and accepting a mistaken cancellation. The offline suite verified displayed outcomes against the study, passed 119 tests and checked 91 files with mypy.

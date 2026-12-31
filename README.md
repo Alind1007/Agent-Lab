@@ -70,3 +70,13 @@ In the [800-call menu study](rights/intent/balanced/README.md), neither model se
 In a [repeatability check](rights/intent/repeatability/README.md), an unchanged Qwen prompt switched from keeping a repair booking to withdrawing it when the preceding prompt changed with caching enabled. SQLite replay showed two unauthorized cancellations. The four prompts were deliberately selected to investigate two earlier discrepancies.
 
 [Checking a second interpretation before writing](rights/intent/veto/README.md) prevented 9 wrong writes for Qwen and 11 for SmolLM2 on the cached development pairs. It also cost one and six safe completions respectively. Both interpretations often agreed on the same mistake.
+
+## Explore one customer decision
+
+Generate an offline comparison from the saved development paths using Python 3.12 and Node 18+.
+
+~~~sh
+python -m scripts.response_view runs/response.html
+~~~
+
+Open the output locally. Try **Tuesday**, **None** and **No reply** on the initial example. The same filter that rejects a correct answer can accept a mistaken cancellation. Follow the [90-second demo](rights/intent/response/DEMO.md) or inspect the [reply filter results](rights/intent/response/scope/README.md).

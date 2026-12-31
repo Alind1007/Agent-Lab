@@ -180,3 +180,15 @@ Run the [write veto](rights/intent/veto/README.md) and [cancellation comparison]
 python -m scripts.write_veto
 python -m scripts.cancellation
 ~~~
+
+## Clarification and one simulated answer
+
+Run these from the repository root with Python 3.12 and Node 18+. The first four commands reproduce the saved JSON comparisons. The last writes a self-contained HTML file and refuses to replace existing output. See the [walkthrough](rights/intent/response/DEMO.md).
+
+~~~sh
+python -m scripts.clarification
+python -m scripts.response
+python -m scripts.response_stress
+python -m scripts.response_scope
+python -m scripts.response_view runs/response.html
+~~~

@@ -102,6 +102,7 @@ def reproduction(out: Path) -> None:
     compare(run(*PY, "scripts.response_stress", capture=True), "rights/intent/response/stress/summary.json")
     compare(run(*PY, "scripts.response_scope", capture=True), "rights/intent/response/scope/summary.json")
     run(*PY, "scripts.balanced_view", str(out / "layouts.html"))
+    run(*PY, "scripts.response_view", str(out / "response.html"))
     run(*PY, APP + ".explorer", str(out / "matched.html"))
     run(*PY, APP + ".rights_viewer", str(out / "original.html"))
     run(*PY, APP + ".rights_read_view", str(out / "paired.html"))

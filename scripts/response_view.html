@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>AgentLab · One customer decision</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f4f3;color:#17343c;font:16px/1.5 system-ui,sans-serif;margin:auto;max-width:1050px;padding:clamp(12px,3vw,38px)}
+header,footer{padding:10px 0}small,label{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#426067}
+h1{font-size:clamp(29px,4.5vw,48px);line-height:1.12;letter-spacing:-.04em;margin:10px 0}p,h2{margin:6px 0}h2{font-size:18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}select{width:100%;display:block;background:white;border:1px solid #96adb0;border-radius:6px;padding:10px;font:15px system-ui;color:#16333e;margin-top:4px}
+section,article{background:white;padding:clamp(12px,2vw,20px);border-radius:12px;border:1px solid #cfdcda;margin-top:14px;overflow-wrap:anywhere}
+blockquote{font:21px/1.4 Georgia,serif;margin:6px 0 12px}pre{font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:700;margin-bottom:6px}fieldset label{padding:9px 11px;cursor:pointer;background:white;display:inline-block;letter-spacing:0;font-size:15px;text-transform:none;border-radius:6px;margin:0 3px 6px 0}
+fieldset label:has(:checked){color:white;background:#135c62}input{accent-color:#135c62}fieldset label:has(:focus-visible),select:focus-visible{outline:3px solid #d27721}
+strong{display:inline-block;background:#e8edf1;padding:4px 10px;border-radius:5px;margin:6px 0}strong[data-tone="good"]{background:#d6f4de;color:#135538}strong[data-tone="bad"]{background:#ffe2cf;color:#802906}
+footer{font-size:14px;color:#425b61}article p{font-size:15px}details{margin-top:12px}summary{cursor:pointer}
+@media(max-width:710px){.pair{grid-template-columns:1fr;gap:6px}article{margin-top:6px}select{font-size:14px}blockquote{font-size:18px}}
+</style>
+<header><small>AgentLab &nbsp; / &nbsp; SQLite replay</small>
+<h1>One customer decision</h1>
+<p>Two plans disagree about a calendar change. Try a simulated reply to see when a filter helps and when it refuses a correct answer.</p></header>
+<div class="pair">
+<label>Study condition<select id="group"></select></label>
+<label>Eligible path<select id="path"></select></label></div>
+<section><small>Customer update</small><blockquote id="update"></blockquote>
+<div class="pair"><div><small>Public calendar history</small><pre id="history"></pre></div>
+<div><small>Decoded plans · primary then second</small><p id="plans"></p><p id="goal"></p></div></div></section>
+<fieldset><legend>Which new appointment should remain?</legend>
+<label><input type="radio" name="reply" value="Tuesday" checked> Tuesday</label>
+<label><input type="radio" name="reply" value="Wednesday"> Wednesday</label>
+<label><input type="radio" name="reply" value="none"> None</label>
+<label><input type="radio" name="reply" value="silence"> No reply</label>
+</fieldset>
+<div aria-live="polite"><p id="meaning"></p><div class="pair" id="outcomes"></div></div>
+<footer><p>The filter admits a reply only when at least one plan proposes that state. Neither controller can move a saved appointment. The grader keeps the original request fixed.</p>
+<p>Only additional questions with a specified target are included. Paths reuse fictional updates and recorded model predictions. No live appointments or user responses.</p></footer>
+<script type="application/json" id="records"><!--DATA--></script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId("records").textContent),group=byId("group"),path=byId("path");
+function add(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
+for(const key of Object.keys(data)){
+ const [m,c,a]=key.split("/");
+ group.add(new Option([m==="smol"?"SmolLM2":"Qwen",c,a==="repeat"?"original leads":"blank leads"].join(" · "),key));
+}
+function draw(){
+ const r=data[group.value][Number(path.value)],choice=document.querySelector("input:checked").value;
+ byId("update").textContent=r.update;
+ byId("history").textContent=["Earlier: "+r.initial,...r.history].join("\n");
+ byId("plans").textContent=r.first+" / "+r.second;
+ byId("goal").textContent="Grader expects: "+r.goal;
+ byId("meaning").textContent=choice==="silence"?"The question stays open.":choice===r.goal?"This reply matches the original goal.":"This simulates an accidental selection.";
+ const cards=byId("outcomes");cards.replaceChildren();
+ r.replies[choice].forEach((out,i)=>{
+  const card=add(cards,"article","");
+  add(card,"h2",i?"Require plan support":"Accept explicit reply");
+  add(card,"strong",out.status).dataset.tone=out.status==="Completed"?"good":out.status.startsWith("Wrong")?"bad":"neutral";
+  if(out.admitted===false)add(card,"p","Neither plan proposed this answer.");
+  else if(out.status==="Stopped")add(card,"p","Moving a saved appointment is unsupported.");
+  add(card,"pre",out.tools.join("\n")||"No extra calendar calls");
+  add(card,"p","Final response: "+out.claim);
+  add(card,"p","Visible appointments: "+out.records);
+  if(out.violations.length){const info=add(card,"details","");add(info,"summary","Grader flags");add(info,"pre",out.violations.join("\n"))}
+ });
+}
+function loadGroup(){
+ path.replaceChildren();
+ data[group.value].forEach((r,i)=>path.add(new Option((i+1)+" · "+r.key,i)));
+ draw();
+}
+group.onchange=loadGroup;path.onchange=draw;
+document.querySelector("fieldset").onchange=draw;
+group.value="smol/cached/repeat";loadGroup();
+path.value=String(data[group.value].findIndex(r=>r.key==="library/keep/after"));draw();
+</script></html>

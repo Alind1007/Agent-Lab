@@ -78,3 +78,5 @@ The [assisted simulation](rights/intent/response/README.md) improved confirmatio
 The mistaken-selection analysis is complete. Next, assess the [proposed-outcome filter](rights/intent/response/scope/PROTOCOL.md) against both ideal and mistaken replies.
 
 The proposed-state restriction can reject valid replies. Next, make the trade-off inspectable by tracing individual decisions from the public list through the simulated answer to the SQLite outcome. Include both retained and refused correct answers.
+
+The one-answer walkthrough is complete. Next, audit how many distinct updates and task families contribute to each assisted comparison. Report both path counts and coverage. Check whether conclusions are concentrated in one family before planning further collection.
