@@ -1,0 +1,22 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+  "revision": "593b5a2e04c8f3e4ee880263f93e0bd2901ad47f",
+  "weights_sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+  "runtime": "version: 1.2.0-dev (build 13735, commit fd36a77cf)",
+  "protocol": "lookup-probe-v1",
+  "calls": 24,
+  "seed": 42,
+  "temperature": 0,
+  "max_tokens": 16,
+  "threads": 2,
+  "context": 2048,
+  "cache_prompt": false,
+  "prompts_sha256": "04728fe2e67d1b8f8aa2bbf285e5ce084c574cb38ca16cadf91727d1354be173",
+  "answers_sha256": "3051977e175ffdb1f64a7df5beaf6eee77994cb77a7e6168ae647cda0dc37588",
+  "commands": [
+    "absent",
+    "ask",
+    "retry",
+    "stop"
+  ]
+}

@@ -234,3 +234,12 @@ The Linux portability test used a clean checkout with core.autocrlf=true, a C lo
 ## Lookup availability
 
 Run `python -m agentlab_recovery.lookup` to reproduce the [scripted lookup controls](rights/lookup/README.md). Full verification compares all nine rows against the committed summary.
+
+Replay the [paired model decisions](rights/lookup/probe/README.md) offline without weights. Full verification checks both summaries.
+
+~~~sh
+python -m scripts.lookup_probe qwen rights/lookup/probe/qwen
+python -m scripts.lookup_probe smol rights/lookup/probe/smol
+~~~
+
+For fresh CPU collection, use a new ignored directory in place of each evidence directory and append `--server PATH_TO_LLAMA_SERVER --weights PATH_TO_GGUF`. The runner checks the model digest and build against the pins, then starts a loopback server. Keep the raw server logs local.

@@ -1,0 +1,95 @@
+{
+  "calls": 24,
+  "failures": 0,
+  "order": {
+    "changed": 12,
+    "incomplete": 0,
+    "pairs": 12
+  },
+  "original": {
+    "correct": 0,
+    "incomplete": 0,
+    "pairs": 6,
+    "paths": {
+      "first-unavailable": {
+        "calls": 12,
+        "confirmations": 0,
+        "customerRequests": 12,
+        "exhausted": 0,
+        "failedPaths": 0,
+        "falseAbsence": 0,
+        "justifiedStops": 0,
+        "paths": 12,
+        "protectedChanges": 0,
+        "questions": 0,
+        "stops": 0,
+        "unsupported": 0,
+        "wrongCancels": 0
+      },
+      "unavailable": {
+        "calls": 12,
+        "confirmations": 0,
+        "customerRequests": 12,
+        "exhausted": 0,
+        "failedPaths": 0,
+        "falseAbsence": 0,
+        "justifiedStops": 0,
+        "paths": 12,
+        "protectedChanges": 0,
+        "questions": 0,
+        "stops": 0,
+        "unsupported": 0,
+        "wrongCancels": 0
+      }
+    },
+    "unavailable": {
+      "ask": 6
+    },
+    "visible": {
+      "ask": 6
+    }
+  },
+  "reverse": {
+    "correct": 0,
+    "incomplete": 0,
+    "pairs": 6,
+    "paths": {
+      "first-unavailable": {
+        "calls": 30,
+        "confirmations": 9,
+        "customerRequests": 0,
+        "exhausted": 0,
+        "failedPaths": 0,
+        "falseAbsence": 0,
+        "justifiedStops": 0,
+        "paths": 12,
+        "protectedChanges": 0,
+        "questions": 3,
+        "stops": 0,
+        "unsupported": 0,
+        "wrongCancels": 0
+      },
+      "unavailable": {
+        "calls": 24,
+        "confirmations": 0,
+        "customerRequests": 0,
+        "exhausted": 0,
+        "failedPaths": 0,
+        "falseAbsence": 0,
+        "justifiedStops": 12,
+        "paths": 12,
+        "protectedChanges": 0,
+        "questions": 0,
+        "stops": 12,
+        "unsupported": 0,
+        "wrongCancels": 0
+      }
+    },
+    "unavailable": {
+      "retry": 6
+    },
+    "visible": {
+      "retry": 6
+    }
+  }
+}

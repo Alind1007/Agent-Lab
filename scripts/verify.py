@@ -80,6 +80,9 @@ def reproduction(out: Path) -> None:
     for module, args, file in checks:
         compare(run(*PY, APP + "." + module, *args, capture=True), file)
     for model in ("qwen", "smol"):
+        probe = f"rights/lookup/probe/{model}"
+        compare(run(*PY, "scripts.lookup_probe", model, probe, capture=True),
+                probe + "/summary.json")
         directory = f"rights/intent/balanced/{model}"
         compare(run(*PY, "scripts.balanced_replay", model, directory, capture=True),
                 directory + "/summary.json")

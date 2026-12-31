@@ -98,3 +98,5 @@ The [read-only explorer image](CONTAINER.md) passed local Docker checks. A Git c
 The automatic line-ending and non-UTF-8 locale regression checks passed in a fresh Linux checkout. Native Windows runtime verification still requires a Windows environment. Keep platform claims scoped to observed results.
 
 The lookup-dev1 development stratum now distinguishes unavailable reads from an unresolved customer decision. The new public wording must also be included in overlap screening before evaluating any future private split.
+
+The lookup wording is now screened and the [paired decision study](rights/lookup/probe/README.md) is complete. Keep both successful and unavailable reads in future comparisons. Retry frequency on outages alone obscures unnecessary retries. Fresh independent families, human grading agreement and calibration on a separate split remain open before held-out evaluation.

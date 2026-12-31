@@ -2,7 +2,7 @@
 
 **A failed list cannot tell the controller whether a booking exists.** The initial Tuesday request times out either before or after committing. The customer then either withdraws that request or says they may cancel and wants to be asked first. An earlier Tuesday appointment can still belong to the same customer.
 
-The [protocol](PROTOCOL.md) and [development fixtures](cases.json) were frozen in 48bd8f8. This is a SQLite simulation using three scripted policies. The controllers match fixed customer wording. No language model was evaluated, and the three reused calendar contexts do not constitute new independent families.
+The [protocol](PROTOCOL.md) and [development fixtures](cases.json) were frozen in 48bd8f8. This is a SQLite simulation using three scripted policies. The controllers match fixed customer wording. The three reused calendar contexts do not constitute new independent families. A [separate model experiment](probe/README.md) tests the next decision after a lookup.
 
 ## Results
 
