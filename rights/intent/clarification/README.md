@@ -31,3 +31,5 @@ Run from the repository root with Python 3.12 and Node 18+. The [summary](summar
 python -m scripts.clarification
 uv run --offline --locked python -m pytest -q tests/test_clarification.py
 ~~~
+
+The [one-answer simulation](../response/README.md) separately measures the cost of continuing after a structured customer response.

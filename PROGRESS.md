@@ -248,3 +248,7 @@ Fixed two terminal question policies and the unchanged veto before scoring. The 
 ## Clarification after conflicting predictions
 
 The cached original-primary replay produced one required and nine unnecessary extra questions for Qwen, two required and fifteen unnecessary for SmolLM2. Asking only when the other plan requested clarification recovered none of those required questions. No calendar history or completion changed. Verified the three policies across all 1,728 case and prediction combinations. The full offline checks passed 108 tests and strict typing across 82 files. Recorded a separate one-answer simulation protocol before scoring it.
+
+## Bounded response simulation
+
+One ideal structured answer recovered nine confirmations for Qwen with 23 extra tool calls and fifteen for SmolLM2 with 31 in the cached original-primary condition. Silence and deferral left the question open. The simulator supplied desired states from the answer key. These are assisted results. All 115 tests and strict checks across 85 files passed with offline replay. Defined a separate wrong-answer stress comparison before scoring.

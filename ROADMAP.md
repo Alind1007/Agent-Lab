@@ -72,3 +72,5 @@ The write veto is complete. Most remaining wrong writes involved identical label
 The cancellation comparison covers all four alternative rotations of each menu factor. Next, design a prospective test of clarification after disagreement. Score requests for confirmation separately from required questions and successful completion. Preserve the stop-only baseline and count the cost of involving a customer.
 
 The [terminal clarification comparison](rights/intent/clarification/README.md) is complete. Next, follow the [one-answer protocol](rights/intent/response/PROTOCOL.md) to measure assisted recovery under silence, deferral and an ideal structured answer. Keep the user burden and additional tool calls visible.
+
+The [assisted simulation](rights/intent/response/README.md) improved confirmations only with ideal responses. Next, follow the [incorrect answer protocol](rights/intent/response/stress/PROTOCOL.md) and check how often a valid but mistaken choice could lead to a wrong change.
