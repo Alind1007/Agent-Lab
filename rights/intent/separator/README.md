@@ -62,3 +62,5 @@ Replay both [Qwen](qwen/summary.json) and [SmolLM2](smol/summary.json) from the 
 python -m scripts.separator qwen rights/intent/separator/qwen
 python -m scripts.separator smol rights/intent/separator/smol
 ~~~
+
+The [repeatability follow-up](../repeatability/README.md) reproduced both Qwen discrepancies with a changed predecessor and prompt caching enabled.

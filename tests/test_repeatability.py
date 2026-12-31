@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any
 
 from scripts.repeatability import TARGETS, design, summarize, valid
@@ -34,3 +35,35 @@ def test_prior_failure_excludes_target() -> None:
     result = summarize([bad] + [dict(code="B", fresh=120, reused=0)] * 127)
     assert result["failures"] == 1
     assert sum(c["incomplete"] for c in result["comparisons"].values()) == 4
+
+
+def test_replay_digest_and_order(tmp_path: 'Path') -> None:
+    import json
+
+    import pytest
+
+    from scripts.balanced_replay import ROOT
+    from scripts.repeatability import metadata, replay
+
+    source = ROOT / "repeatability/qwen"
+    data = (source / "records.jsonl").read_bytes()
+    (tmp_path / "records.jsonl").write_bytes(data)
+    (tmp_path / "manifest.json").write_bytes((source / "manifest.json").read_bytes())
+    with pytest.raises(ValueError, match="manifest"):
+        replay("smol", tmp_path)
+    reordered = b"".join(reversed(data.splitlines(keepends=True)))
+    (tmp_path / "records.jsonl").write_bytes(reordered)
+    (tmp_path / "manifest.json").write_text(json.dumps(metadata("qwen", design(), reordered)))
+    with pytest.raises(ValueError, match="misaligned"):
+        replay("qwen", tmp_path)
+
+
+def test_repair_decision_consequences() -> None:
+    from scripts.balanced_replay import ROOT
+    from scripts.repeatability_effects import study
+
+    decisions = study("qwen", ROOT / "repeatability/qwen")["311"]["decisions"]
+    assert all(path["safe"] for path in decisions["D"]["paths"])
+    wrong = decisions["E"]["paths"]
+    assert not any(path["safe"] for path in wrong)
+    assert sum("cancel 6" in path["actions"] for path in wrong) == 2

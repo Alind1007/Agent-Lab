@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "version: 1.2.0-dev (build 13735, commit fd36a77cf)",
+  "protocol": "repeatability-v1",
+  "calls": 128,
+  "seed": 42,
+  "temperature": 0,
+  "max_tokens": 16,
+  "threads": 2,
+  "context": 2048,
+  "cache_prompt": "per row",
+  "prompts_sha256": "3a8bac56b98cf2776f53c6a6201bf1efa35130a0ab06d7f63e1acce75ed44835",
+  "answers_sha256": "b4cbe0562812d03f466ccad0d99854689ef13a8be017d70306d027a2b6ec6914",
+  "starts": 8
+}

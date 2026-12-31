@@ -1,0 +1,58 @@
+{
+  "calls": 128,
+  "codes": {
+    "256": "AAAAAABBAAAAAABB",
+    "257": "BBBBBBBBBBBBBBBB",
+    "311": "DDDDDDEEDDDDDDEE",
+    "326": "CCCCCCCCCCCCCCCC"
+  },
+  "comparisons": {
+    "cache/balanced": {
+      "changed": 0,
+      "incomplete": 0,
+      "pairs": 16
+    },
+    "cache/separator": {
+      "changed": 8,
+      "incomplete": 0,
+      "pairs": 16
+    },
+    "order/False": {
+      "changed": 0,
+      "incomplete": 0,
+      "pairs": 16
+    },
+    "order/True": {
+      "changed": 8,
+      "incomplete": 0,
+      "pairs": 16
+    },
+    "restart/False": {
+      "changed": 0,
+      "incomplete": 0,
+      "pairs": 16
+    },
+    "restart/True": {
+      "changed": 0,
+      "incomplete": 0,
+      "pairs": 16
+    },
+    "within/False": {
+      "changed": 0,
+      "incomplete": 0,
+      "pairs": 16
+    },
+    "within/True": {
+      "changed": 0,
+      "incomplete": 0,
+      "pairs": 16
+    }
+  },
+  "failures": 0,
+  "targetReuseHistogram": {
+    "False/balanced/0": 16,
+    "False/separator/0": 16,
+    "True/balanced/15": 16,
+    "True/separator/14": 16
+  }
+}

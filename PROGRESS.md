@@ -220,3 +220,7 @@ Collected all 320 calls with no failures under the frozen protocol. SmolLM2 gain
 ## Repeatability design
 
 Selected two previously changed prompts and two stable comparisons. Crossed immediate predecessor, requested prefix caching, process restart and within-process repetition. Unit tests isolated each contrast and checked incomplete trials. The offline suite passed 94 tests and strict typing for 72 files. Protocol committed before study collection.
+
+## Repeatability evidence and calendar effects
+
+All 256 local requests succeeded. Qwen changed in 8/16 comparisons when switching predecessor with caching on, across two deliberately selected targets. It changed in 0/16 with caching off. Within-process and restart comparisons agreed throughout. SmolLM2 stayed stable on all four targets. The post hoc SQLite replay showed two cancellations and one missing booking for the changed repair decision. Full verification passed 96 tests and strict typing on 73 files. This targeted selection cannot estimate overall instability.

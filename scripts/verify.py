@@ -87,6 +87,11 @@ def reproduction(out: Path) -> None:
         separator = f"rights/intent/separator/{model}"
         compare(run(*PY, "scripts.separator", model, separator, capture=True),
                 separator + "/summary.json")
+        repeat = f"rights/intent/repeatability/{model}"
+        compare(run(*PY, "scripts.repeatability", model, repeat, capture=True),
+                repeat + "/summary.json")
+        compare(run(*PY, "scripts.repeatability_effects", model, capture=True),
+                repeat + "/effects.json")
     run(*PY, "scripts.balanced_view", str(out / "layouts.html"))
     run(*PY, APP + ".explorer", str(out / "matched.html"))
     run(*PY, APP + ".rights_viewer", str(out / "original.html"))
