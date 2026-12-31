@@ -106,7 +106,7 @@ function analysis(data, reports) {
   return {updates:16, assignments:48, shifts:15, constant, comparisons};
 }
 
-module.exports = {analysis, layouts};
+module.exports = {analysis, layouts, groups, score};
 if (require.main === module) {
   const summary = analysis(require("../cases.json"), {qwen:require("./qwen.json"), smol:require("./smol.json")});
   console.log(JSON.stringify(summary, null, 2));

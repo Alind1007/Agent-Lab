@@ -180,3 +180,9 @@ The cloud executor could not start due to a session limit. Tests ran in an isola
 Implemented 400 development prompts and two sets of 800 within-update comparisons. The fixed-code and first-definition scripts each scored 80/400. Only mapping changes affected the fixed-code script, and only position changes affected the first-definition script. Tests covered failures, alignment, input shape and 2,000 meaning-position-code placements across all updates.
 
 Ran the previous controls and the new tests in isolated V8 with injected module inputs. Simulated the prompt export and score command paths with 400 records. Reviewed the changed files against the six publication patterns. The executor remained unavailable. Full checkout checks, Node CLI execution, Python publication checks and new model inference remain pending on the review branch.
+
+## Exact intent reassignment diagnostic
+
+Enumerated all distinct placements of the published predictions. Qwen forward had 16 placements, with safe totals between 9 and 15. Its observed 13 tied the mean and 13 wrong writes tied the maximum. Each constant vector had only one placement. Checked counts against an independent per-intent calculation and the previous additive shift means. These are descriptive results on reused predictions.
+
+The GitHub branch was available while the cloud executor remained inaccessible. Ran the calculation, independent tests and earlier controls in isolated V8 with injected module inputs. Reviewed changed files with the repository's publication patterns. The full Python checks, Node CLI and Git history scan remain pending before merging. No new inference or hosted jobs were started.

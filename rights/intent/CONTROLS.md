@@ -49,3 +49,5 @@ For each of the 16 existing updates, use all layouts with a fixed sorted output 
 That design would require 400 calls per model. No such calls are included in this report.
 
 The [balanced harness](BALANCED.md) now implements the schedule and paired scoring with scripted calibration checks. Model collection remains separate.
+
+See [exact reassignment histograms](EXACT.md) for the distribution across all distinct placements of the saved predictions, including the observed arrangement.
