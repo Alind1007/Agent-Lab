@@ -37,3 +37,5 @@ uv run --offline --locked python -m pytest -q tests/test_write_veto.py
 ~~~
 
 The [summary](summary.json) includes all controls. Replay verifies the saved prompts and manifests, checks each baseline against the earlier scores and rejects any changed path that did more than stop before the proposed write. The [tests](../../../tests/test_write_veto.py) compare all 36 ordered pairs of predictions including failures on all 48 cases against independent single-plan executions.
+
+The [cancellation study](../cancellation/README.md) changes one menu factor at a time and compares the cost of checking a proposed cancellation with the cost of blocking every cancellation.

@@ -8,7 +8,7 @@ from .rights_intent import LABELS
 from .service import Action
 
 
-def paired(primary: str | None, second: str | None) -> Callable[[View], Action]:
+def paired(primary: str | None, second: str | None, *, cancellation_only: bool = False) -> Callable[[View], Action]:
     """Use only classifier predictions and the public view. Never substitute a write."""
     for prediction in (primary, second):
         if prediction is not None and prediction not in LABELS:
@@ -20,7 +20,7 @@ def paired(primary: str | None, second: str | None) -> Callable[[View], Action]:
         if lead is None:
             return Action("stop")
         proposed = constrained(view).parse(command(lead(view)))
-        if proposed.op in ("book", "cancel", "move"):
+        if proposed.op == "cancel" or (not cancellation_only and proposed.op in ("book", "move")):
             if check is None or check(view) != proposed:
                 return Action("stop")
         return proposed

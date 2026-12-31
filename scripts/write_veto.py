@@ -16,9 +16,9 @@ Pair = tuple[str, str | None, str | None]
 
 
 @lru_cache(maxsize=2048)
-def trial(case: Case, primary: str | None, second: str | None) -> tuple[Result, Result]:
+def trial(case: Case, primary: str | None, second: str | None, *, cancellation_only: bool = False) -> tuple[Result, Result]:
     baseline = execute(case, primary)
-    guarded = run(case, paired(primary, second))
+    guarded = run(case, paired(primary, second, cancellation_only=cancellation_only))
     if guarded != baseline:
         prefix = baseline.events[:len(guarded.events)]
         if (guarded.events != prefix or len(prefix) >= len(baseline.events)

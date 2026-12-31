@@ -171,3 +171,12 @@ python -m scripts.balanced_view runs/layouts.html
 ## Repeatability and cache controls
 
 The full local verification command also checks the [process restart and predecessor comparisons](rights/intent/repeatability/README.md) and [full cache-off separator run](rights/intent/uncached/README.md). It reconstructs each prompt, verifies record alignment and digests, regenerates the decision comparisons, and replays the calendar effects. The study pages include commands for fresh inference. New model decisions can differ even when temperature is zero.
+
+## Disagreement checks
+
+Run the [write veto](rights/intent/veto/README.md) and [cancellation comparison](rights/intent/cancellation/README.md) on saved development predictions. Both use SQLite and require no model weights. The full verification command compares both outputs with the saved summaries.
+
+~~~sh
+python -m scripts.write_veto
+python -m scripts.cancellation
+~~~

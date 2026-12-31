@@ -236,3 +236,7 @@ All 320 fresh calls returned valid codes and reported zero reused tokens. SmolLM
 ## Public-history write veto
 
 Replayed the two separator studies in both directions with a second interpretation required for writes. With the original prompt leading and caching enabled, Qwen avoided nine wrong writes and lost one safe outcome. SmolLM2 avoided eleven and lost six. Identical labels accounted for 45 of 46 and 41 of 42 remaining wrong writes respectively. Constant withdrawal still caused 140 wrong writes across 240 paths. No fresh calls or held-out data were used. All 1,728 assignment and prediction combinations passed the policy check. Full offline verification passed 103 tests and mypy on 78 files.
+
+## Cancellation-specific second checks
+
+Replayed all eight alternative menu rotations with the veto restricted to cancellation. The unchanged policies completed 24 of 100 required cancellations each. One-step letter reassignment retained 14 for Qwen and eight for SmolLM2, with eight wrong cancellations each. Suppressing all cancellations lost all 24 valid ones. The comparison used only saved development outputs. All 106 tests, strict typing across 80 files and full offline replay passed.
