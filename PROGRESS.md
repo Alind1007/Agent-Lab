@@ -216,3 +216,7 @@ Before collecting new answers, fixed 80 pairs per model and a one-newline edit. 
 ## Paired separator results
 
 Collected all 320 calls with no failures under the frozen protocol. SmolLM2 gained ten first-position selections after one blank line. All ten selected A. Qwen gained none and differed from the earlier run on two of 80 fresh repeat prompts. The blank arm produced four more wrong writes for Qwen and seven more for SmolLM2 across 240 paths per arm. These observations are confined to the selected development layouts. The full offline suite reproduced both summaries, passed 91 tests and checked 70 files with mypy.
+
+## Repeatability design
+
+Selected two previously changed prompts and two stable comparisons. Crossed immediate predecessor, requested prefix caching, process restart and within-process repetition. Unit tests isolated each contrast and checked incomplete trials. The offline suite passed 94 tests and strict typing for 72 files. Protocol committed before study collection.
