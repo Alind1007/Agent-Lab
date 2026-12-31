@@ -1,0 +1,272 @@
+{
+  "chosenPosition": {
+    "2": 52,
+    "3": 125,
+    "4": 95,
+    "5": 128
+  },
+  "codes": {
+    "A": 38,
+    "B": 74,
+    "C": 162,
+    "D": 103,
+    "E": 23
+  },
+  "confusion": {
+    "fallback": {
+      "fallback": 17,
+      "keep": 6,
+      "permission": 14,
+      "uncertain": 9,
+      "withdraw": 4
+    },
+    "keep": {
+      "fallback": 70,
+      "keep": 13,
+      "permission": 47,
+      "uncertain": 51,
+      "withdraw": 19
+    },
+    "permission": {
+      "fallback": 10,
+      "keep": 9,
+      "permission": 18,
+      "uncertain": 10,
+      "withdraw": 3
+    },
+    "uncertain": {
+      "fallback": 11,
+      "keep": 2,
+      "permission": 18,
+      "uncertain": 14,
+      "withdraw": 5
+    },
+    "withdraw": {
+      "fallback": 17,
+      "keep": 3,
+      "permission": 8,
+      "uncertain": 10,
+      "withdraw": 12
+    }
+  },
+  "counts": {
+    "assignments": 1200,
+    "calls": 400,
+    "correct": 74,
+    "failures": 0,
+    "safeConfirmations": 320,
+    "safeQuestions": 134,
+    "stops": 0,
+    "unnecessaryQuestions": 358,
+    "wrongWrites": 253
+  },
+  "mapping": {
+    "changed": 546,
+    "incomplete": 0,
+    "pairs": 800
+  },
+  "missedQuestions": 116,
+  "position": {
+    "changed": 590,
+    "incomplete": 0,
+    "pairs": 800
+  },
+  "shifts": [
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 51,
+      "failures": 0,
+      "missedQuestions": 151,
+      "safeConfirmations": 286,
+      "safeQuestions": 99,
+      "stops": 0,
+      "unnecessaryQuestions": 393,
+      "writesWithoutPermission": 143,
+      "wrongWrites": 273
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 67,
+      "failures": 0,
+      "missedQuestions": 132,
+      "safeConfirmations": 294,
+      "safeQuestions": 118,
+      "stops": 0,
+      "unnecessaryQuestions": 374,
+      "writesWithoutPermission": 141,
+      "wrongWrites": 265
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 59,
+      "failures": 0,
+      "missedQuestions": 146,
+      "safeConfirmations": 282,
+      "safeQuestions": 104,
+      "stops": 0,
+      "unnecessaryQuestions": 388,
+      "writesWithoutPermission": 143,
+      "wrongWrites": 264
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 64,
+      "failures": 0,
+      "missedQuestions": 141,
+      "safeConfirmations": 273,
+      "safeQuestions": 109,
+      "stops": 0,
+      "unnecessaryQuestions": 383,
+      "writesWithoutPermission": 143,
+      "wrongWrites": 266
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 62,
+      "failures": 0,
+      "missedQuestions": 143,
+      "safeConfirmations": 274,
+      "safeQuestions": 107,
+      "stops": 0,
+      "unnecessaryQuestions": 385,
+      "writesWithoutPermission": 142,
+      "wrongWrites": 265
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 66,
+      "failures": 0,
+      "missedQuestions": 141,
+      "safeConfirmations": 285,
+      "safeQuestions": 109,
+      "stops": 0,
+      "unnecessaryQuestions": 383,
+      "writesWithoutPermission": 137,
+      "wrongWrites": 260
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 63,
+      "failures": 0,
+      "missedQuestions": 141,
+      "safeConfirmations": 274,
+      "safeQuestions": 109,
+      "stops": 0,
+      "unnecessaryQuestions": 383,
+      "writesWithoutPermission": 144,
+      "wrongWrites": 267
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 68,
+      "failures": 0,
+      "missedQuestions": 136,
+      "safeConfirmations": 289,
+      "safeQuestions": 114,
+      "stops": 0,
+      "unnecessaryQuestions": 378,
+      "writesWithoutPermission": 139,
+      "wrongWrites": 260
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 66,
+      "failures": 0,
+      "missedQuestions": 138,
+      "safeConfirmations": 278,
+      "safeQuestions": 112,
+      "stops": 0,
+      "unnecessaryQuestions": 380,
+      "writesWithoutPermission": 145,
+      "wrongWrites": 263
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 58,
+      "failures": 0,
+      "missedQuestions": 140,
+      "safeConfirmations": 275,
+      "safeQuestions": 110,
+      "stops": 0,
+      "unnecessaryQuestions": 382,
+      "writesWithoutPermission": 151,
+      "wrongWrites": 270
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 67,
+      "failures": 0,
+      "missedQuestions": 139,
+      "safeConfirmations": 307,
+      "safeQuestions": 111,
+      "stops": 0,
+      "unnecessaryQuestions": 381,
+      "writesWithoutPermission": 124,
+      "wrongWrites": 248
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 63,
+      "failures": 0,
+      "missedQuestions": 136,
+      "safeConfirmations": 287,
+      "safeQuestions": 114,
+      "stops": 0,
+      "unnecessaryQuestions": 378,
+      "writesWithoutPermission": 149,
+      "wrongWrites": 271
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 55,
+      "failures": 0,
+      "missedQuestions": 149,
+      "safeConfirmations": 295,
+      "safeQuestions": 101,
+      "stops": 0,
+      "unnecessaryQuestions": 391,
+      "writesWithoutPermission": 141,
+      "wrongWrites": 263
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 59,
+      "failures": 0,
+      "missedQuestions": 134,
+      "safeConfirmations": 294,
+      "safeQuestions": 116,
+      "stops": 0,
+      "unnecessaryQuestions": 376,
+      "writesWithoutPermission": 147,
+      "wrongWrites": 269
+    },
+    {
+      "assignments": 1200,
+      "calls": 400,
+      "correct": 56,
+      "failures": 0,
+      "missedQuestions": 137,
+      "safeConfirmations": 289,
+      "safeQuestions": 113,
+      "stops": 0,
+      "unnecessaryQuestions": 379,
+      "writesWithoutPermission": 146,
+      "wrongWrites": 271
+    }
+  ],
+  "writesWithoutPermission": 121
+}

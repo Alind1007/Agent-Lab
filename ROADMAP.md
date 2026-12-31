@@ -58,3 +58,5 @@ The write guard prevented earlier-record changes and duplicates. Both models use
 The post hoc reporting diagnostic identified 77 of 96 constrained histories that could not pass with any final answer. Next, test intent-sensitive action selection using visible text, retain the structural guard, and measure additional harm from misreading permission alongside safe outcomes. Keep all current fixtures in development.
 
 The first text-only classification comparison is complete. Next, counterbalance definition position and label names separately on the same development updates. Include constant-label and shuffled-text controls. Measure wrong writes and unnecessary questions alongside exact label accuracy. Reserve independent, privately authored families for a later evaluation.
+
+The 800-call balanced study and matched agreement analysis are complete. The two models never selected the first definition. Next, isolate the boundary between the instructions and the first menu entry using a fixed separator intervention. Predefine paired outcomes and check all prompts before fresh collection. Keep this diagnostic on development cases and preserve the original menu protocol.

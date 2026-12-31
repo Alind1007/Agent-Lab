@@ -1,6 +1,6 @@
 # Separating output-code preference from definition order
 
-This is a development harness and a set of scripted checks. No fresh model outputs are included. The [previous study](README.md) changed definition order while retaining named outputs. The new design uses neutral codes and varies the mapping independently.
+See the [800 local model responses and results](balanced/README.md) for the completed development study. The [previous study](README.md) changed definition order while retaining named outputs. The new design uses neutral codes and varies the mapping independently.
 
 ## Reproduce with Node 18 or newer
 

@@ -78,6 +78,13 @@ def reproduction(out: Path) -> None:
             checks.append((module, [model, path + "l"], path))
     for module, args, file in checks:
         compare(run(*PY, APP + "." + module, *args, capture=True), file)
+    for model in ("qwen", "smol"):
+        directory = f"rights/intent/balanced/{model}"
+        compare(run(*PY, "scripts.balanced_replay", model, directory, capture=True),
+                directory + "/summary.json")
+        compare(run(*PY, "scripts.balanced_agreement", model, capture=True),
+                directory + "/agreement.json")
+    run(*PY, "scripts.balanced_view", str(out / "layouts.html"))
     run(*PY, APP + ".explorer", str(out / "matched.html"))
     run(*PY, APP + ".rights_viewer", str(out / "original.html"))
     run(*PY, APP + ".rights_read_view", str(out / "paired.html"))

@@ -64,3 +64,5 @@ This project is independent of [ServiceNow's AgentLab](https://github.com/Servic
 ## Can the models identify the customer's intent?
 
 In a [separate diagnostic](rights/intent/README.md), we gave each model 16 updates and reversed the definition order on a second pass. Qwen changed 15 predictions. SmolLM2 classified every request as uncertain. A scripted controller handled the calendar, so we report these 64 classification calls separately from the model-controlled episodes above.
+
+In the [800-call menu study](rights/intent/balanced/README.md), neither model selected the first definition. SmolLM2 identified more intents correctly, yet its predictions led the scripted controller to make 287 wrong writes compared with Qwen's 253 across 1,200 replay paths each. The study reuses 16 development updates. The linked report includes a local viewer for inspecting all 25 layouts per update.

@@ -73,3 +73,16 @@ def test_balanced_decode(monkeypatch: pytest.MonkeyPatch) -> None:
     assert balanced.predict("A ") is None
     assert balanced.predict("fail") is None
     assert calls == ["A", "A ", "fail"]
+
+
+def test_balanced_view() -> None:
+    from scripts.balanced_view import page
+
+    html = page(schedule(), {"qwen": ["A"] * 400, "smol": [None] * 400})
+    assert html.count("<article>") == 16
+    assert html.count("<pre>") == 400
+    assert html.count('<td class="') == 800
+    assert html.count('<td class="hit">') == 80
+    assert html.count("<b>stop</b>") == 400
+    assert "<|im_start|>" not in html and "&lt;|im_start|&gt;" in html
+    assert "<script" not in html and "https://" not in html

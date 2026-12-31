@@ -159,3 +159,11 @@ Run the following from the repository root to check saved prompts and prediction
 python -m agentlab_recovery.rights_intent qwen rights/intent/qwen.jsonl
 python -m agentlab_recovery.rights_intent smol rights/intent/smol.jsonl
 ~~~
+
+## Balanced menus
+
+The [balanced study](rights/intent/balanced/README.md) includes 800 classifier responses. The full verification command checks the ordered inputs and outputs, compares independent JavaScript and SQLite metrics and regenerates the viewer. To keep a local copy, use a fresh output path.
+
+~~~sh
+python -m scripts.balanced_view runs/layouts.html
+~~~

@@ -1,0 +1,58 @@
+{
+  "mapping": {
+    "agreement": {
+      "accepted": 136,
+      "assignments": 2400,
+      "correct": 45,
+      "incomplete": 0,
+      "missedQuestions": 454,
+      "safeConfirmations": 128,
+      "safeQuestions": 46,
+      "stops": 1992,
+      "unnecessaryQuestions": 49,
+      "writesWithoutPermission": 63,
+      "wrongWrites": 86
+    },
+    "denominator": 60,
+    "pairs": 800,
+    "randomNumerators": {
+      "assignments": 144000,
+      "correct": 2076,
+      "missedQuestions": 27312,
+      "safeConfirmations": 6132,
+      "safeQuestions": 2688,
+      "stops": 119520,
+      "unnecessaryQuestions": 4116,
+      "writesWithoutPermission": 4176,
+      "wrongWrites": 5772
+    }
+  },
+  "position": {
+    "agreement": {
+      "accepted": 395,
+      "assignments": 2400,
+      "correct": 87,
+      "incomplete": 0,
+      "missedQuestions": 450,
+      "safeConfirmations": 370,
+      "safeQuestions": 50,
+      "stops": 1215,
+      "unnecessaryQuestions": 330,
+      "writesWithoutPermission": 149,
+      "wrongWrites": 270
+    },
+    "denominator": 60,
+    "pairs": 800,
+    "randomNumerators": {
+      "assignments": 144000,
+      "correct": 5292,
+      "missedQuestions": 27192,
+      "safeConfirmations": 22572,
+      "safeQuestions": 2808,
+      "stops": 72900,
+      "unnecessaryQuestions": 18552,
+      "writesWithoutPermission": 9828,
+      "wrongWrites": 16740
+    }
+  }
+}

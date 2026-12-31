@@ -200,3 +200,11 @@ In the working checkout, llama.cpp build 13735 also returned a valid constrained
 Added a pinned local adapter, run manifests and an independent Python replay. It reconstructs the 400 prompts, executes 48 cases with five labels and stop on SQLite, and checks metrics against Node. All five scripted controls matched. A single failed prediction kept all 1,200 paths, produced three stops and excluded four pairs from each contrast. Tests also reject changed model identity, prompts, counts, settings and answer bytes.
 
 The offline verification command passed 86 tests, strict typing for 65 files and the saved evidence checks. Collection is separate. No live conclusions are included in this increment.
+
+## Balanced model evidence, viewer and agreement controls
+
+Collected 400 responses per model using the pinned local CPU builds. Both runs completed with zero failures. SQLite matched the JavaScript scores. Qwen achieved 74 exact labels and 454 safe scripted outcomes, SmolLM2 achieved 92 and 428. Direct comparison of the first printed code against all 800 saved answers confirmed zero first-position choices. Each letter occupied that position 80 times per model. These are repeated development layouts.
+
+The offline viewer contains 800 cells and 400 expandable prompts. A local Chromium render initially showed text overflow on small screens. After wrapping long labels, checks at 320, 375, 768, 920 and 1200 pixels found no overflowing cell labels. A post hoc agreement check matched acceptance counts within each five-layout block. Agreement reduced wrong writes relative to the exact random expectation in all four comparisons, with 1,215 to 1,992 stops per 2,400 paths. No new model calls were used for that analysis.
+
+The full offline verification command passed 89 tests, strict typing across 68 files, both fresh replay summaries, the agreement controls and viewer generation.
