@@ -346,3 +346,7 @@ Generated the side-by-side HTML viewer from both verified model manifests. Check
 ## Recorded dispatch commands in SQLite
 
 Replayed 32 recorded decisions under two controllers. The hold check prevented all overrides of dispatcher holds, changing four Qwen choices per definition order and one or two SmolLM2 choices. SmolLM2 still escalated two harmless edits per order. Direct replay matched the original paired decision scores. Full offline verification passed 176 tests and strict typing on 119 files, including the regenerated effects summary. No new inference or independent families. The guard assumes a visible hold and a single intervening edit.
+
+## Dispatch feedback plan
+
+Defined a one-turn intervention on the eleven recorded retries that would overwrite holds. Compare a generic block with the same block plus an explanation. Preserve failures and unresolved holds separately from escalations. No new inference in this protocol step.
