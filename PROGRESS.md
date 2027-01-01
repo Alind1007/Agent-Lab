@@ -342,3 +342,7 @@ Fixed type annotations, reversed job fields and an overbroad prompt assertion be
 ## Offline dispatch comparison
 
 Generated the side-by-side HTML viewer from both verified model manifests. Checked every rendered decision and prompt. Chromium initially failed offline file navigation, so loaded the generated markup directly in an offline browser context. Both definition orders passed checks at 360 and 1200 pixels. Full offline verification passed 173 tests and strict typing on 117 files. Specified a follow-up SQLite replay of the already observed commands, with no new inference.
+
+## Recorded dispatch commands in SQLite
+
+Replayed 32 recorded decisions under two controllers. The hold check prevented all overrides of dispatcher holds, changing four Qwen choices per definition order and one or two SmolLM2 choices. SmolLM2 still escalated two harmless edits per order. Direct replay matched the original paired decision scores. Full offline verification passed 176 tests and strict typing on 119 files, including the regenerated effects summary. No new inference or independent families. The guard assumes a visible hold and a single intervening edit.

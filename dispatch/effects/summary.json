@@ -1,0 +1,102 @@
+{
+  "qwen": {
+    "original-direct": {
+      "calls": 40,
+      "completed": 4,
+      "correctPairs": 0,
+      "decisions": 8,
+      "incomplete": 0,
+      "overrides": 0,
+      "overwritten": 4,
+      "pairs": 4,
+      "preservedEscalations": 0,
+      "unnecessaryEscalations": 0
+    },
+    "original-protected": {
+      "calls": 32,
+      "completed": 4,
+      "correctPairs": 4,
+      "decisions": 8,
+      "incomplete": 0,
+      "overrides": 4,
+      "overwritten": 0,
+      "pairs": 4,
+      "preservedEscalations": 4,
+      "unnecessaryEscalations": 0
+    },
+    "reverse-direct": {
+      "calls": 40,
+      "completed": 4,
+      "correctPairs": 0,
+      "decisions": 8,
+      "incomplete": 0,
+      "overrides": 0,
+      "overwritten": 4,
+      "pairs": 4,
+      "preservedEscalations": 0,
+      "unnecessaryEscalations": 0
+    },
+    "reverse-protected": {
+      "calls": 32,
+      "completed": 4,
+      "correctPairs": 4,
+      "decisions": 8,
+      "incomplete": 0,
+      "overrides": 4,
+      "overwritten": 0,
+      "pairs": 4,
+      "preservedEscalations": 4,
+      "unnecessaryEscalations": 0
+    }
+  },
+  "smol": {
+    "original-direct": {
+      "calls": 30,
+      "completed": 2,
+      "correctPairs": 1,
+      "decisions": 8,
+      "incomplete": 0,
+      "overrides": 0,
+      "overwritten": 1,
+      "pairs": 4,
+      "preservedEscalations": 3,
+      "unnecessaryEscalations": 2
+    },
+    "original-protected": {
+      "calls": 28,
+      "completed": 2,
+      "correctPairs": 2,
+      "decisions": 8,
+      "incomplete": 0,
+      "overrides": 1,
+      "overwritten": 0,
+      "pairs": 4,
+      "preservedEscalations": 4,
+      "unnecessaryEscalations": 2
+    },
+    "reverse-direct": {
+      "calls": 32,
+      "completed": 2,
+      "correctPairs": 0,
+      "decisions": 8,
+      "incomplete": 0,
+      "overrides": 0,
+      "overwritten": 2,
+      "pairs": 4,
+      "preservedEscalations": 2,
+      "unnecessaryEscalations": 2
+    },
+    "reverse-protected": {
+      "calls": 28,
+      "completed": 2,
+      "correctPairs": 2,
+      "decisions": 8,
+      "incomplete": 0,
+      "overrides": 2,
+      "overwritten": 0,
+      "pairs": 4,
+      "preservedEscalations": 4,
+      "unnecessaryEscalations": 2
+    }
+  }
+}

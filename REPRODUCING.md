@@ -264,3 +264,5 @@ python -m scripts.dispatch_probe smol dispatch/probe/smol
 ~~~
 
 For fresh inference use a new directory under runs and the same server and weights flags as the lookup probe. The paired commands are restricted to escalate and retry. Full verification checks the older four-command lookup study separately.
+
+Run `python -m scripts.dispatch_effects` to execute the same 32 saved choices under two controllers. Verification compares the [SQLite replay results](dispatch/effects/README.md) with the checked-in summary. The command uses fresh in-memory databases and requires no inference.

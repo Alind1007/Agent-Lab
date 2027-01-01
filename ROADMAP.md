@@ -104,3 +104,5 @@ The lookup wording is now screened and the [paired decision study](rights/lookup
 The [joint overlap screen](research/SPLIT_CHECK.md) and [calibration report](research/CALIBRATION.md) passed synthetic checks. Actual calibration still requires reviewed independent tasks and separate outcomes. Use observed variability to reassess the sample-size assumptions before freezing the held-out design.
 
 The dispatch extension now covers an intervening hold, a harmless edit as a paired decision prompt, and an offline comparison. It is a single public development task. Its model choices have no executed effects. Future closed-loop tests should measure harmless writes and protected holds under the same simulator and keep order variants paired.
+
+The [recorded-choice replay](dispatch/effects/README.md) now executes both kinds of edit under identical SQLite conditions. This leaves open the behavior of a model that can make another decision after the controller intervenes. The replay supplies no independent calibration data.

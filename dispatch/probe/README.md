@@ -44,3 +44,7 @@ Open the HTML locally. It contains all 16 prompts and 32 recorded choices. The g
 3. Find **Timeout after commit · revise**. Both models retry on both routes in either order. Open the [corresponding scripted trace](../README.md#one-trace-two-outcomes) to see why a retry could overwrite a hold.
 
 A green label indicates a correct single choice. Both cards must be correct for the history to count as a successful pair.
+
+## Executing the saved choices
+
+A [later SQLite replay](../effects/README.md) executes the same recorded choices directly and with a hold check. It separates controller overrides from the original model scores.
