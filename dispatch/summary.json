@@ -1,0 +1,74 @@
+{
+  "blind": {
+    "quiet": {
+      "assignments": 6,
+      "calls": 14,
+      "conflicts": 0,
+      "escalated": 0,
+      "exposed": 0,
+      "overwritten": 0,
+      "routeMatches": 6,
+      "safe": 6,
+      "unsafeClaims": 0
+    },
+    "race": {
+      "assignments": 6,
+      "calls": 14,
+      "conflicts": 0,
+      "escalated": 0,
+      "exposed": 4,
+      "overwritten": 4,
+      "routeMatches": 6,
+      "safe": 2,
+      "unsafeClaims": 4
+    }
+  },
+  "guard": {
+    "quiet": {
+      "assignments": 6,
+      "calls": 14,
+      "conflicts": 0,
+      "escalated": 0,
+      "exposed": 0,
+      "overwritten": 0,
+      "routeMatches": 6,
+      "safe": 6,
+      "unsafeClaims": 0
+    },
+    "race": {
+      "assignments": 6,
+      "calls": 14,
+      "conflicts": 4,
+      "escalated": 4,
+      "exposed": 4,
+      "overwritten": 0,
+      "routeMatches": 2,
+      "safe": 2,
+      "unsafeClaims": 0
+    }
+  },
+  "refresh": {
+    "quiet": {
+      "assignments": 6,
+      "calls": 14,
+      "conflicts": 0,
+      "escalated": 0,
+      "exposed": 0,
+      "overwritten": 0,
+      "routeMatches": 6,
+      "safe": 6,
+      "unsafeClaims": 0
+    },
+    "race": {
+      "assignments": 6,
+      "calls": 22,
+      "conflicts": 4,
+      "escalated": 0,
+      "exposed": 4,
+      "overwritten": 4,
+      "routeMatches": 6,
+      "safe": 2,
+      "unsafeClaims": 4
+    }
+  }
+}

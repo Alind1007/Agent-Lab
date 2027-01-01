@@ -240,3 +240,7 @@ Use the [offline overlap screen](research/SPLIT_CHECK.md) before collecting priv
 ## Lookup availability and permission
 
 The [lookup-dev1 scripted comparison](rights/lookup/README.md) crosses three calendar contexts, two customer instructions, two timeout outcomes and three lookup conditions. A second read recovered evidence after a single unavailable lookup. Under a persistent outage, both commit histories remained indistinguishable. A request to the customer is appropriate only when a known booking requires a decision. The existing rights study and its model counts are unchanged.
+
+## Concurrent dispatcher hold
+
+The [dispatch-dev1 study](dispatch/README.md) tests a different source of recovery errors. A stale write fails, then a retry with an updated version overwrites a higher-priority hold. Both versioned policies encountered four conflicts, but only the policy that escalated preserved all four holds. These are scripted development controls.

@@ -330,3 +330,7 @@ Added a local calibration command that screens both partitions, rejects ambiguou
 ## Dispatch recovery protocol
 
 Defined dispatch-dev1 before running controls. One fictional public task tests a dispatcher hold between read and write, including a retry with a refreshed version. The protocol separates actual exposure, blocked writes, preserved holds and verified confirmations. No results collected in this step.
+
+## SQLite dispatcher comparison
+
+Replayed 36 scripted assignments. Guard preserved and escalated all four intervening holds. Blind and Refresh each overwrote four. Refresh encountered four conflicts and used eight more recovery calls than Guard. Added both customer updates to public overlap checks. Fixed a duplicate misplaced comparison that caused the first verification command to fail at import. Full offline verification then passed 169 tests, strict typing on 113 files and byte comparison of dispatch traces and totals. Recorded the paired model protocol before collection. These results cover one synthetic interleaving only.

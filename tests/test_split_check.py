@@ -10,10 +10,10 @@ from scripts.split_check import development, parse, screen
 
 def test_public_self_match() -> None:
     rows = development()
-    assert len(rows) == 15 and sum(len(r.updates) for r in rows) == 30
+    assert len(rows) == 16 and sum(len(r.updates) for r in rows) == 32
     counts = screen(rows)
     for field in ("family", "task", "template", "exact"):
-        assert counts["public_" + field] == 15
+        assert counts["public_" + field] == 16
 
 
 def test_normalization_and_cross_family_overlap() -> None:
@@ -100,3 +100,10 @@ def test_invalid_partitions(raw: str) -> None:
 
     with pytest.raises(ValueError):
         partitions(raw)
+
+
+def test_dispatch_updates_screened() -> None:
+    for text in ("Keep the locker destination unless dispatch places a hold.",
+                 "Use the depot instead unless dispatch places a hold."):
+        task = dict(family="other", task="other", template="other", updates=[text])
+        assert screen(parse(json.dumps([task])))["public_exact"] == 1

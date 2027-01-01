@@ -74,6 +74,11 @@ def development() -> list[Task]:
     for case in lookup["contexts"]:
         rows.append(dict(family="lookup-dev1", task=case["name"], template="lookup-dev1",
                          updates=list(lookup["updates"].values())))
+    dispatch = json.loads(Path("dispatch/cases.json").read_text(encoding="utf-8"))
+    if dispatch["version"] != "dispatch-dev1" or dispatch["split"] != "development":
+        raise ValueError
+    rows.append(dict(family="dispatch-dev1", task="parcel-route", template="dispatch-dev1",
+                     updates=[dispatch["keep"], dispatch["revise"]]))
     return parse(json.dumps(rows))
 
 

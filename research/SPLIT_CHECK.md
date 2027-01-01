@@ -1,6 +1,6 @@
 # Screen a candidate evaluation split locally
 
-The [family design](FAMILY_DESIGN.md) depends on independent task families. Run this screen before model collection and before any private data enters a prompt or report. It compares candidate tasks with 15 public context entries in pilot/dev.json, rights/cases.json and rights/lookup/cases.json. It also flags shared templates and text between candidate families. It does not decide whether two tasks are semantically independent.
+The [family design](FAMILY_DESIGN.md) depends on independent task families. Run this screen before model collection and before any private data enters a prompt or report. It compares candidate tasks with 16 public context entries in pilot/dev.json, rights/cases.json, rights/lookup/cases.json and dispatch/cases.json. It also flags shared templates and text between candidate families. It does not decide whether two tasks are semantically independent.
 
 ## Input
 
@@ -35,7 +35,7 @@ Public flags count candidate tasks, once per category. A task may match multiple
 
 The screen applies Unicode NFKC normalization, case folding, punctuation removal and whitespace normalization. It compares family, task and template IDs within each namespace. The pilot uses dev1 as a family and template proxy. The three lookup contexts share the lookup-dev1 proxy and two updates. Repeated matches to the same update flag a candidate once per category. Each rights family uses its revision family name for both. These proxies cannot capture every source template.
 
-Text matching checks normalized equality, then equality after masking English weekday names and whole numeric tokens, then word-set Jaccard similarity of at least 0.80 when each side has five or more distinct masked words. This heuristic can flag unrelated examples and miss translations, synonym substitutions and renamed templates. It covers the three named manifests only. It cannot check external pretraining data or unlisted prompts. Pairwise comparison grows quadratically with task count.
+Text matching checks normalized equality, then equality after masking English weekday names and whole numeric tokens, then word-set Jaccard similarity of at least 0.80 when each side has five or more distinct masked words. This heuristic can flag unrelated examples and miss translations, synonym substitutions and renamed templates. It covers the four named manifests only. It cannot check external pretraining data or unlisted prompts. Pairwise comparison grows quadratically with task count.
 
 ## Review before proceeding
 

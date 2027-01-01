@@ -67,6 +67,7 @@ def reproduction(out: Path) -> None:
         ("rights", ["--traces", str(out / "rights.jsonl")], "rights/summary.json"),
         ("rights_controls", [], "rights/controls.json"),
         ("lookup", [], "rights/lookup/summary.json"),
+        ("dispatch", ["--traces", str(out / "dispatch.jsonl")], "dispatch/summary.json"),
         ("rights_audit", [], "rights/protocol.json"),
         ("rights_pairs", [], "rights/read/summary.json"),
         ("rights_guard", [], "rights/guard/veto.json"),
@@ -79,6 +80,7 @@ def reproduction(out: Path) -> None:
             checks.append((module, [model, path + "l"], path))
     for module, args, file in checks:
         compare(run(*PY, APP + "." + module, *args, capture=True), file)
+    compare((out / "dispatch.jsonl").read_bytes(), "dispatch/traces.jsonl")
     for model in ("qwen", "smol"):
         probe = f"rights/lookup/probe/{model}"
         compare(run(*PY, "scripts.lookup_probe", model, probe, capture=True),

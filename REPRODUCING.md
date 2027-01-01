@@ -251,3 +251,7 @@ Run the synthetic [calibration](research/CALIBRATION.md) and [split](research/SP
 ~~~sh
 uv run --offline --locked python -m pytest -q tests/test_split_check.py tests/test_calibration.py tests/test_inference.py
 ~~~
+
+## Dispatcher interleaving
+
+Run `python -m agentlab_recovery.dispatch` for the [scripted comparison](dispatch/README.md). Full verification regenerates all 36 traces in a temporary directory and checks both the ordered JSONL and summary.
