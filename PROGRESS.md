@@ -350,3 +350,7 @@ Replayed 32 recorded decisions under two controllers. The hold check prevented a
 ## Dispatch feedback plan
 
 Defined a one-turn intervention on the eleven recorded retries that would overwrite holds. Compare a generic block with the same block plus an explanation. Preserve failures and unresolved holds separately from escalations. No new inference in this protocol step.
+
+## One additional decision after a block
+
+Collected 22 local CPU continuations on eleven eligible retries, with no failed calls. With original definitions Qwen switched on 4/4 generic blocks and 3/4 reason messages. With reversed definitions it switched on 0/4 under either message. SmolLM2 switched on 0/1 original and 2/2 reversed per message on different eligible histories. All overwrites were blocked by design. Full verification passed 182 tests and strict typing across 122 files. Defined a one-word pending control before further inference. No new independent families.

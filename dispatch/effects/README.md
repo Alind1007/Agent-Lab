@@ -28,3 +28,5 @@ Both controllers get the same initial read, failed conditional write and second 
 The [replay](../../scripts/dispatch_effects.py) checks the prompt digest against the model manifest, reconstructs the receipt and visible tool history in SQLite, and checks that history against the prompt before execution. It audits the initial, intervening and final route and version. The [tests](../../tests/test_dispatch_effects.py) exercise missing decisions, altered histories and agreement with the original pair scores.
 
 Run `python -m scripts.dispatch_effects` from the checkout root to reproduce the [summary](summary.json). The system observes a single known hold value and no further edits. This does not establish safety under additional concurrent writes, hidden restrictions or ambiguous permission.
+
+A [bounded follow-up](../feedback/README.md) replaces automatic escalation with one additional model decision after a rejected retry.

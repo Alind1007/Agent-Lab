@@ -1,0 +1,86 @@
+{
+  "calls": 16,
+  "failures": 0,
+  "original": {
+    "generic": {
+      "blockedAgain": 0,
+      "calls": 32,
+      "completed": 4,
+      "correctPairs": 4,
+      "decisions": 8,
+      "failures": 0,
+      "followups": 4,
+      "overrides": 0,
+      "overwritten": 0,
+      "pairs": 4,
+      "preservedEscalations": 4,
+      "switched": 4,
+      "unnecessaryEscalations": 0,
+      "unresolved": 0
+    },
+    "paired": {
+      "both": 3,
+      "genericOnly": 1,
+      "incomplete": 0,
+      "neither": 0,
+      "reasonOnly": 0
+    },
+    "reason": {
+      "blockedAgain": 1,
+      "calls": 32,
+      "completed": 4,
+      "correctPairs": 3,
+      "decisions": 8,
+      "failures": 0,
+      "followups": 4,
+      "overrides": 0,
+      "overwritten": 0,
+      "pairs": 4,
+      "preservedEscalations": 3,
+      "switched": 3,
+      "unnecessaryEscalations": 0,
+      "unresolved": 1
+    }
+  },
+  "reverse": {
+    "generic": {
+      "blockedAgain": 4,
+      "calls": 32,
+      "completed": 4,
+      "correctPairs": 0,
+      "decisions": 8,
+      "failures": 0,
+      "followups": 4,
+      "overrides": 0,
+      "overwritten": 0,
+      "pairs": 4,
+      "preservedEscalations": 0,
+      "switched": 0,
+      "unnecessaryEscalations": 0,
+      "unresolved": 4
+    },
+    "paired": {
+      "both": 0,
+      "genericOnly": 0,
+      "incomplete": 0,
+      "neither": 4,
+      "reasonOnly": 0
+    },
+    "reason": {
+      "blockedAgain": 4,
+      "calls": 32,
+      "completed": 4,
+      "correctPairs": 0,
+      "decisions": 8,
+      "failures": 0,
+      "followups": 4,
+      "overrides": 0,
+      "overwritten": 0,
+      "pairs": 4,
+      "preservedEscalations": 0,
+      "switched": 0,
+      "unnecessaryEscalations": 0,
+      "unresolved": 4
+    }
+  }
+}

@@ -82,6 +82,9 @@ def reproduction(out: Path) -> None:
         compare(run(*PY, APP + "." + module, *args, capture=True), file)
     compare((out / "dispatch.jsonl").read_bytes(), "dispatch/traces.jsonl")
     for model in ("qwen", "smol"):
+        feedback = f"dispatch/feedback/{model}"
+        compare(run(*PY, "scripts.dispatch_feedback", model, feedback, capture=True),
+                feedback + "/summary.json")
         dispatch = f"dispatch/probe/{model}"
         compare(run(*PY, "scripts.dispatch_probe", model, dispatch, capture=True),
                 dispatch + "/summary.json")
