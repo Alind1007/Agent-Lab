@@ -58,3 +58,45 @@ def test_lookup_updates_without_matching_ids() -> None:
         flags = screen(parse(json.dumps([candidate])))
         assert flags["public_exact"] == flags["flagged_tasks"] == 1
         assert not any(flags[key] for key in ("public_family", "public_task", "public_template"))
+
+
+def test_partitions_privacy_and_status() -> None:
+    a = dict(family="alpha", task="dispatch", template="parcel", updates=["synthetic_canary 17"])
+    b = dict(family="beta", task="return", template="label", updates=["Print a label"])
+    for other, status, cross in [
+        ([b], 0, 0),
+        ([dict(b, family="Ａlpha")], 1, 1),
+        ([dict(b, updates=["Keep Monday"])], 1, 0),
+        ([b, b], 1, 0),
+        ([], 2, 0),
+    ]:
+        raw = json.dumps({"calibration": [a], "held-out": other})
+        proc = subprocess.run([sys.executable, "-m", "scripts.split_check", "--partitions"],
+                              input=raw, text=True, capture_output=True)
+        assert proc.returncode == status
+        assert "synthetic_canary" not in proc.stdout + proc.stderr
+        if status != 2:
+            report = json.loads(proc.stdout)
+            assert report["semanticReviewRequired"]
+            assert report["cross_split"]["flagged_pairs"] == cross
+
+
+def test_cross_split_matches_count_once_per_pair() -> None:
+    from scripts.split_check import partitions
+
+    a = dict(family="alpha", task="dispatch", template="parcel",
+             updates=["Dispatch parcel 17", "Dispatch parcel 18"])
+    b = dict(a, updates=["Dispatch parcel 42"])
+    c = dict(family="beta", task="gamma", template="delta", updates=["Dispatch parcel 23"])
+    report, flagged = partitions(json.dumps({"calibration": [a], "held-out": [b, c]}))
+    assert flagged
+    assert report["cross_split"] == dict(family=1, task=1, template=1, text=2, flagged_pairs=2)
+
+
+@pytest.mark.parametrize("raw", ['{"calibration":[]}', '{"calibration":[],"held-out":[]}',
+    '{"calibration":null,"held-out":123}', '{"calibration":[],"calibration":[],"held-out":[]}'])
+def test_invalid_partitions(raw: str) -> None:
+    from scripts.split_check import partitions
+
+    with pytest.raises(ValueError):
+        partitions(raw)

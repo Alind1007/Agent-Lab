@@ -318,3 +318,7 @@ Extended local overlap screening to the three lookup contexts and tested both ne
 Collected 24 uncached CPU decisions per model under the frozen protocol. All 48 calls succeeded. Each model scored 0/6 pairs in each command definition order. Reversal changed 12/12 Qwen and 2/12 SmolLM2 decisions. Neither model reported verified absence on the successful lists. Subsequent recovery on outage paths was scripted. These six public contexts cannot establish performance on independent families.
 
 An initial isolation test matched the hidden name inside “Book”. Restricted the assertion to whole words and reran the focused checks before collection. Full offline verification passed 152 tests, strict typing across 109 files and replay of both new summaries.
+
+## Calibration and evaluation overlap
+
+Added a joint local screen for calibration and held-out manifests. A family split across sets is now flagged even when its task IDs, templates and wording differ. All 15 focused tests and strict typing on both changed files passed. Tests used synthetic inputs and public references only. The screen cannot certify semantic independence.

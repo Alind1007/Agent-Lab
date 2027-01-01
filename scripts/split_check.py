@@ -1,11 +1,12 @@
 """Offline overlap screen. Read a task manifest on stdin and print counts only."""
+import argparse
 import json
 import re
 import sys
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 
 
@@ -35,7 +36,10 @@ def unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
 
 
 def parse(raw: str) -> list[Task]:
-    rows = json.loads(raw, object_pairs_hook=unique)
+    return tasks(json.loads(raw, object_pairs_hook=unique))
+
+
+def tasks(rows: object) -> list[Task]:
     if not isinstance(rows, list) or not rows:
         raise ValueError
     result = []
@@ -83,6 +87,11 @@ def similar(a: str, b: str) -> bool:
     return min(len(left), len(right)) >= 5 and 5 * len(left & right) >= 4 * len(left | right)
 
 
+def shared_text(left: Task, right: Task) -> bool:
+    return any(mask(x) == mask(y) or similar(mask(x), mask(y))
+               for x in left.updates for y in right.updates)
+
+
 def screen(rows: list[Task]) -> dict[str, int]:
     public = development()
     counts: Counter[str] = Counter(flagged_tasks=0, duplicate_task_pairs=0,
@@ -108,14 +117,43 @@ def screen(rows: list[Task]) -> dict[str, int]:
         counts["duplicate_task_pairs"] += int(left.task == right.task)
         if left.family != right.family:
             counts["cross_family_template_pairs"] += int(left.template == right.template)
-            counts["cross_family_text_pairs"] += int(any(
-                mask(x) == mask(y) or similar(mask(x), mask(y)) for x in left.updates for y in right.updates))
+            counts["cross_family_text_pairs"] += int(shared_text(left, right))
     return dict(counts)
 
 
+def partitions(raw: str) -> tuple[dict[str, object], bool]:
+    data = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(data, dict) or set(data) != {"calibration", "held-out"}:
+        raise ValueError
+    calibration, held = tasks(data["calibration"]), tasks(data["held-out"])
+    report: dict[str, object] = {"semanticReviewRequired": True}
+    flagged = False
+    for name, rows in (("calibration", calibration), ("held-out", held)):
+        flags = screen(rows)
+        report[name] = dict(tasks=len(rows), families=len({r.family for r in rows}), flags=flags)
+        flagged |= any(flags.values())
+    cross: Counter[str] = Counter(family=0, task=0, template=0, text=0, flagged_pairs=0)
+    for a, b in product(calibration, held):
+        matches = dict(family=a.family == b.family, task=a.task == b.task,
+                       template=a.template == b.template, text=shared_text(a, b))
+        cross.update(k for k, match in matches.items() if match)
+        cross["flagged_pairs"] += int(any(matches.values()))
+    report["cross_split"] = dict(cross)
+    return report, flagged or bool(cross["flagged_pairs"])
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--partitions", action="store_true",
+                        help="Screen calibration and held-out manifests together")
+    args = parser.parse_args()
     try:
-        rows = parse(sys.stdin.buffer.read().decode("utf-8"))
+        raw = sys.stdin.buffer.read().decode("utf-8")
+        if args.partitions:
+            report, flagged = partitions(raw)
+            print(json.dumps(report, sort_keys=True))
+            return int(flagged)
+        rows = parse(raw)
         flags = screen(rows)
     except (ValueError, TypeError, KeyError, OSError, RecursionError):
         print("Invalid manifest or unavailable reference data.", file=sys.stderr)

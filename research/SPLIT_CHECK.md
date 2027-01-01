@@ -42,3 +42,26 @@ Text matching checks normalized equality, then equality after masking English we
 Check shared causal structure, permissions, recovery paths and authorship even for a zero-flag result. Group aliases and near-duplicates before assigning splits. Document review decisions outside the public repository, freeze the family mapping before inference and rerun the screen after changes. Avoid editing candidate wording merely to evade a match. Keep genuine derivatives on the development side.
 
 The [tests](../tests/test_split_check.py) use only public fixtures and synthetic strings. They cover normalized matching, changed numbers and weekdays, shared template IDs, duplicate JSON fields, malformed input and aggregate-only output.
+
+## Compare calibration and held-out tasks before collection
+
+Run the two sets together. Screening them separately misses shared families even when neither set resembles the public data.
+
+~~~sh
+python -m scripts.split_check --partitions < /path/to/local-partitions.json
+~~~
+
+The input object must contain exactly two nonempty arrays in the existing task format. This synthetic example deliberately reuses a family while changing every other field.
+
+~~~json
+{
+  "calibration": [
+    {"family":"dispatch","task":"send","template":"parcel","updates":["Ship the box."]}
+  ],
+  "held-out": [
+    {"family":"dispatch","task":"return","template":"label","updates":["Print a label."]}
+  ]
+}
+~~~
+
+The command exits 1 for the shared family. Each array gets the original public and within-set checks. Across the boundary, every calibration task is compared with every held-out task, including those with the same family. The cross_split counts report pairs sharing a family, task, template or matching update text. A pair matching multiple categories contributes once to flagged_pairs. Keep an entire related family on one side. A clean screen still requires independent review of authorship and task structure.
