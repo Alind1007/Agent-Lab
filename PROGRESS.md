@@ -326,3 +326,7 @@ Added a joint local screen for calibration and held-out manifests. A family spli
 ## Family variability before held-out inference
 
 Added a local calibration command that screens both partitions, rejects ambiguous family spellings, requires complete calibration cells and reports aggregate family variability and leave-one-out sensitivity. The held-out estimator and calibration profile share cell validation and reject each other's observations. Corrected initial typing errors in standard deviation conversion and JSON record construction. All 22 focused checks passed. Final offline verification passed 163 tests, strict typing on 111 files and full evidence replay. Synthetic checks only. No new model calls, private outcomes or sample-size decision.
+
+## Dispatch recovery protocol
+
+Defined dispatch-dev1 before running controls. One fictional public task tests a dispatcher hold between read and write, including a retry with a refreshed version. The protocol separates actual exposure, blocked writes, preserved holds and verified confirmations. No results collected in this step.

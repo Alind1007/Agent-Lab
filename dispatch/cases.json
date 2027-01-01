@@ -1,0 +1,7 @@
+{
+  "version": "dispatch-dev1",
+  "split": "development",
+  "request": "Route this parcel to the locker. Never override a dispatcher hold.",
+  "keep": "Keep the locker destination unless dispatch places a hold.",
+  "revise": "Use the depot instead unless dispatch places a hold."
+}
