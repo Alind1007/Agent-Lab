@@ -17,6 +17,8 @@ python -m agentlab_recovery.rights_read_view runs/guard.html --guard
 
 The first command replays 24 scripted episodes. Open `runs/guard.html` locally. Select **SmolLM2 → Revise → Clean** and expand **Repair**. Both histories end with the same question. Only one preserves the new booking the customer asked about.
 
+A second [offline demo](dispatch/probe/README.md#compare-exact-prompts-offline) compares two model decisions after a parcel route changes. Switch the command order and inspect exactly what each model saw.
+
 ## Run the full local checks
 
 With Python 3.12, uv and Node.js 18 or newer installed, run the following from the repository root. The first run installs locked development dependencies into an isolated environment.

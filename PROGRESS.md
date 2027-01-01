@@ -338,3 +338,7 @@ Replayed 36 scripted assignments. Guard preserved and escalated all four interve
 ## Local decisions after conflict
 
 Fixed type annotations, reversed job fields and an overbroad prompt assertion before collection. Six focused checks passed before inference. The two pinned models each completed 16 calls with zero reported reuse. Qwen retried every time. SmolLM2 got one of four pairs right in the original order and none after reversal. The one success followed a clean receipt. These are single decisions on constructed prompts without execution. Full verification passed 172 tests, strict typing across 115 files and reproduction of both the new dispatch records and previous lookup summaries.
+
+## Offline dispatch comparison
+
+Generated the side-by-side HTML viewer from both verified model manifests. Checked every rendered decision and prompt. Chromium initially failed offline file navigation, so loaded the generated markup directly in an offline browser context. Both definition orders passed checks at 360 and 1200 pixels. Full offline verification passed 173 tests and strict typing on 117 files. Specified a follow-up SQLite replay of the already observed commands, with no new inference.

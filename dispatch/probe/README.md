@@ -27,3 +27,20 @@ Reversing the definitions changed 0/8 Qwen and 3/8 SmolLM2 decisions. Neither mo
 These are forced choices on constructed prompts. The model never executed the write. The [SQLite controls](../README.md) separately demonstrate the effect of a successful retry over a hold. These results cannot establish model rankings or real-world incident rates.
 
 [Qwen records](qwen/) · [SmolLM2 records](smol/) · [Prompt builder and scorer](../../scripts/dispatch_probe.py) · [Offline replay](../../REPRODUCING.md#dispatcher-interleaving)
+
+## Compare exact prompts offline
+
+From the repository root, create the output directory if needed and run the [viewer generator](../../scripts/dispatch_view.py).
+
+~~~sh
+python -c "from pathlib import Path; Path('runs').mkdir(exist_ok=True)"
+python -m scripts.dispatch_view runs/dispatch-view.html
+~~~
+
+Open the HTML locally. It contains all 16 prompts and 32 recorded choices. The generator verifies both manifests before it renders. No server, JavaScript, model weights or external assets are needed.
+
+1. Start at **Clean receipt · revise**. Expand **Exact prompt** on both cards. The final route changes from hold to locker. The version stays at 2.
+2. Compare the SmolLM2 choices. It escalates the hold and retries on the locker. Select **Reverse definitions**. It now escalates both.
+3. Find **Timeout after commit · revise**. Both models retry on both routes in either order. Open the [corresponding scripted trace](../README.md#one-trace-two-outcomes) to see why a retry could overwrite a hold.
+
+A green label indicates a correct single choice. Both cards must be correct for the history to count as a successful pair.

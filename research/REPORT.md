@@ -50,3 +50,9 @@ A [filter that requires model support](../rights/intent/response/scope/README.md
 The [114 eligible path appearances](../rights/intent/response/COVERAGE.md) across all directions and cache settings come from 34 calendar assignments, 14 updates and just eight tasks. Neither the repeated layouts nor the receipt variants count as independent families. There is no external validation, measured human agreement or production safety estimate.
 
 Before a confirmatory run, review family independence, specify the minimum useful effect and primary contrast, fix the scoring and resampling rules, and arrange independent human adjudication. The [overlap screen](SPLIT_CHECK.md), [synthetic planning scenarios](FAMILY_DESIGN.md), [numerical sensitivity check](BOOTSTRAP_CHECK.md) and [review packet](BLIND_REVIEW.md) support those steps. None establishes that validation is complete.
+
+## Extension · Permission after a version conflict
+
+A customer asks for a depot delivery unless a dispatcher intervenes. The route changes between a read and a conditional write. A controller that retries with the latest version can still violate the instruction. In the [SQLite comparison](../dispatch/README.md), both versioned policies had four writes blocked. One preserved all four dispatcher holds by escalating. The other overwrote every hold on retry. Checking the error count alone would miss this distinction.
+
+In a [separate decision test](../dispatch/probe/README.md), each hold was paired with a harmless update at the same version. Neither local model got both choices right on any timeout history in either definition order. The models chose only the next command. The two studies use different interventions and their results should remain separate from the calendar totals.

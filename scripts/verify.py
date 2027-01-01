@@ -113,6 +113,7 @@ def reproduction(out: Path) -> None:
     compare(run(*PY, "scripts.response_coverage", capture=True), "rights/intent/response/coverage.json")
     compare(run(*PY, "scripts.family_design", capture=True), "research/family_design.json")
     compare(run(*PY, "scripts.bootstrap_check", capture=True), "research/bootstrap_check.json")
+    run(*PY, "scripts.dispatch_view", str(out / "dispatch.html"))
     run(*PY, "scripts.balanced_view", str(out / "layouts.html"))
     run(*PY, "scripts.response_view", str(out / "response.html"))
     run(*PY, "scripts.blind_review", "--export", str(out / "review"))

@@ -102,3 +102,5 @@ The lookup-dev1 development stratum now distinguishes unavailable reads from an 
 The lookup wording is now screened and the [paired decision study](rights/lookup/probe/README.md) is complete. Keep both successful and unavailable reads in future comparisons. Retry frequency on outages alone obscures unnecessary retries. Fresh independent families, human grading agreement and calibration on a separate split remain open before held-out evaluation.
 
 The [joint overlap screen](research/SPLIT_CHECK.md) and [calibration report](research/CALIBRATION.md) passed synthetic checks. Actual calibration still requires reviewed independent tasks and separate outcomes. Use observed variability to reassess the sample-size assumptions before freezing the held-out design.
+
+The dispatch extension now covers an intervening hold, a harmless edit as a paired decision prompt, and an offline comparison. It is a single public development task. Its model choices have no executed effects. Future closed-loop tests should measure harmless writes and protected holds under the same simulator and keep order variants paired.
