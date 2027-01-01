@@ -243,3 +243,11 @@ python -m scripts.lookup_probe smol rights/lookup/probe/smol
 ~~~
 
 For fresh CPU collection, use a new ignored directory in place of each evidence directory and append `--server PATH_TO_LLAMA_SERVER --weights PATH_TO_GGUF`. The runner checks the model digest and build against the pins, then starts a loopback server. Keep the raw server logs local.
+
+## Family calibration checks
+
+Run the synthetic [calibration](research/CALIBRATION.md) and [split](research/SPLIT_CHECK.md) checks without private manifests or inference.
+
+~~~sh
+uv run --offline --locked python -m pytest -q tests/test_split_check.py tests/test_calibration.py tests/test_inference.py
+~~~

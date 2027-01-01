@@ -322,3 +322,7 @@ An initial isolation test matched the hidden name inside “Book”. Restricted 
 ## Calibration and evaluation overlap
 
 Added a joint local screen for calibration and held-out manifests. A family split across sets is now flagged even when its task IDs, templates and wording differ. All 15 focused tests and strict typing on both changed files passed. Tests used synthetic inputs and public references only. The screen cannot certify semantic independence.
+
+## Family variability before held-out inference
+
+Added a local calibration command that screens both partitions, rejects ambiguous family spellings, requires complete calibration cells and reports aggregate family variability and leave-one-out sensitivity. The held-out estimator and calibration profile share cell validation and reject each other's observations. Corrected initial typing errors in standard deviation conversion and JSON record construction. All 22 focused checks passed. Final offline verification passed 163 tests, strict typing on 111 files and full evidence replay. Synthetic checks only. No new model calls, private outcomes or sample-size decision.
