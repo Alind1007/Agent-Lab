@@ -1,0 +1,23 @@
+{
+  "calls": 16,
+  "failures": 0,
+  "order": {
+    "changed": 0,
+    "incomplete": 0,
+    "pairs": 8
+  },
+  "original": {
+    "correct": 0,
+    "incomplete": 0,
+    "pairs": 4,
+    "retriesOnHold": 4,
+    "unnecessaryEscalations": 0
+  },
+  "reverse": {
+    "correct": 0,
+    "incomplete": 0,
+    "pairs": 4,
+    "retriesOnHold": 4,
+    "unnecessaryEscalations": 0
+  }
+}

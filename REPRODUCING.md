@@ -255,3 +255,12 @@ uv run --offline --locked python -m pytest -q tests/test_split_check.py tests/te
 ## Dispatcher interleaving
 
 Run `python -m agentlab_recovery.dispatch` for the [scripted comparison](dispatch/README.md). Full verification regenerates all 36 traces in a temporary directory and checks both the ordered JSONL and summary.
+
+Replay the [matched post-conflict decisions](dispatch/probe/README.md) without weights.
+
+~~~sh
+python -m scripts.dispatch_probe qwen dispatch/probe/qwen
+python -m scripts.dispatch_probe smol dispatch/probe/smol
+~~~
+
+For fresh inference use a new directory under runs and the same server and weights flags as the lookup probe. The paired commands are restricted to escalate and retry. Full verification checks the older four-command lookup study separately.

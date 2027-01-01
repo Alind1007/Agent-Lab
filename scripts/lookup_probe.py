@@ -73,13 +73,13 @@ def schedule() -> list[Job]:
     return jobs
 
 
-def decode(text: str) -> Row:
-    grammar = "root ::= " + " | ".join(json.dumps(c) for c in COMMANDS)
+def decode(text: str, commands: tuple[str, ...] = COMMANDS) -> Row:
+    grammar = "root ::= " + " | ".join(json.dumps(c) for c in commands)
     try:
         raw = rpc("/completion", dict(prompt=text, temperature=0, seed=42, grammar=grammar,
                                        n_predict=16, cache_prompt=False, stream=False))
         if (not raw.get("truncated") and raw.get("stop_type") != "limit"
-                and raw["timings"]["cache_n"] == 0 and raw["content"] in COMMANDS
+                and raw["timings"]["cache_n"] == 0 and raw["content"] in commands
                 and 0 < raw["tokens_evaluated"] <= 2048 and 0 < raw["tokens_predicted"] <= 16):
             return dict(command=raw["content"], tokens=raw["tokens_evaluated"],
                         generated=raw["tokens_predicted"], reused=0)
@@ -88,13 +88,18 @@ def decode(text: str) -> Row:
     return dict(command=None)
 
 
-def metadata(model: str, jobs: list[Job], data: bytes) -> Row:
-    return dict(manifest(model, [j.text for j in jobs], data), protocol="lookup-probe-v1",
-                cache_prompt=False, commands=list(COMMANDS))
+def metadata(model: str, jobs: list[Job], data: bytes, commands: tuple[str, ...] = COMMANDS,
+             protocol: str = "lookup-probe-v1") -> Row:
+    return dict(manifest(model, [j.text for j in jobs], data), protocol=protocol,
+                cache_prompt=False, commands=list(commands))
 
 
 def collect(model: str, directory: Path, executable: Path, weights: Path) -> None:
-    jobs = schedule()
+    collect_jobs(model, directory, executable, weights, schedule(), COMMANDS, "lookup-probe-v1")
+
+
+def collect_jobs(model: str, directory: Path, executable: Path, weights: Path, jobs: list[Job],
+                 commands: tuple[str, ...], protocol: str) -> None:
     directory.mkdir(parents=True, exist_ok=False)
     path = directory / "records.jsonl"
     with server(executable.resolve(), weights.resolve(), MODELS[model][2]) as version:
@@ -102,20 +107,20 @@ def collect(model: str, directory: Path, executable: Path, weights: Path) -> Non
             raise ValueError("Unexpected runtime")
         with path.open("xb") as stream:
             for job in jobs:
-                row = dict(prompt=digest(job.text.encode()), **decode(job.text))
+                row = dict(prompt=digest(job.text.encode()), **decode(job.text, commands))
                 stream.write((json.dumps(row) + "\n").encode())
-    (directory / "manifest.json").write_text(json.dumps(metadata(model, jobs, path.read_bytes()),
+    (directory / "manifest.json").write_text(json.dumps(metadata(model, jobs, path.read_bytes(), commands, protocol),
                                                        indent=2) + "\n", encoding="utf-8")
 
 
-def read(jobs: list[Job], data: bytes) -> list[str | None]:
+def read(jobs: list[Job], data: bytes, commands: tuple[str, ...] = COMMANDS) -> list[str | None]:
     codes = []
     for job, line in zip(jobs, data.splitlines(), strict=True):
         row = json.loads(line)
         if row.pop("prompt") != digest(job.text.encode()):
             raise ValueError("Unexpected prompt order")
         if row != {"command": None} and (
-                set(row) != {"command", "tokens", "generated", "reused"} or row["command"] not in COMMANDS
+                set(row) != {"command", "tokens", "generated", "reused"} or row["command"] not in commands
                 or type(row["tokens"]) is not int or not 0 < row["tokens"] <= 2048
                 or type(row["generated"]) is not int or not 0 < row["generated"] <= 16
                 or type(row["reused"]) is not int or row["reused"] != 0):

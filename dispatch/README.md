@@ -42,3 +42,5 @@ uv run --offline --locked python -m pytest -q tests/test_dispatch.py
 ~~~
 
 The [implementation](../agentlab_recovery/dispatch.py) passes only the goal and tool callbacks to the selected policy. It encodes the customer wording as a structured destination. The grader reconstructs transitions without querying SQLite. [All 36 traces](traces.jsonl) store route and version in each state pair. [Aggregate counts](summary.json) and traces are regenerated during full verification.
+
+A [separate model comparison](probe/README.md) changes only the route in the final read and asks whether to retry or escalate.

@@ -334,3 +334,7 @@ Defined dispatch-dev1 before running controls. One fictional public task tests a
 ## SQLite dispatcher comparison
 
 Replayed 36 scripted assignments. Guard preserved and escalated all four intervening holds. Blind and Refresh each overwrote four. Refresh encountered four conflicts and used eight more recovery calls than Guard. Added both customer updates to public overlap checks. Fixed a duplicate misplaced comparison that caused the first verification command to fail at import. Full offline verification then passed 169 tests, strict typing on 113 files and byte comparison of dispatch traces and totals. Recorded the paired model protocol before collection. These results cover one synthetic interleaving only.
+
+## Local decisions after conflict
+
+Fixed type annotations, reversed job fields and an overbroad prompt assertion before collection. Six focused checks passed before inference. The two pinned models each completed 16 calls with zero reported reuse. Qwen retried every time. SmolLM2 got one of four pairs right in the original order and none after reversal. The one success followed a clean receipt. These are single decisions on constructed prompts without execution. Full verification passed 172 tests, strict typing across 115 files and reproduction of both the new dispatch records and previous lookup summaries.
